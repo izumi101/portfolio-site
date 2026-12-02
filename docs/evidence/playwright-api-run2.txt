@@ -177,8 +177,8 @@ Running 23 tests using 1 worker
       32 |   expect(res.headers()['content-type']).toMatch(/^application\/json; charset=utf-8/i);
       33 |   expect(res.headers()['x-content-type-options']).toBe('nosniff');
       34 |   return JSON.parse(text);
-        at json (/Users/ali.nd/Desktop/portfolio-site/tests/api.spec.mjs:31:64)
-        at /Users/ali.nd/Desktop/portfolio-site/tests/api.spec.mjs:129:13
+        at json (~/Desktop/portfolio-site/tests/api.spec.mjs:31:64)
+        at ~/Desktop/portfolio-site/tests/api.spec.mjs:129:13
 
     Error Context: test-results/api-contact-php-real-PHP-m-39679--no-rate-limit-slot-is-used/error-context.md
 

@@ -362,7 +362,7 @@ Running 23 tests using 1 worker
       299 |     expect(mails()).toHaveLength(0);
       300 |
       301 |     for (let i = 0; i < 3; i++) {
-        at /Users/ali.nd/Desktop/portfolio-site/tests/api.spec.mjs:298:49
+        at ~/Desktop/portfolio-site/tests/api.spec.mjs:298:49
 
     Error Context: test-results/api-contact-php-real-PHP-m-efef1-side-field-error-rate-limit/error-context.md
 

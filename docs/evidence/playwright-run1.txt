@@ -85,7 +85,7 @@ Running 63 tests using 4 workers
       18 |         await page.keyboard.press('Enter');
       19 |         await expect(page).toHaveURL(/#main$/);
       20 |         await expect(page.locator('main')).toBeFocused();
-        at /Users/ali.nd/Desktop/portfolio-site/tests/a11y.spec.mjs:17:62
+        at ~/Desktop/portfolio-site/tests/a11y.spec.mjs:17:62
 
     Error Context: test-results/a11y-Accessibility-TC-19-A-c7ba1-s-to-main-on-every-page-kk-/error-context.md
 
@@ -113,7 +113,7 @@ Running 63 tests using 4 workers
       18 |         await page.keyboard.press('Enter');
       19 |         await expect(page).toHaveURL(/#main$/);
       20 |         await expect(page.locator('main')).toBeFocused();
-        at /Users/ali.nd/Desktop/portfolio-site/tests/a11y.spec.mjs:17:62
+        at ~/Desktop/portfolio-site/tests/a11y.spec.mjs:17:62
 
     Error Context: test-results/a11y-Accessibility-TC-19-A-1cffa-s-to-main-on-every-page-ru-/error-context.md
 
@@ -141,7 +141,7 @@ Running 63 tests using 4 workers
       18 |         await page.keyboard.press('Enter');
       19 |         await expect(page).toHaveURL(/#main$/);
       20 |         await expect(page.locator('main')).toBeFocused();
-        at /Users/ali.nd/Desktop/portfolio-site/tests/a11y.spec.mjs:17:62
+        at ~/Desktop/portfolio-site/tests/a11y.spec.mjs:17:62
 
     Error Context: test-results/a11y-Accessibility-TC-19-A-b6d27-s-to-main-on-every-page-en-/error-context.md
 
@@ -176,7 +176,7 @@ Running 63 tests using 4 workers
       42 |     await expect(toggle).toBeFocused();
       43 |     // open again and navigate by tapping a link
       44 |     await toggle.tap();
-        at /Users/ali.nd/Desktop/portfolio-site/tests/responsive.spec.mjs:41:27
+        at ~/Desktop/portfolio-site/tests/responsive.spec.mjs:41:27
 
     Error Context: test-results/responsive-Responsive-layo-72d9d-h-at-320-px-and-by-keyboard/error-context.md
 

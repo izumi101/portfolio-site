@@ -110,7 +110,7 @@ Running 64 tests using 4 workers
       75 |       ['https://github.com/HiEventsDev/Hi.Events', 'https://github.com/izumi101', 'https://github.com/izumi101/EventHub'].sort(),
       76 |     );
       77 |     test.info().annotations.push({ type: 'note', description: `${internal.size} internal URLs checked` });
-        at /Users/ali.nd/Desktop/portfolio-site/tests/errors.spec.mjs:74:34
+        at ~/Desktop/portfolio-site/tests/errors.spec.mjs:74:34
 
     Error Context: test-results/errors-404-no-JS-and-links-51975-nly-the-allowed-GitHub-URLs/error-context.md
 

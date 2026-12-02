@@ -145,7 +145,7 @@ Running 23 tests using 1 worker
       101 |
       102 |     res = await post(request, valid({ email: `${'a'.repeat(250)}@b.co` }));
       103 |     expect(res.status()).toBe(400);
-        at /Users/ali.nd/Desktop/portfolio-site/tests/api.spec.mjs:100:99
+        at ~/Desktop/portfolio-site/tests/api.spec.mjs:100:99
 
     Error Context: test-results/api-contact-php-real-PHP-m-5db13-ted-oversized-body-gets-413/error-context.md
 

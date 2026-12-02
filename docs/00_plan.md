@@ -8,7 +8,7 @@
 | Sat Dec 5 | Agentic review, fixes, traceability, security review, user test with another person, screenshots, final deploy, git tag | docs 04-06, ai-log complete | #5 Launch |
 | Sun Dec 6 | Assemble 01_Report.pdf, 03_AI_Evidence.pdf, 04_Demo.txt, 02 repo link, e-mail by 18:00 (buffer) | submission e-mail | - |
 
-Submission e-mail: to kibo.kz.contact.01@gmail.com (not to the teacher's university address), subject:
+Submission e-mail: to the course submission mailbox from the assignment slides (not to the teacher's university address), subject:
 `Software Engineering - TSIS #01 - Nurkadyr Ali`
 Wrong format means rejection without resubmission, so check the subject and the four files before sending.
 
