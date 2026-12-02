@@ -4,6 +4,7 @@ flowchart LR
         T[templates HTML]
         S[CSS and JS]
         F[facts.md]
+        PH[src php and static]
     end
     subgraph Build
         K[check-i18n.mjs]
@@ -11,13 +12,20 @@ flowchart LR
     end
     subgraph Output
         D[dist kk ru en]
-        P[api contact.php]
+        P[api contact.php and messages.json]
+        A[.htaccess]
     end
     H[(InfinityFree htdocs)]
+    X[config.php created by Ali on server]
     F -. reviewed by Ali .-> C
     C --> K --> B
     T --> B
     S --> B
+    PH --> B
     B --> D
+    B --> P
+    B --> A
     D --> H
     P --> H
+    A --> H
+    X -. read by .-> P

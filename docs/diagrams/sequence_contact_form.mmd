@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser (main.js)
+    participant P as contact.php
+    participant M as Mail server
+    V->>B: Fill form, press Send
+    B->>B: Validate fields (localized messages)
+    alt invalid
+        B-->>V: Error next to field, nothing sent
+    else valid
+        B->>P: POST name, email, message, lang, website
+        P->>P: Honeypot, validation, rate limit
+        alt rejected (400 or 429)
+            P-->>B: JSON with localized errors
+            B-->>V: Show error
+        else accepted
+            P->>M: mail() to address from config.php
+            M-->>P: ok or failure
+            P-->>B: JSON ok (or 502)
+            B-->>V: Localized success, or error plus GitHub hint
+        end
+    end
