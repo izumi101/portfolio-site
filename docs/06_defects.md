@@ -107,7 +107,7 @@ Status "Fixed and re-verified" means the failing check was run again after the f
 
 | ID | Issue | Why it is open |
 |----|-------|----------------|
-| O-01 | Real mail delivery: **verified on 2026-12-02 (P-12)** through the external SMTP provider from the host; a Kazakh-letters message was not sent. The message lands in the "Письма себе" folder because sender and recipient are the same account | Closed; keep as a known limitation in the report |
+| O-01 | Real mail delivery: **verified on 2026-12-02 (P-12)** through the external SMTP provider from the host; a second message with the Kazakh letters was delivered intact at 15:12 after the app password was replaced. The message lands in the "Письма себе" folder because sender and recipient are the same account | Closed; keep as a known limitation in the report |
 | O-05 | Tested only on PHP 8.6.0 and the built-in server. The host runs PHP 8.3 (as stated by the owner): not tested, the code uses nothing newer than PHP 7.4. The host's `php.ini`, mail settings and the client IP seen behind its proxy are unknown | Check the host's PHP version in its control panel; if all visitors share one proxy IP the rate limit would count them together |
 | O-02 | `npm audit` reports 2 moderate advisories in `glob` and `minimatch` (transitive, via pa11y-ci / linkinator) | They are dev-only tools and never reach `dist/`. `npm audit fix` was not run to avoid changing the lock file without review |
 | O-03 | The Kazakh and Russian texts and the one repeated skills line have not been reviewed by a native second reader | Owner task (R-02 in the requirements risks) |
