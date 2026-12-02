@@ -1,0 +1,45 @@
+<h1>{{contact.h1}}</h1>
+<p class="lead">{{contact.intro}}</p>
+
+<form class="contact-form" method="post" action="/api/contact.php" novalidate
+  data-msg-name-required="{{contact.validation.name_required}}"
+  data-msg-email-required="{{contact.validation.email_required}}"
+  data-msg-email-invalid="{{contact.validation.email_invalid}}"
+  data-msg-message-required="{{contact.validation.message_required}}"
+  data-msg-message-short="{{contact.validation.message_short}}"
+  data-msg-success="{{contact.status.success}}"
+  data-msg-error="{{contact.status.error}}"
+  data-label-sending="{{contact.form.sending}}">
+  <input type="hidden" name="lang" value="{{lang}}">
+  <div class="field">
+    <label for="f-name">{{contact.form.name}}</label>
+    <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="f-name-error">
+    <p class="field-error" id="f-name-error" hidden></p>
+  </div>
+  <div class="field">
+    <label for="f-email">{{contact.form.email}}</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="f-email-error">
+    <p class="field-error" id="f-email-error" hidden></p>
+  </div>
+  <div class="field">
+    <label for="f-message">{{contact.form.message}}</label>
+    <textarea id="f-message" name="message" rows="6" minlength="10" maxlength="2000" required aria-describedby="f-message-error"></textarea>
+    <p class="field-error" id="f-message-error" hidden></p>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for="f-website">{{contact.form.honeypot}}</label>
+    <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+  </div>
+  <p><button class="button" type="submit">{{contact.form.send}}</button></p>
+  <p class="form-status" role="status" tabindex="-1" hidden></p>
+</form>
+
+<section aria-labelledby="links-title">
+  <h2 id="links-title">{{contact.github.title}}</h2>
+  <p>{{contact.github.text}} <a href="{{site.github_url}}" rel="noopener noreferrer" target="_blank">{{contact.github.link}}<span class="visually-hidden"> {{ui.new_tab}}</span></a></p>
+</section>
+
+<section id="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">{{contact.privacy.title}}</h2>
+  <p>{{contact.privacy.text}}</p>
+</section>

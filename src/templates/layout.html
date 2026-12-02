@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page.title}}</title>
+<meta name="description" content="{{page.description}}">
+<meta name="color-scheme" content="light dark">
+{{#if noindex}}<meta name="robots" content="noindex">
+{{/if}}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/styles.css">
+{{#if canonical}}<link rel="canonical" href="{{canonical}}">
+{{/if}}{{#each alternates}}<link rel="alternate" hreflang="{{code}}" href="{{href}}">
+{{/each}}{{#if alternates}}<link rel="alternate" hreflang="x-default" href="{{defaultHref}}">
+{{/if}}<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{ui.skip_link}}</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{links.index}}">{{site.name}}</a>
+    <nav class="lang-switch" aria-label="{{ui.language_label}}">
+      <ul>
+        {{#each langs}}<li><a href="{{href}}" lang="{{code}}" hreflang="{{code}}" data-lang="{{code}}" title="{{name}}"{{#if current}} aria-current="true"{{/if}}>{{label}}</a></li>
+        {{/each}}
+      </ul>
+    </nav>
+    <nav id="site-nav" class="site-nav" aria-label="{{ui.nav_label}}" data-menu-label="{{ui.menu}}">
+      <ul>
+        {{#each navItems}}<li><a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a></li>
+        {{/each}}
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+{{{content}}}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>&copy; {{year}} {{site.name}}</p>
+    <ul>
+      <li><a href="{{site.github_url}}" rel="noopener noreferrer" target="_blank">{{ui.footer_github}}<span class="visually-hidden"> {{ui.new_tab}}</span></a></li>
+      <li><a href="{{links.contact}}#privacy">{{ui.footer_privacy}}</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

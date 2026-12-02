@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="color-scheme" content="light dark">
+{{#if noindex}}<meta name="robots" content="noindex">
+{{/if}}<link rel="stylesheet" href="/css/styles.css">
+{{#if redirect}}<script src="/js/redirect.js"></script>
+{{/if}}</head>
+<body>
+<main id="main" class="wrap root-page">
+  <p class="brand">{{site.name}}</p>
+  <ul class="root-list">
+    {{#each entries}}<li lang="{{code}}">
+      <h1 class="root-heading"><a href="{{href}}" hreflang="{{code}}" data-lang="{{code}}">{{name}}</a></h1>
+      <p>{{text}}</p>
+    </li>
+    {{/each}}
+  </ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<h1>{{education.h1}}</h1>
+<p class="lead">{{education.intro}}</p>
+<dl class="facts">
+  {{#each education.facts}}<div>
+    <dt>{{label}}</dt>
+    <dd>{{value}}</dd>
+  </div>
+  {{/each}}
+</dl>

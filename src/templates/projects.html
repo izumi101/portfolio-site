@@ -1,0 +1,16 @@
+<h1>{{projects.h1}}</h1>
+<p class="lead">{{projects.intro}}</p>
+<ul class="entries">
+  {{#each projects.items}}<li>
+    <h2>{{name}}</h2>
+    <p>{{summary}}</p>
+    <p class="tech-label">{{ui.technologies}}:</p>
+    <ul class="tags">
+      {{#each tech}}<li>{{this}}</li>
+      {{/each}}
+    </ul>
+    {{#if credit}}<p class="note">{{credit}}</p>
+    {{/if}}{{#if repo}}<p><a href="{{repo.url}}" rel="noopener noreferrer" target="_blank">{{repo.label}}<span class="visually-hidden"> {{ui.new_tab}}</span></a></p>
+    {{/if}}</li>
+  {{/each}}
+</ul>
