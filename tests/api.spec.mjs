@@ -304,7 +304,11 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
 
   test('TC-42 [AC-09, AC-10, FR-10] browser form talks to the real PHP: success, server-side field error, rate limit', async ({ page }) => {
     // the page is on :4173, PHP on :4174: forward the request unchanged (same method, headers and multipart body)
-    await page.route(API, async (route) => route.fulfill({ response: await route.fetch({ url: ENDPOINT }) }));
+    // In production page and endpoint share one origin, so the proxy presents the browser's request as same-origin (SEC-02).
+    await page.route(API, async (route) => {
+      const headers = { ...route.request().headers(), origin: new URL(ENDPOINT).origin, 'sec-fetch-site': 'same-origin' };
+      await route.fulfill({ response: await route.fetch({ url: ENDPOINT, headers }) });
+    });
     const c = content.kk.contact;
     await page.goto(url('kk', 'contact'));
 
@@ -452,6 +456,35 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     const deny = readFileSync(new URL('../.htaccess', dir), 'utf8');
     expect(deny).toContain('Require all denied');
     expect(existsSync(new URL('../../../../dist/api/vendor/.htaccess', dir).pathname), 'deny rule is part of the release').toBe(true);
+  });
+
+  test('TC-49 [NFR-05, SEC-02] cross-origin POSTs are refused with a generic localized 403; same-origin and header-less requests still work', async ({ request }) => {
+    const own = new URL(ENDPOINT).origin;
+    for (const lang of LANGS) {
+      const generic = content[lang].contact.status.error;
+      const bad = [
+        { Origin: 'https://evil.example' },
+        { Origin: 'null' },
+        { Origin: own.replace(/:\d+$/, ':1') }, // same host, other port
+        { Origin: own, 'Sec-Fetch-Site': 'cross-site' },
+        { 'Sec-Fetch-Site': 'cross-site' },
+      ];
+      for (const headers of bad) {
+        const res = await request.post(ENDPOINT, { form: valid({ lang }), headers });
+        expect(res.status(), JSON.stringify(headers)).toBe(403);
+        expect(await json(res)).toEqual({ ok: false, code: 'forbidden', message: generic });
+      }
+    }
+    expect(mails(), 'no mail for refused posts').toHaveLength(0);
+    expect(existsSync(RATE_DIR) ? readdirSync(RATE_DIR) : [], 'refused posts use no rate-limit slot').toHaveLength(0);
+
+    // allowed: same origin, same origin with fetch metadata, and no Origin at all
+    for (const headers of [{ Origin: own }, { Origin: own, 'Sec-Fetch-Site': 'same-origin' }, {}]) {
+      const res = await request.post(ENDPOINT, { form: valid(), headers });
+      expect(res.status(), JSON.stringify(headers)).toBe(200);
+      expect((await json(res)).ok).toBe(true);
+    }
+    expect(mails()).toHaveLength(3);
   });
 
   test('TC-43 [NFR-05] no PHP warnings, notices or fatal errors were logged during the whole run', async () => {

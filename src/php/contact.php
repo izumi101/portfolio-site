@@ -187,6 +187,32 @@ function send_smtp(array $s, string $to, string $subject, string $body, string $
     }
 }
 
+/** "host" or "host:port" in a comparable form (lower case, default ports dropped), or null when unparsable. */
+function host_key(?string $authority): ?string
+{
+    $u = is_string($authority) && $authority !== '' ? parse_url('//' . $authority) : false;
+    if (!is_array($u) || empty($u['host'])) {
+        return null;
+    }
+    $port = $u['port'] ?? null;
+    return strtolower($u['host']) . (($port === null || $port === 80 || $port === 443) ? '' : ':' . $port);
+}
+
+/** Same-origin check against cross-site form posts (Fetch Metadata plus Origin). Absent headers are allowed. */
+function request_is_same_origin(): bool
+{
+    if (strtolower((string) ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '')) === 'cross-site') {
+        return false;
+    }
+    if (!isset($_SERVER['HTTP_ORIGIN'])) {
+        return true; // non-browser clients and older browsers send no Origin
+    }
+    $origin = (string) $_SERVER['HTTP_ORIGIN']; // "null" (opaque origin) never matches and is rejected
+    $originHost = host_key(preg_match('#^https?://([^/]+)$#i', $origin, $m) === 1 ? $m[1] : null);
+    $ownHost = host_key((string) ($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? ''));
+    return $originHost !== null && $originHost === $ownHost;
+}
+
 // ---- request checks ----
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
@@ -201,6 +227,11 @@ $lang = $_POST['lang'] ?? 'en';
 $lang = (is_string($lang) && isset($all[$lang])) ? $lang : 'en';
 $t = $all[$lang] ?? [];
 $msg = static fn (string $group, string $key, string $fallback): string => (string) ($t[$group][$key] ?? $fallback);
+
+// Cross-origin POSTs (another website posting for its visitors) are refused before anything else is read.
+if (!request_is_same_origin()) {
+    respond(403, ['ok' => false, 'code' => 'forbidden', 'message' => $msg('status', 'error', 'Error')]);
+}
 
 // Honeypot: bots fill it. Pretend success, send nothing.
 // A non-string value (website[]=x) is never sent by the real form, so it counts as a bot as well.
