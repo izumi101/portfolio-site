@@ -1,0 +1,127 @@
+[WebServer] warn  [kk] identical to English (untranslated?): about.skills.items[0]
+[WebServer] warn  [ru] identical to English (untranslated?): about.skills.items[0]
+
+Running 64 tests using 4 workers
+
+  ✓   2 tests/a11y.spec.mjs:26:5 › Accessibility › TC-20 [AC-12, NFR-03] every focusable element is reachable by Tab and shows a visible focus indicator (ru) (2.0s)
+  ✓   4 tests/a11y.spec.mjs:26:5 › Accessibility › TC-20 [AC-12, NFR-03] every focusable element is reachable by Tab and shows a visible focus indicator (kk) (2.0s)
+  ✓   3 tests/a11y.spec.mjs:8:5 › Accessibility › TC-19 [AC-12, NFR-03] first Tab stop is the skip link and it jumps to main on every page (kk) (3.1s)
+  ✓   1 tests/a11y.spec.mjs:8:5 › Accessibility › TC-19 [AC-12, NFR-03] first Tab stop is the skip link and it jumps to main on every page (ru) (3.2s)
+  ✓   6 tests/a11y.spec.mjs:26:5 › Accessibility › TC-20 [AC-12, NFR-03] every focusable element is reachable by Tab and shows a visible focus indicator (en) (1.9s)
+  ✓   5 tests/a11y.spec.mjs:8:5 › Accessibility › TC-19 [AC-12, NFR-03] first Tab stop is the skip link and it jumps to main on every page (en) (3.3s)
+  ✓   8 tests/a11y.spec.mjs:67:5 › Accessibility › TC-22 [NFR-03] text contrast is at least 4.5:1 on every page (light mode) (2.2s)
+  ✓   9 tests/a11y.spec.mjs:67:5 › Accessibility › TC-22 [NFR-03] text contrast is at least 4.5:1 on every page (dark mode) (2.0s)
+  ✓  10 tests/a11y.spec.mjs:109:3 › Accessibility › TC-23 [FR-12] animations are subtle and disabled with prefers-reduced-motion (919ms)
+  ✓  13 tests/content.spec.mjs:30:5 › Content and internationalization › TC-07 [AC-05] Education shows university, major, year and school (kk) (612ms)
+  ✓  14 tests/content.spec.mjs:36:5 › Content and internationalization › TC-08 [AC-06] every Learning subject has a description (kk) (620ms)
+  ✓  12 tests/content.spec.mjs:7:3 › Content and internationalization › TC-06 [AC-04] Kazakh pages contain no English or Russian UI text or placeholders (1.4s)
+  ✓  11 tests/a11y.spec.mjs:120:3 › Accessibility › TC-24 [NFR-05, NFR-10] no console errors, failed requests or CSP violations on any page (2.7s)
+  ✓   7 tests/a11y.spec.mjs:52:3 › Accessibility › TC-21 [AC-13] every image has alt text (the site currently has no images, so the rule holds vacuously) (5.1s)
+  ✓  15 tests/content.spec.mjs:48:5 › Content and internationalization › TC-09 [AC-07] projects have description and technologies; external links are only the allowed ones (kk) (654ms)
+  ✓  17 tests/content.spec.mjs:30:5 › Content and internationalization › TC-07 [AC-05] Education shows university, major, year and school (ru) (475ms)
+  ✓  18 tests/content.spec.mjs:36:5 › Content and internationalization › TC-08 [AC-06] every Learning subject has a description (ru) (618ms)
+  ✓  19 tests/content.spec.mjs:48:5 › Content and internationalization › TC-09 [AC-07] projects have description and technologies; external links are only the allowed ones (ru) (567ms)
+  ✓  16 tests/content.spec.mjs:67:5 › Content and internationalization › TC-10 [AC-08] Contact has form, GitHub link and privacy statement; no phone, address or e-mail (kk) (1.3s)
+  ✓  21 tests/content.spec.mjs:30:5 › Content and internationalization › TC-07 [AC-05] Education shows university, major, year and school (en) (401ms)
+  ✓  22 tests/content.spec.mjs:36:5 › Content and internationalization › TC-08 [AC-06] every Learning subject has a description (en) (572ms)
+  ✓  23 tests/content.spec.mjs:48:5 › Content and internationalization › TC-09 [AC-07] projects have description and technologies; external links are only the allowed ones (en) (754ms)
+  ✓  20 tests/content.spec.mjs:67:5 › Content and internationalization › TC-10 [AC-08] Contact has form, GitHub link and privacy statement; no phone, address or e-mail (ru) (1.3s)
+  ✓  24 tests/content.spec.mjs:67:5 › Content and internationalization › TC-10 [AC-08] Contact has form, GitHub link and privacy statement; no phone, address or e-mail (en) (1.3s)
+  ✓  28 tests/content.spec.mjs:113:3 › Content and internationalization › TC-12 [NFR-09, AC-04] Kazakh letters render as real glyphs, not missing-glyph boxes (402ms)
+  ✓  25 tests/content.spec.mjs:88:5 › Content and internationalization › TC-11 [FR-09, NFR-09] lang, UTF-8, title, description, single h1, hreflang on every page (kk) (1.5s)
+  ✓  26 tests/content.spec.mjs:88:5 › Content and internationalization › TC-11 [FR-09, NFR-09] lang, UTF-8, title, description, single h1, hreflang on every page (ru) (1.4s)
+  ✓  27 tests/content.spec.mjs:88:5 › Content and internationalization › TC-11 [FR-09, NFR-09] lang, UTF-8, title, description, single h1, hreflang on every page (en) (1.4s)
+  ✓  30 tests/errors.spec.mjs:14:5 › 404, no-JS and links › TC-25b [AC-14] localized 404 page has heading and link to home (kk) (439ms)
+  ✓  31 tests/errors.spec.mjs:14:5 › 404, no-JS and links › TC-25b [AC-14] localized 404 page has heading and link to home (ru) (572ms)
+  ✓  29 tests/errors.spec.mjs:5:3 › 404, no-JS and links › TC-25 [AC-14, FR-11] unknown URL returns 404 with links to every language home (749ms)
+  ✓  35 tests/errors.spec.mjs:80:3 › 404, no-JS and links › TC-28 [FR-09] sitemap lists every page in every language with alternates; robots.txt points to it (built with SITE_URL) (61ms)
+  ✓  32 tests/errors.spec.mjs:14:5 › 404, no-JS and links › TC-25b [AC-14] localized 404 page has heading and link to home (en) (516ms)
+  ✓  37 tests/form.spec.mjs:41:5 › Contact form (kk) › TC-14 [AC-10, FR-10] valid input is POSTed and a localized success message appears (kk) (634ms)
+  ✓  33 tests/errors.spec.mjs:25:3 › 404, no-JS and links › TC-26 [NFR-10] without JavaScript the site is readable, navigable and the root offers language links (1.2s)
+  ✓  36 tests/form.spec.mjs:8:5 › Contact form (kk) › TC-13 [AC-09, FR-10] invalid input shows localized errors next to fields and sends nothing (kk) (908ms)
+  ✓  39 tests/form.spec.mjs:8:5 › Contact form (ru) › TC-13 [AC-09, FR-10] invalid input shows localized errors next to fields and sends nothing (ru) (788ms)
+  ✓  40 tests/form.spec.mjs:41:5 › Contact form (ru) › TC-14 [AC-10, FR-10] valid input is POSTed and a localized success message appears (ru) (694ms)
+  ✓  42 tests/form.spec.mjs:8:5 › Contact form (en) › TC-13 [AC-09, FR-10] invalid input shows localized errors next to fields and sends nothing (en) (714ms)
+  ✓  38 tests/form.spec.mjs:60:5 › Contact form (kk) › TC-15 [FR-10] server and network failures show a localized error with a fallback hint, never an e-mail (kk) (1.6s)
+  ✓  43 tests/form.spec.mjs:41:5 › Contact form (en) › TC-14 [AC-10, FR-10] valid input is POSTed and a localized success message appears (en) (603ms)
+  ✓  41 tests/form.spec.mjs:60:5 › Contact form (ru) › TC-15 [FR-10] server and network failures show a localized error with a fallback hint, never an e-mail (ru) (1.6s)
+  ✓  45 tests/navigation.spec.mjs:6:5 › Navigation and language switching › TC-01 [AC-01] first screen at 360x640 shows name, intro, programme and language selector (kk) (268ms)
+  ✓  46 tests/navigation.spec.mjs:6:5 › Navigation and language switching › TC-01 [AC-01] first screen at 360x640 shows name, intro, programme and language selector (ru) (301ms)
+  ✓  47 tests/navigation.spec.mjs:6:5 › Navigation and language switching › TC-01 [AC-01] first screen at 360x640 shows name, intro, programme and language selector (en) (319ms)
+  ✓  44 tests/form.spec.mjs:60:5 › Contact form (en) › TC-15 [FR-10] server and network failures show a localized error with a fallback hint, never an e-mail (en) (1.4s)
+  ✓  48 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching kk -> ru keeps the same page on all 7 pages (1.5s)
+  ✓  50 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching ru -> kk keeps the same page on all 7 pages (1.4s)
+  ✓  49 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching kk -> en keeps the same page on all 7 pages (1.7s)
+  ✓  51 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching ru -> en keeps the same page on all 7 pages (1.6s)
+  ✓  53 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching en -> ru keeps the same page on all 7 pages (1.8s)
+  ✓  52 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching en -> kk keeps the same page on all 7 pages (2.4s)
+  ✓  54 tests/navigation.spec.mjs:38:3 › Navigation and language switching › TC-03 [AC-03] chosen language is remembered and used by the root page (1.8s)
+  ✘  34 tests/errors.spec.mjs:48:3 › 404, no-JS and links › TC-27 [NFR-10] all internal links, stylesheets and scripts resolve; external links are only the allowed GitHub URLs (3.0s)
+  ✓  56 tests/navigation.spec.mjs:68:5 › Navigation and language switching › TC-05 [NFR-02] every page is one click from home, nav marks the current page (kk) (2.6s)
+  ✓  57 tests/navigation.spec.mjs:68:5 › Navigation and language switching › TC-05 [NFR-02] every page is one click from home, nav marks the current page (ru) (2.7s)
+  ✓  55 tests/navigation.spec.mjs:50:3 › Navigation and language switching › TC-04 [AC-03] root page falls back to browser language, then English; ignores bad stored value (4.2s)
+  ✓  58 tests/responsive.spec.mjs:9:5 › Responsive layout › TC-16 [AC-11, NFR-01] no horizontal scroll at 320 px on every page (kk) (2.5s)
+  ✓  61 tests/responsive.spec.mjs:9:5 › Responsive layout › TC-16 [AC-11, NFR-01] no horizontal scroll at 320 px on every page (en) (4.0s)
+  ✓  60 tests/responsive.spec.mjs:9:5 › Responsive layout › TC-16 [AC-11, NFR-01] no horizontal scroll at 320 px on every page (ru) (4.0s)
+  ✓  62 tests/responsive.spec.mjs:24:3 › Responsive layout › TC-17 [AC-11] mobile menu works by touch at 320 px and by keyboard (3.6s)
+  ✓  59 tests/navigation.spec.mjs:68:5 › Navigation and language switching › TC-05 [NFR-02] every page is one click from home, nav marks the current page (en) (7.3s)
+  ✓  64 tests/responsive.spec.mjs:51:5 › Responsive layout › TC-18 [NFR-01] layout at 1280 px: no horizontal scroll, full nav, centred readable column (5.6s)
+  ✓  63 tests/responsive.spec.mjs:51:5 › Responsive layout › TC-18 [NFR-01] layout at 768 px: no horizontal scroll, full nav, centred readable column (5.7s)
+
+
+  1) tests/errors.spec.mjs:48:3 › 404, no-JS and links › TC-27 [NFR-10] all internal links, stylesheets and scripts resolve; external links are only the allowed GitHub URLs 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  0
+    + Received  + 21
+
+      Array [
+    +   "http://127.0.0.1:4173/en/",
+    +   "http://127.0.0.1:4173/en/about.html",
+    +   "http://127.0.0.1:4173/en/contact.html",
+    +   "http://127.0.0.1:4173/en/education.html",
+    +   "http://127.0.0.1:4173/en/learning.html",
+    +   "http://127.0.0.1:4173/en/plans.html",
+    +   "http://127.0.0.1:4173/en/projects.html",
+    +   "http://127.0.0.1:4173/kk/",
+    +   "http://127.0.0.1:4173/kk/about.html",
+    +   "http://127.0.0.1:4173/kk/contact.html",
+    +   "http://127.0.0.1:4173/kk/education.html",
+    +   "http://127.0.0.1:4173/kk/learning.html",
+    +   "http://127.0.0.1:4173/kk/plans.html",
+    +   "http://127.0.0.1:4173/kk/projects.html",
+    +   "http://127.0.0.1:4173/ru/",
+    +   "http://127.0.0.1:4173/ru/about.html",
+    +   "http://127.0.0.1:4173/ru/contact.html",
+    +   "http://127.0.0.1:4173/ru/education.html",
+    +   "http://127.0.0.1:4173/ru/learning.html",
+    +   "http://127.0.0.1:4173/ru/plans.html",
+    +   "http://127.0.0.1:4173/ru/projects.html",
+        "https://github.com/HiEventsDev/Hi.Events",
+        "https://github.com/izumi101",
+        "https://github.com/izumi101/EventHub",
+      ]
+
+      72 |       expect(res.status(), href).toBe(200);
+      73 |     }
+    > 74 |     expect([...external].sort()).toEqual(
+         |                                  ^
+      75 |       ['https://github.com/HiEventsDev/Hi.Events', 'https://github.com/izumi101', 'https://github.com/izumi101/EventHub'].sort(),
+      76 |     );
+      77 |     test.info().annotations.push({ type: 'note', description: `${internal.size} internal URLs checked` });
+        at /Users/ali.nd/Desktop/portfolio-site/tests/errors.spec.mjs:74:34
+
+    Error Context: test-results/errors-404-no-JS-and-links-51975-nly-the-allowed-GitHub-URLs/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/errors-404-no-JS-and-links-51975-nly-the-allowed-GitHub-URLs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/errors-404-no-JS-and-links-51975-nly-the-allowed-GitHub-URLs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/errors.spec.mjs:48:3 › 404, no-JS and links › TC-27 [NFR-10] all internal links, stylesheets and scripts resolve; external links are only the allowed GitHub URLs 
+  63 passed (36.9s)

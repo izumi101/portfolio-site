@@ -1,0 +1,57 @@
+→ crawling dist
+[200] dist
+[200] dist/css/styles.css
+[200] dist/js/redirect.js
+[200] dist/kk/
+[200] dist/ru/
+[200] dist/en/
+[200] dist/js/main.js
+[200] dist/kk/education.html
+[200] dist/kk/learning.html
+[200] dist/kk/projects.html
+[200] dist/ru/education.html
+[200] dist/kk/about.html
+[200] dist/en/education.html
+[200] dist/kk/plans.html
+[200] dist/kk/contact.html
+[200] dist/ru/learning.html
+[200] dist/ru/projects.html
+[200] dist/ru/about.html
+[200] dist/ru/plans.html
+[200] dist/ru/contact.html
+[200] dist/en/learning.html
+[200] dist/en/projects.html
+[200] dist/en/about.html
+[200] dist/en/plans.html
+[200] dist/en/contact.html
+
+  [200] dist
+dist
+  [200] dist/css/styles.css
+  [200] dist/js/redirect.js
+  [200] dist/kk/
+  [200] dist/ru/
+  [200] dist/en/
+dist/kk/
+  [200] dist/js/main.js
+  [200] dist/kk/education.html
+  [200] dist/kk/learning.html
+  [200] dist/kk/projects.html
+  [200] dist/kk/about.html
+  [200] dist/kk/plans.html
+  [200] dist/kk/contact.html
+dist/ru/
+  [200] dist/ru/education.html
+  [200] dist/ru/learning.html
+  [200] dist/ru/projects.html
+  [200] dist/ru/about.html
+  [200] dist/ru/plans.html
+  [200] dist/ru/contact.html
+dist/en/
+  [200] dist/en/education.html
+  [200] dist/en/learning.html
+  [200] dist/en/projects.html
+  [200] dist/en/about.html
+  [200] dist/en/plans.html
+  [200] dist/en/contact.html
+✓ Successfully scanned 25 links in 0.069 seconds.

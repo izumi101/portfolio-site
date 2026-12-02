@@ -1,0 +1,28 @@
+Running Pa11y on 25 URLs:
+ > http://127.0.0.1:4173/ru/ - 0 errors
+ > http://127.0.0.1:4173/kk/ - 0 errors
+ > http://127.0.0.1:4173/kk/education.html - 0 errors
+ > http://127.0.0.1:4173/kk/learning.html - 0 errors
+ > http://127.0.0.1:4173/kk/projects.html - 0 errors
+ > http://127.0.0.1:4173/kk/about.html - 0 errors
+ > http://127.0.0.1:4173/kk/plans.html - 0 errors
+ > http://127.0.0.1:4173/kk/contact.html - 0 errors
+ > http://127.0.0.1:4173/kk/404.html - 0 errors
+ > http://127.0.0.1:4173/ru/ - 0 errors
+ > http://127.0.0.1:4173/ru/education.html - 0 errors
+ > http://127.0.0.1:4173/ru/learning.html - 0 errors
+ > http://127.0.0.1:4173/ru/projects.html - 0 errors
+ > http://127.0.0.1:4173/ru/about.html - 0 errors
+ > http://127.0.0.1:4173/ru/plans.html - 0 errors
+ > http://127.0.0.1:4173/ru/contact.html - 0 errors
+ > http://127.0.0.1:4173/ru/404.html - 0 errors
+ > http://127.0.0.1:4173/en/ - 0 errors
+ > http://127.0.0.1:4173/en/education.html - 0 errors
+ > http://127.0.0.1:4173/en/learning.html - 0 errors
+ > http://127.0.0.1:4173/en/projects.html - 0 errors
+ > http://127.0.0.1:4173/en/about.html - 0 errors
+ > http://127.0.0.1:4173/en/plans.html - 0 errors
+ > http://127.0.0.1:4173/en/contact.html - 0 errors
+ > http://127.0.0.1:4173/en/404.html - 0 errors
+
+✔ 25/25 URLs passed

@@ -1,0 +1,4 @@
+desktop-en: perf=100 a11y=100 best=100 seo=90 transfer=17KB LCP=250ms CLS=0 (lighthouse 13.6.0)
+desktop-kk: perf=100 a11y=100 best=100 seo=90 transfer=18KB LCP=250ms CLS=0 (lighthouse 13.6.0)
+mobile-en: perf=71 a11y=100 best=100 seo=90 transfer=17KB LCP=768ms CLS=0.1244194655274795 (lighthouse 13.6.0)
+mobile-kk: perf=96 a11y=100 best=100 seo=90 transfer=18KB LCP=752ms CLS=0.1265753367091385 (lighthouse 13.6.0)

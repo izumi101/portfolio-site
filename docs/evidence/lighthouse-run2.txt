@@ -1,0 +1,8 @@
+desktop-en-contact: perf=100 a11y=100 best=100 seo=100 transfer=20KB LCP=243ms TBT=0ms CLS=0.000
+desktop-kk-contact: perf=100 a11y=100 best=100 seo=100 transfer=21KB LCP=290ms TBT=0ms CLS=0.000
+desktop-ru-contact: perf=100 a11y=100 best=100 seo=100 transfer=21KB LCP=250ms TBT=0ms CLS=0.000
+mobile-en-1: perf=100 a11y=100 best=100 seo=100 transfer=18KB LCP=902ms TBT=0ms CLS=0.000
+mobile-en-2: perf=100 a11y=100 best=100 seo=100 transfer=18KB LCP=902ms TBT=0ms CLS=0.000
+mobile-en-3: perf=100 a11y=100 best=100 seo=100 transfer=18KB LCP=902ms TBT=0ms CLS=0.000
+mobile-kk-1: perf=100 a11y=100 best=100 seo=100 transfer=19KB LCP=903ms TBT=0ms CLS=0.000
+mobile-ru-1: perf=100 a11y=100 best=100 seo=100 transfer=19KB LCP=903ms TBT=0ms CLS=0.000
