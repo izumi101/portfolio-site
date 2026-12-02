@@ -67,7 +67,7 @@ export function checkI18n(bundles = loadBundles()) {
   }
   for (const lang of ['kk', 'ru']) {
     for (const [key, v] of Object.entries(flat[lang])) {
-      if (typeof v === 'string' && v.length > 25 && v === flat.en[key] && !v.includes('TODO(Ali)')) {
+      if (typeof v === 'string' && v.length > 25 && v === flat.en[key] && !/^https?:\/\//.test(v) && !v.includes('TODO(Ali)')) {
         warnings.push(`[${lang}] identical to English (untranslated?): ${key}`);
       }
     }

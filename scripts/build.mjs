@@ -145,7 +145,7 @@ function main() {
         links: Object.fromEntries(PAGES.map((p) => [p, hrefFor(lang, p)])),
         navItems: PAGES.map((p) => ({
           href: hrefFor(lang, p),
-          label: data.nav[p],
+          label: data.nav[p === 'index' ? 'home' : p],
           current: p === name,
         })),
         langs: langs.map((l) => ({ ...l, href: `/${l.code}/${is404 ? '404' : name === 'index' ? '' : name}${name === 'index' ? '' : '.html'}`, current: l.code === lang })),
