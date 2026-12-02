@@ -1,0 +1,238 @@
+{
+  "meta": {
+    "pages": {
+      "index": {
+        "title": "Ali Nurkadyr — Information Systems student, Almaty",
+        "description": "Personal website of Ali Nurkadyr, a third-year Information Systems student at KBTU in Almaty working on requirements, operator tools and full-stack projects."
+      },
+      "education": {
+        "title": "Education — Ali Nurkadyr",
+        "description": "Kazakh-British Technical University, Information Systems, 3rd year, and previous school."
+      },
+      "learning": {
+        "title": "Learning — Ali Nurkadyr",
+        "description": "Selected courses: cybersecurity, Django REST Framework, software engineering, Linux, business and databases."
+      },
+      "projects": {
+        "title": "Projects — Ali Nurkadyr",
+        "description": "EventHub, an AI call-quality analysis agent, an operator console prototype and a habit tracker."
+      },
+      "about": {
+        "title": "About me — Ali Nurkadyr",
+        "description": "Interests, work, skills and achievements of Ali Nurkadyr."
+      },
+      "plans": {
+        "title": "Plans — Ali Nurkadyr",
+        "description": "Study and career plans: backend development, a student internship in summer 2027 and AI engineering."
+      },
+      "contact": {
+        "title": "Contact — Ali Nurkadyr",
+        "description": "Contact form, GitHub link and privacy statement."
+      },
+      "404": {
+        "title": "Page not found — Ali Nurkadyr",
+        "description": "The requested page does not exist."
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "learning": "Learning",
+    "projects": "Projects",
+    "about": "About me",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "ui": {
+    "skip_link": "Skip to content",
+    "nav_label": "Main navigation",
+    "menu": "Menu",
+    "language_label": "Language",
+    "footer_github": "GitHub",
+    "footer_privacy": "Privacy",
+    "new_tab": "(opens in a new tab)",
+    "technologies": "Technologies"
+  },
+  "home": {
+    "h1": "Ali Nurkadyr",
+    "role": "Information Systems student · KBTU, Almaty",
+    "intro": "Third-year Information Systems student at KBTU in Almaty. I work with requirements and operator tools in an online-banking department and build full-stack projects with Python/Django and Angular.",
+    "cta_projects": "See projects",
+    "cta_contact": "Contact",
+    "highlights_title": "Highlights",
+    "education": {
+      "title": "Education",
+      "text": "Information Systems, 3rd year, Kazakh-British Technical University.",
+      "link": "More about my education"
+    },
+    "projects": {
+      "title": "Projects",
+      "text": "EventHub, an AI call-quality analysis agent and other work.",
+      "link": "See all projects"
+    },
+    "plans": {
+      "title": "Plans",
+      "text": "A student internship in summer 2027, then a junior backend role.",
+      "link": "Read my plans"
+    }
+  },
+  "education": {
+    "h1": "Education",
+    "intro": "I study Information Systems in Almaty.",
+    "facts": [
+      { "label": "University", "value": "Kazakh-British Technical University (KBTU), Almaty" },
+      { "label": "Major", "value": "Information Systems" },
+      { "label": "Year", "value": "3rd year (about two years to graduation)" },
+      { "label": "Previous school", "value": "Gymnasium No. 11, Almaty (11 years of study)" },
+      { "label": "Languages", "value": "Kazakh (native), Russian (native), English (C1)" }
+    ]
+  },
+  "learning": {
+    "h1": "Learning",
+    "intro": "Selected courses and what they covered. Subject names only, no grades.",
+    "items": [
+      {
+        "title": "Cybersecurity Essentials",
+        "text": "Cisco Networking Academy course at KBTU. Hands-on labs in Packet Tracer and a Linux lab VM. Topics include hashing and encryption, OWASP, authentication and authorization, TACACS+/RADIUS and endpoint security."
+      },
+      {
+        "title": "Django and Django REST Framework",
+        "text": "Backend course: models, serializers, generic views and viewsets, routers, JWT authentication and permissions."
+      },
+      {
+        "title": "Software Engineering",
+        "text": "Practice course on AI-driven software engineering, with practice assignments."
+      },
+      {
+        "title": "Linux fundamentals",
+        "text": "Red Hat style labs on processes and signals."
+      },
+      {
+        "title": "Fundamentals of Business for Information Systems",
+        "text": "Course with a team midterm project."
+      },
+      {
+        "title": "Databases",
+        "text": "Completed course."
+      }
+    ]
+  },
+  "projects": {
+    "h1": "Projects",
+    "intro": "Generic descriptions only: no internal or company data and no names of teammates.",
+    "items": [
+      {
+        "name": "EventHub",
+        "summary": "Full-stack event ticketing platform, a KBTU team project. I am the team lead.",
+        "tech": ["Angular", "Django/DRF", "PostgreSQL", "Docker", "Redis caching"],
+        "credit": "Adapted from the open-source Hi.Events platform with a rewritten stack. Original project licence: TODO(Ali) confirm the Hi.Events licence name and link to it.",
+        "repo": { "label": "Repository on GitHub", "url": "https://github.com/izumi101/EventHub" }
+      },
+      {
+        "name": "AI call-quality analysis agent",
+        "summary": "An AI agent that analyzes the quality of sales calls: it pulls calls through a CRM API, transcribes them and checks them against a checklist, for example ignored client questions or unkept promises. No real calls or company data are shown.",
+        "tech": ["TODO(Ali) list the technologies"]
+      },
+      {
+        "name": "Operator console prototype",
+        "summary": "HTML prototype of an operator workspace for card-file style lookup. Generic description only, no screenshots.",
+        "tech": ["HTML"]
+      },
+      {
+        "name": "Habit tracker",
+        "summary": "Personal habit tracker built with Claude Code, for my own use, not for production.",
+        "tech": ["Claude Code"]
+      }
+    ]
+  },
+  "about": {
+    "h1": "About me",
+    "intro": "I am from Almaty, Kazakhstan. This page covers what I am interested in, where I work and what I can do.",
+    "interests": {
+      "title": "Interests",
+      "items": ["Technology", "Central Asian and Mongol history", "Practical problem solving"],
+      "research": "Research interest: AI-based personalized learning systems."
+    },
+    "work": {
+      "title": "Work",
+      "role": "Freedom Bank Kazakhstan, Online Bank Department: operations and requirements analysis",
+      "period": "11 September 2025 – present",
+      "text": "I write documentation and requirements, design screens and interface mockups for operators, and support process work."
+    },
+    "skills": {
+      "title": "Skills",
+      "items": [
+        "Python, Django/DRF, Angular",
+        "PostgreSQL, SQL and PL/SQL",
+        "Java (OOP), Git, Docker (basic)",
+        "Networking at CCNA level",
+        "Requirements analysis, BRD writing, UI mockups",
+        "AI-assisted development with Claude Code: AI agents write the code, I direct and review it manually"
+      ]
+    },
+    "achievements": {
+      "title": "Achievements",
+      "items": ["Team lead of the EventHub project (KBTU course team)"]
+    }
+  },
+  "plans": {
+    "h1": "Plans",
+    "intro": "Where I want to go next.",
+    "items": [
+      {
+        "title": "Backend development",
+        "text": "A backend development career. Go and Python/Node are being considered, with a study plan toward it."
+      },
+      {
+        "title": "Internship and first role",
+        "text": "A student internship in summer 2027 and a junior backend role afterwards."
+      },
+      {
+        "title": "Freelance web development",
+        "text": "Interest in freelance web development and in building a portfolio."
+      },
+      {
+        "title": "LLM and AI engineering",
+        "text": "Interest in LLM/AI engineering as a possible direction."
+      }
+    ]
+  },
+  "contact": {
+    "h1": "Contact",
+    "intro": "The form below is the best way to reach me. The address it sends to is not shown on this page.",
+    "form": {
+      "name": "Name",
+      "email": "E-mail",
+      "message": "Message",
+      "send": "Send",
+      "sending": "Sending…",
+      "honeypot": "Leave this field empty"
+    },
+    "validation": {
+      "name_required": "Please enter your name.",
+      "email_required": "Please enter your e-mail.",
+      "email_invalid": "Please enter a valid e-mail address.",
+      "message_required": "Please enter a message.",
+      "message_short": "The message must be at least 10 characters."
+    },
+    "status": {
+      "success": "Thank you! Your message was sent.",
+      "error": "The message could not be sent. Please try again later."
+    },
+    "github": {
+      "title": "Professional links",
+      "text": "Code and projects:",
+      "link": "GitHub"
+    },
+    "privacy": {
+      "title": "Privacy statement",
+      "text": "This website does not use cookies for tracking and does not collect analytics. Your language choice is stored only in your browser. If you send a message through the contact form, your name, e-mail and text are used only to reply to you and are not shared. I do not publish my phone number, home address, grades or documents."
+    }
+  },
+  "404": {
+    "h1": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "home": "Go to the home page"
+  }
+}
