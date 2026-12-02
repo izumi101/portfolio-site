@@ -1,0 +1,524 @@
+[WebServer] warn  [kk] identical to English (untranslated?): about.skills.items[0]
+[WebServer] warn  [ru] identical to English (untranslated?): about.skills.items[0]
+[WebServer] [18315] [Wed Dec  2 14:55:31 2026] PHP 8.6.0 Development Server (http://127.0.0.1:4174) started
+[WebServer] [18316] [Wed Dec  2 14:55:31 2026] PHP 8.6.0 Development Server (http://127.0.0.1:4174) started
+[WebServer] [18317] [Wed Dec  2 14:55:31 2026] PHP 8.6.0 Development Server (http://127.0.0.1:4174) started
+[WebServer] [18312] [Wed Dec  2 14:55:31 2026] PHP 8.6.0 Development Server (http://127.0.0.1:4174) started
+[WebServer] [18318] [Wed Dec  2 14:55:31 2026] PHP 8.6.0 Development Server (http://127.0.0.1:4174) started
+[WebServer] [18318] [Wed Dec  2 14:55:31 2026] 127.0.0.1:60401 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:31 2026] 127.0.0.1:60401 Closed without sending a request; it was probably just an unused speculative preconnection
+[WebServer] [18318] [Wed Dec  2 14:55:31 2026] 127.0.0.1:60401 Closing
+
+Running 92 tests using 4 workers
+
+  ✓   1 tests/a11y.spec.mjs:26:5 › Accessibility › TC-20 [AC-12, NFR-03] every focusable element is reachable by Tab and shows a visible focus indicator (ru) (1.8s)
+  ✓   2 tests/a11y.spec.mjs:26:5 › Accessibility › TC-20 [AC-12, NFR-03] every focusable element is reachable by Tab and shows a visible focus indicator (kk) (1.9s)
+  ✓   3 tests/a11y.spec.mjs:8:5 › Accessibility › TC-19 [AC-12, NFR-03] first Tab stop is the skip link and it jumps to main on every page (ru) (2.7s)
+  ✓   6 tests/a11y.spec.mjs:26:5 › Accessibility › TC-20 [AC-12, NFR-03] every focusable element is reachable by Tab and shows a visible focus indicator (en) (918ms)
+  ✓   4 tests/a11y.spec.mjs:8:5 › Accessibility › TC-19 [AC-12, NFR-03] first Tab stop is the skip link and it jumps to main on every page (kk) (3.0s)
+  ✓   8 tests/a11y.spec.mjs:67:5 › Accessibility › TC-22 [NFR-03] text contrast is at least 4.5:1 on every page (light mode) (946ms)
+  ✓   9 tests/a11y.spec.mjs:67:5 › Accessibility › TC-22 [NFR-03] text contrast is at least 4.5:1 on every page (dark mode) (838ms)
+  ✓   5 tests/a11y.spec.mjs:8:5 › Accessibility › TC-19 [AC-12, NFR-03] first Tab stop is the skip link and it jumps to main on every page (en) (2.3s)
+  ✓  10 tests/a11y.spec.mjs:109:3 › Accessibility › TC-23 [FR-12] animations are subtle and disabled with prefers-reduced-motion (450ms)
+[WebServer] [18312] [Wed Dec  2 14:55:37 2026] 127.0.0.1:60436 Accepted
+  ✓  13 tests/content.spec.mjs:7:3 › Content and internationalization › TC-06 [AC-04] Kazakh pages contain no English or Russian UI text or placeholders (798ms)
+  ✓  11 tests/a11y.spec.mjs:120:3 › Accessibility › TC-24 [NFR-05, NFR-10] no console errors, failed requests or CSP violations on any page (1.2s)
+  ✓   7 tests/a11y.spec.mjs:52:3 › Accessibility › TC-21 [AC-13] every image has alt text (the site currently has no images, so the rule holds vacuously) (2.3s)
+  ✓  14 tests/content.spec.mjs:30:5 › Content and internationalization › TC-07 [AC-05] Education shows university, major, year and school (kk) (334ms)
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60436 [200]: POST /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60436 Closing
+  ✓  12 tests/api.spec.mjs:68:5 › contact.php (real PHP, mocked sendmail) › TC-29 [FR-10, AC-10] valid input is accepted, mail is handed to the mock only, JSON is localized (kk) (1.2s)
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60451 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60451 [400]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60451 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60452 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60452 [400]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60452 Closing
+  ✓  15 tests/content.spec.mjs:36:5 › Content and internationalization › TC-08 [AC-06] every Learning subject has a description (kk) (373ms)
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60453 Accepted
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60453 [400]: POST /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60453 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60454 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60454 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60454 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60455 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60455 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60455 Closing
+  ✓  18 tests/api.spec.mjs:83:5 › contact.php (real PHP, mocked sendmail) › TC-30 [AC-09, FR-10] invalid e-mail is rejected with a localized field error and nothing is sent (kk) (49ms)
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60456 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60456 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60456 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60457 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60457 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60457 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60458 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60458 [400]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60458 Closing
+  ✓  20 tests/api.spec.mjs:98:5 › contact.php (real PHP, mocked sendmail) › TC-31 [AC-09, FR-10] empty, whitespace-only and missing fields give localized required errors (kk) (37ms)
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60460 Accepted
+  ✓  16 tests/content.spec.mjs:48:5 › Content and internationalization › TC-09 [AC-07] projects have description and technologies; external links are only the allowed ones (kk) (457ms)
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60460 [200]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60460 Closing
+  ✓  21 tests/api.spec.mjs:68:5 › contact.php (real PHP, mocked sendmail) › TC-29 [FR-10, AC-10] valid input is accepted, mail is handed to the mock only, JSON is localized (ru) (64ms)
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60463 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60463 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60463 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60464 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60464 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60464 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60465 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60465 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60465 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60466 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60466 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60466 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60467 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60467 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60467 Closing
+  ✓  23 tests/api.spec.mjs:83:5 › contact.php (real PHP, mocked sendmail) › TC-30 [AC-09, FR-10] invalid e-mail is rejected with a localized field error and nothing is sent (ru) (59ms)
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60471 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60471 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60471 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60472 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60472 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60472 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60473 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60473 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60473 Closing
+  ✓  24 tests/api.spec.mjs:98:5 › contact.php (real PHP, mocked sendmail) › TC-31 [AC-09, FR-10] empty, whitespace-only and missing fields give localized required errors (ru) (51ms)
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60474 Accepted
+  ✓  19 tests/content.spec.mjs:30:5 › Content and internationalization › TC-07 [AC-05] Education shows university, major, year and school (ru) (312ms)
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60474 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60474 Closing
+  ✓  25 tests/api.spec.mjs:68:5 › contact.php (real PHP, mocked sendmail) › TC-29 [FR-10, AC-10] valid input is accepted, mail is handed to the mock only, JSON is localized (en) (53ms)
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60476 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60476 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60476 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60479 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60479 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60479 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60480 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60480 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60480 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60481 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60481 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60481 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60482 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60482 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60482 Closing
+  ✓  27 tests/api.spec.mjs:83:5 › contact.php (real PHP, mocked sendmail) › TC-30 [AC-09, FR-10] invalid e-mail is rejected with a localized field error and nothing is sent (en) (82ms)
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60483 Accepted
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60483 [400]: POST /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60483 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60484 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60484 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60484 Closing
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60485 Accepted
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60485 [400]: POST /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60485 Closing
+  ✓  28 tests/api.spec.mjs:98:5 › contact.php (real PHP, mocked sendmail) › TC-31 [AC-09, FR-10] empty, whitespace-only and missing fields give localized required errors (en) (29ms)
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60486 Accepted
+  ✓  22 tests/content.spec.mjs:36:5 › Content and internationalization › TC-08 [AC-06] every Learning subject has a description (ru) (404ms)
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60486 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60486 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60490 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60490 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60490 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60491 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60491 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60491 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60492 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60492 [400]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60492 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60493 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60493 [400]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60493 Closing
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60494 Accepted
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60494 [400]: POST /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60494 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60495 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60495 [400]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60495 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60496 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60496 [413]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60496 Closing
+  ✓  26 tests/content.spec.mjs:48:5 › Content and internationalization › TC-09 [AC-07] projects have description and technologies; external links are only the allowed ones (ru) (365ms)
+  ✓  29 tests/api.spec.mjs:109:3 › contact.php (real PHP, mocked sendmail) › TC-32 [FR-10] length limits: boundaries accepted, one over rejected, oversized body gets 413 (211ms)
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60497 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60497 [200]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60497 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60498 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60498 [200]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60498 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60499 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60499 [200]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60499 Closing
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60500 Accepted
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60500 [200]: POST /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60500 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60501 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60501 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60501 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60502 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60502 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60502 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60503 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60503 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60503 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60507 Accepted
+  ✓  17 tests/content.spec.mjs:67:5 › Content and internationalization › TC-10 [AC-08] Contact has form, GitHub link and privacy statement; no phone, address or e-mail (kk) (887ms)
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60507 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60507 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:39 2026] 127.0.0.1:60508 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60508 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60508 Closing
+  ✓  32 tests/api.spec.mjs:145:3 › contact.php (real PHP, mocked sendmail) › TC-33 [R-07] honeypot: bots get a fake success, no mail is sent and no rate-limit slot is used (194ms)
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60509 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60509 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60509 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60513 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60513 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60513 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60514 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60514 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60514 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60515 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60515 [429]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60515 Closing
+  ✓  34 tests/api.spec.mjs:161:5 › contact.php (real PHP, mocked sendmail) › TC-34 [R-07] rate limit: 4th valid request within an hour gets 429 and a localized message (kk) (123ms)
+  ✓  31 tests/content.spec.mjs:30:5 › Content and internationalization › TC-07 [AC-05] Education shows university, major, year and school (en) (331ms)
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60516 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60516 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60516 Closing
+[WebServer] [18312] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60518 Accepted
+[WebServer] [18312] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60518 [200]: POST /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60518 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60521 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60521 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60521 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60522 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60522 [429]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60522 Closing
+  ✓  35 tests/api.spec.mjs:161:5 › contact.php (real PHP, mocked sendmail) › TC-34 [R-07] rate limit: 4th valid request within an hour gets 429 and a localized message (ru) (117ms)
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60523 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60523 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60523 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60524 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60524 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60524 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60525 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60525 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60525 Closing
+  ✓  33 tests/content.spec.mjs:36:5 › Content and internationalization › TC-08 [AC-06] every Learning subject has a description (en) (459ms)
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60527 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60527 [429]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60527 Closing
+  ✓  37 tests/api.spec.mjs:161:5 › contact.php (real PHP, mocked sendmail) › TC-34 [R-07] rate limit: 4th valid request within an hour gets 429 and a localized message (en) (136ms)
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60530 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60530 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60530 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60531 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60531 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60531 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60532 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60532 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60532 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60533 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60533 [400]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60533 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60534 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60534 [400]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60534 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60535 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60535 [400]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60535 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60536 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60536 [200]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60536 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60537 Accepted
+  ✓  30 tests/content.spec.mjs:67:5 › Content and internationalization › TC-10 [AC-08] Contact has form, GitHub link and privacy statement; no phone, address or e-mail (ru) (882ms)
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60537 [200]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60537 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60538 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60538 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60538 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60539 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60539 [429]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60539 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60540 Accepted
+  ✓  36 tests/content.spec.mjs:48:5 › Content and internationalization › TC-09 [AC-07] projects have description and technologies; external links are only the allowed ones (en) (425ms)
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60540 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60540 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60542 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60543 Accepted
+[WebServer] [18312] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60545 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60544 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60546 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60547 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60542 [200]: POST /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60545 [200]: POST /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60545 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60542 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60543 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60543 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60544 [429]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60544 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60546 [429]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60546 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60547 [429]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60547 Closing
+  ✓  39 tests/api.spec.mjs:172:3 › contact.php (real PHP, mocked sendmail) › TC-35 [R-07] rate limit details: invalid requests do not count, entries expire after one hour, stores only hashes, is race-safe (254ms)
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60550 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60550 [502]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60550 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60552 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60552 [502]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60552 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60555 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60555 [502]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60555 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60556 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60556 [502]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60556 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60560 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60560 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60560 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60561 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60561 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60561 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60562 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60562 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:40 2026] 127.0.0.1:60562 Closing
+  ✓  42 tests/api.spec.mjs:204:3 › contact.php (real PHP, mocked sendmail) › TC-36 [FR-10] a failed send returns 502 with the localized error and does not use up the visitor quota (299ms)
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60563 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60563 [405]: GET /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60563 Closing
+[WebServer] [18312] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60564 Accepted
+[WebServer] [18312] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60564 [405]: PUT /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60564 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60565 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60565 [405]: DELETE /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60565 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60566 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60566 [405]: PATCH /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60566 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60567 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60567 [405]: OPTIONS /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60567 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60568 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60568 [405]: HEAD /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60568 Closing
+  ✓  43 tests/api.spec.mjs:215:3 › contact.php (real PHP, mocked sendmail) › TC-37 [NFR-05] only POST is accepted: other methods get 405 with Allow: POST and no mail (38ms)
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60569 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60569 [500]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60569 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60570 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60570 [500]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60570 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60571 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60571 [500]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60571 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60572 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60572 [500]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60572 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60573 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60573 [500]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60573 Closing
+  ✓  44 tests/api.spec.mjs:225:3 › contact.php (real PHP, mocked sendmail) › TC-38 [NFR-05, ADR-06] missing or invalid config.php gives a generic localized 500 and leaks nothing (33ms)
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60574 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60574 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60574 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60575 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60575 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60575 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60576 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60576 [400]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60576 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60577 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60577 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60577 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60578 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60578 [400]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60578 Closing
+  ✓  45 tests/api.spec.mjs:249:3 › contact.php (real PHP, mocked sendmail) › TC-39 [FR-09] unknown, missing or array lang falls back to English; messages.json missing falls back to built-in English (34ms)
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60579 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60579 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60579 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60580 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60580 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60580 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60581 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60581 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60581 Closing
+  ✓  38 tests/content.spec.mjs:67:5 › Content and internationalization › TC-10 [AC-08] Contact has form, GitHub link and privacy statement; no phone, address or e-mail (en) (851ms)
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60582 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60582 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60582 Closing
+  ✓  46 tests/api.spec.mjs:268:3 › contact.php (real PHP, mocked sendmail) › TC-40 [NFR-05] output escaping and injection: scripts are never echoed, mail is plain text, headers cannot be injected, bad UTF-8 is a 400 (121ms)
+  ✓  48 tests/api.spec.mjs:294:3 › contact.php (real PHP, mocked sendmail) › TC-41 [NFR-05, ADR-06] the shipped file is untouched by the test setup and holds no secrets or mock code (5ms)
+  ✓  41 tests/content.spec.mjs:88:5 › Content and internationalization › TC-11 [FR-09, NFR-09] lang, UTF-8, title, description, single h1, hreflang on every page (ru) (1.2s)
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60589 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60589 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60589 Closing
+  ✓  40 tests/content.spec.mjs:88:5 › Content and internationalization › TC-11 [FR-09, NFR-09] lang, UTF-8, title, description, single h1, hreflang on every page (kk) (1.3s)
+[WebServer] [18318] [Wed Dec  2 14:55:41 2026] 127.0.0.1:60590 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60590 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60590 Closing
+  ✓  50 tests/content.spec.mjs:113:3 › Content and internationalization › TC-12 [NFR-09, AC-04] Kazakh letters render as real glyphs, not missing-glyph boxes (366ms)
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60595 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60595 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60595 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60598 Accepted
+  ✓  51 tests/errors.spec.mjs:5:3 › 404, no-JS and links › TC-25 [AC-14, FR-11] unknown URL returns 404 with links to every language home (538ms)
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60598 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60598 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60602 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60602 [429]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60602 Closing
+  ✓  49 tests/api.spec.mjs:305:3 › contact.php (real PHP, mocked sendmail) › TC-42 [AC-09, AC-10, FR-10] browser form talks to the real PHP: success, server-side field error, rate limit (1.2s)
+  ✓  52 tests/errors.spec.mjs:14:5 › 404, no-JS and links › TC-25b [AC-14] localized 404 page has heading and link to home (kk) (368ms)
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60603 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60603 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60603 Closing
+  ✓  54 tests/api.spec.mjs:336:3 › contact.php (real PHP, mocked sendmail) › TC-44 [D-07, FR-10, AC-10] SMTP: a valid message is sent through the SMTP server with the right From, Reply-To, subject and body (55ms)
+  ✓  47 tests/content.spec.mjs:88:5 › Content and internationalization › TC-11 [FR-09, NFR-09] lang, UTF-8, title, description, single h1, hreflang on every page (en) (1.4s)
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60608 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60608 [400]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60608 Closing
+[WebServer] [18312] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60609 Accepted
+[WebServer] [18312] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60609 [400]: POST /api/contact.php
+[WebServer] [18312] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60609 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60610 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60610 [400]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60610 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60611 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60611 [200]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60611 Closing
+  ✓  53 tests/errors.spec.mjs:14:5 › 404, no-JS and links › TC-25b [AC-14] localized 404 page has heading and link to home (ru) (339ms)
+  ✓  56 tests/api.spec.mjs:360:3 › contact.php (real PHP, mocked sendmail) › TC-45 [NFR-05] SMTP: header injection is rejected or neutralised, From and recipients cannot be changed by the visitor (59ms)
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60613 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60613 [502]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60613 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60615 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60615 [502]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60615 Closing
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60617 Accepted
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60617 [502]: POST /api/contact.php
+[WebServer] [18317] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60617 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60619 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60619 [502]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60619 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60621 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60621 [200]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60621 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60623 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60623 [200]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60623 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60625 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60625 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60625 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60629 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60629 [502]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60629 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60632 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60632 [502]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60632 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60635 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60635 [502]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60635 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60637 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60637 [502]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60637 Closing
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60639 Accepted
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60639 [200]: POST /api/contact.php
+[WebServer] [18318] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60639 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60641 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60641 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60641 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60643 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60643 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60643 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:42 2026] 127.0.0.1:60645 Accepted
+  ✓  55 tests/errors.spec.mjs:14:5 › 404, no-JS and links › TC-25b [AC-14] localized 404 page has heading and link to home (en) (411ms)
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60645 [502]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60645 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60647 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60647 [502]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60647 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60653 Accepted
+  ✓  60 tests/errors.spec.mjs:81:3 › 404, no-JS and links › TC-28 [FR-09] sitemap lists every page in every language with alternates; robots.txt points to it (built with SITE_URL) (52ms)
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60653 [502]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60653 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60655 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60655 [502]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60655 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60657 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60657 [200]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60657 Closing
+[WebServer] [18315] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60659 Accepted
+[WebServer] [18315] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60659 [200]: POST /api/contact.php
+[WebServer] [18315] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60659 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60661 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60661 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60661 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:43 2026] 127.0.0.1:60663 Accepted
+  ✓  57 tests/errors.spec.mjs:25:3 › 404, no-JS and links › TC-26 [NFR-10] without JavaScript the site is readable, navigable and the root offers language links (802ms)
+  ✓  61 tests/form.spec.mjs:8:5 › Contact form (kk) › TC-13 [AC-09, FR-10] invalid input shows localized errors next to fields and sends nothing (kk) (560ms)
+  ✓  62 tests/form.spec.mjs:41:5 › Contact form (kk) › TC-14 [AC-10, FR-10] valid input is POSTed and a localized success message appears (kk) (457ms)
+  ✓  64 tests/form.spec.mjs:8:5 › Contact form (ru) › TC-13 [AC-09, FR-10] invalid input shows localized errors next to fields and sends nothing (ru) (512ms)
+  ✓  59 tests/errors.spec.mjs:48:3 › 404, no-JS and links › TC-27 [NFR-10] all internal links, stylesheets and scripts resolve; external links are only the allowed GitHub URLs (1.9s)
+  ✓  63 tests/form.spec.mjs:60:5 › Contact form (kk) › TC-15 [FR-10] server and network failures show a localized error with a fallback hint, never an e-mail (kk) (1.1s)
+  ✓  65 tests/form.spec.mjs:41:5 › Contact form (ru) › TC-14 [AC-10, FR-10] valid input is POSTed and a localized success message appears (ru) (341ms)
+  ✓  68 tests/form.spec.mjs:41:5 › Contact form (en) › TC-14 [AC-10, FR-10] valid input is POSTed and a localized success message appears (en) (406ms)
+  ✓  67 tests/form.spec.mjs:8:5 › Contact form (en) › TC-13 [AC-09, FR-10] invalid input shows localized errors next to fields and sends nothing (en) (553ms)
+  ✓  70 tests/navigation.spec.mjs:6:5 › Navigation and language switching › TC-01 [AC-01] first screen at 360x640 shows name, intro, programme and language selector (kk) (294ms)
+  ✓  66 tests/form.spec.mjs:60:5 › Contact form (ru) › TC-15 [FR-10] server and network failures show a localized error with a fallback hint, never an e-mail (ru) (1.1s)
+  ✓  71 tests/navigation.spec.mjs:6:5 › Navigation and language switching › TC-01 [AC-01] first screen at 360x640 shows name, intro, programme and language selector (ru) (330ms)
+  ✓  72 tests/navigation.spec.mjs:6:5 › Navigation and language switching › TC-01 [AC-01] first screen at 360x640 shows name, intro, programme and language selector (en) (322ms)
+  ✓  69 tests/form.spec.mjs:60:5 › Contact form (en) › TC-15 [FR-10] server and network failures show a localized error with a fallback hint, never an e-mail (en) (1.1s)
+  ✓  73 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching kk -> ru keeps the same page on all 7 pages (1.2s)
+  ✓  74 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching kk -> en keeps the same page on all 7 pages (1.5s)
+  ✓  75 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching ru -> kk keeps the same page on all 7 pages (1.2s)
+  ✓  76 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching ru -> en keeps the same page on all 7 pages (1.3s)
+  ✓  77 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching en -> kk keeps the same page on all 7 pages (1.4s)
+  ✓  78 tests/navigation.spec.mjs:26:7 › Navigation and language switching › TC-02 [AC-02] switching en -> ru keeps the same page on all 7 pages (1.3s)
+  ✓  79 tests/navigation.spec.mjs:38:3 › Navigation and language switching › TC-03 [AC-03] chosen language is remembered and used by the root page (576ms)
+  ✓  81 tests/navigation.spec.mjs:68:5 › Navigation and language switching › TC-05 [NFR-02] every page is one click from home, nav marks the current page (kk) (1.2s)
+  ✓  82 tests/navigation.spec.mjs:68:5 › Navigation and language switching › TC-05 [NFR-02] every page is one click from home, nav marks the current page (ru) (1.1s)
+  ✓  80 tests/navigation.spec.mjs:50:3 › Navigation and language switching › TC-04 [AC-03] root page falls back to browser language, then English; ignores bad stored value (1.6s)
+  ✓  84 tests/responsive.spec.mjs:9:5 › Responsive layout › TC-16 [AC-11, NFR-01] no horizontal scroll at 320 px on every page (kk) (665ms)
+  ✓  85 tests/responsive.spec.mjs:9:5 › Responsive layout › TC-16 [AC-11, NFR-01] no horizontal scroll at 320 px on every page (ru) (525ms)
+  ✓  83 tests/navigation.spec.mjs:68:5 › Navigation and language switching › TC-05 [NFR-02] every page is one click from home, nav marks the current page (en) (1.2s)
+  ✓  86 tests/responsive.spec.mjs:9:5 › Responsive layout › TC-16 [AC-11, NFR-01] no horizontal scroll at 320 px on every page (en) (586ms)
+  ✓  87 tests/responsive.spec.mjs:24:3 › Responsive layout › TC-17 [AC-11] mobile menu works by touch at 320 px and by keyboard (640ms)
+  ✓  88 tests/responsive.spec.mjs:51:5 › Responsive layout › TC-18 [NFR-01] layout at 768 px: no horizontal scroll, full nav, centred readable column (948ms)
+  ✓  89 tests/responsive.spec.mjs:51:5 › Responsive layout › TC-18 [NFR-01] layout at 1280 px: no horizontal scroll, full nav, centred readable column (922ms)
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60663 [502]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60663 Closing
+  ✓  58 tests/api.spec.mjs:379:3 › contact.php (real PHP, mocked sendmail) › TC-46 [D-07, D-06] SMTP failures return send_failed, keep the visitor quota, and log only a short reason (10.4s)
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60765 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60765 [500]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60765 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60766 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60766 [500]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60766 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60767 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60767 [500]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60767 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60768 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60768 [500]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60768 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60769 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60769 [500]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60769 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60770 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60770 [500]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60770 Closing
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60771 Accepted
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60771 [200]: POST /api/contact.php
+[WebServer] [18316] [Wed Dec  2 14:55:53 2026] 127.0.0.1:60771 Closing
+  ✓  90 tests/api.spec.mjs:422:3 › contact.php (real PHP, mocked sendmail) › TC-47 [D-07, NFR-05] SMTP configuration is validated: unusable settings give a generic 500, plain SMTP only to loopback (34ms)
+  ✓  91 tests/api.spec.mjs:445:3 › contact.php (real PHP, mocked sendmail) › TC-48 [D-07, ADR-08] the vendored PHPMailer is unmodified and the vendor folder is closed to the web (3ms)
+  ✓  92 tests/api.spec.mjs:457:3 › contact.php (real PHP, mocked sendmail) › TC-43 [NFR-05] no PHP warnings, notices or fatal errors were logged during the whole run (0ms)
+
+  92 passed (22.2s)

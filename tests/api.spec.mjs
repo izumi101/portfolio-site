@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync, existsSync, rmSync, writeFileSync, renameSync, readdirSync, utimesSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { LANGS, content, url, API } from './helpers.mjs';
-import { ENDPOINT, API_DIR, RATE_DIR, MAIL_DIR, FAIL_FLAG, ERROR_LOG, TEST_CONFIG } from './php/paths.mjs';
+import { ENDPOINT, API_DIR, RATE_DIR, MAIL_DIR, FAIL_FLAG, ERROR_LOG, TEST_CONFIG, SMTP_DIR, SMTP_REJECT_AUTH, SMTP_HANG, SMTP_USER, SMTP_PASS, smtpConfig } from './php/paths.mjs';
 
 test.describe.configure({ mode: 'serial' });
 test.skip(!process.env.PHP_TEST_PORT, 'PHP is not installed: contact.php tests skipped');
@@ -18,7 +18,25 @@ function reset() {
   rmSync(RATE_DIR, { recursive: true, force: true });
   rmSync(MAIL_DIR, { recursive: true, force: true });
   rmSync(FAIL_FLAG, { force: true });
+  rmSync(SMTP_REJECT_AUTH, { force: true });
+  rmSync(SMTP_HANG, { force: true });
+  if (existsSync(SMTP_DIR)) for (const f of readdirSync(SMTP_DIR)) rmSync(join(SMTP_DIR, f), { force: true });
+  if (existsSync(API_DIR) && existsSync(join(API_DIR, 'config.php'))) writeFileSync(join(API_DIR, 'config.php'), TEST_CONFIG); // default: mail() path
 }
+const useConfig = (text) => writeFileSync(join(API_DIR, 'config.php'), text);
+// messages accepted by the fake SMTP server, oldest first, with headers and the decoded body
+const smtpMessages = () =>
+  existsSync(SMTP_DIR)
+    ? readdirSync(SMTP_DIR).sort().map((f) => {
+        const m = JSON.parse(readFileSync(join(SMTP_DIR, f), 'utf8'));
+        const [head, ...rest] = m.data.split('\r\n\r\n');
+        const unfolded = head.replace(/\r\n[ \t]+/g, ' ');
+        const raw = rest.join('\r\n\r\n');
+        const body = /^Content-Transfer-Encoding: base64/im.test(unfolded) ? Buffer.from(raw.replace(/\s+/g, ''), 'base64').toString('utf8') : raw;
+        const subject = ((unfolded.match(/^Subject: (.*)$/m) || [])[1] || '').replace(/=\?UTF-8\?B\?([^?]+)\?=\s*/gi, (_, b) => Buffer.from(b, 'base64').toString('utf8'));
+        return { ...m, head: unfolded, body, subject };
+      })
+    : [];
 // one file per mail written by the mock sendmail, oldest first
 const mails = () =>
   existsSync(MAIL_DIR)
@@ -315,12 +333,134 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     await expect(page.locator('.form-status')).toHaveText(c.status.rate_limited);
   });
 
+  test('TC-44 [D-07, FR-10, AC-10] SMTP: a valid message is sent through the SMTP server with the right From, Reply-To, subject and body', async ({ request }) => {
+    useConfig(smtpConfig());
+    const res = await post(request, valid({ lang: 'kk', name: 'Қасым Ә', message: 'Сынақ хабарлама: ә ғ қ ң ө ұ ү һ і <b>x</b>' }));
+    expect(res.status()).toBe(200);
+    expect(await json(res)).toEqual({ ok: true, message: content.kk.contact.status.success });
+    const sent = smtpMessages();
+    expect(sent).toHaveLength(1);
+    const m = sent[0];
+    expect(m.authUser).toBe(SMTP_USER);
+    expect(m.authPass).toBe(SMTP_PASS);
+    expect(m.mailFrom, 'envelope sender is the SMTP account').toBe(SMTP_USER);
+    expect(m.rcptTo).toEqual(['test-recipient@example.test']);
+    expect(m.head).toMatch(new RegExp(`^From: ${SMTP_USER.replace('.', '\\.')}\\s*$`, 'm'));
+    expect(m.head).toMatch(/^Reply-To: visitor@example\.com\s*$/m);
+    expect(m.head).toMatch(/^To: test-recipient@example\.test\s*$/m);
+    expect(m.head).toMatch(/^Content-Type: text\/plain; charset=utf-8/im);
+    expect(m.subject).toBe('Website contact form (TEST)');
+    expect(m.body).toContain('Name: Қасым Ә');
+    expect(m.body).toContain('E-mail: visitor@example.com');
+    expect(m.body).toContain('Language: kk');
+    expect(m.body).toContain('Сынақ хабарлама: ә ғ қ ң ө ұ ү һ і <b>x</b>');
+    expect(mails(), 'the PHP mail() path must not be used when smtp_host is set').toHaveLength(0);
+  });
+
+  test('TC-45 [NFR-05] SMTP: header injection is rejected or neutralised, From and recipients cannot be changed by the visitor', async ({ request }) => {
+    useConfig(smtpConfig());
+    for (const email of ['a@b.com\r\nBcc: evil@example.test', 'a@b.com\nCc: evil@example.test', 'evil@example.test>\r\nBcc: x@y.zz']) {
+      const res = await post(request, valid({ email }));
+      expect(res.status(), JSON.stringify(email)).toBe(400);
+      await json(res);
+    }
+    expect(smtpMessages(), 'rejected input must not reach the SMTP server').toHaveLength(0);
+    const res = await post(request, valid({ name: 'Bob\r\nFrom: ceo@example.test\r\nBcc: evil@example.test', message: 'Hello there, normal message.\r\nBcc: evil2@example.test\r\n\r\nInjected body' }));
+    expect(res.status()).toBe(200);
+    const [m] = smtpMessages();
+    expect(m.rcptTo).toEqual(['test-recipient@example.test']);
+    expect(m.mailFrom).toBe(SMTP_USER);
+    expect(m.head).not.toMatch(/^(Bcc|Cc|X-Evil):/im);
+    expect(m.head.match(/^From:/gim)).toHaveLength(1);
+    expect(m.head).toMatch(new RegExp(`^From: ${SMTP_USER.replace('.', '\\.')}\\s*$`, 'm'));
+    expect(m.head).not.toContain('ceo@example.test');
+  });
+
+  test('TC-46 [D-07, D-06] SMTP failures return send_failed, keep the visitor quota, and log only a short reason', async ({ request }) => {
+    test.setTimeout(60_000);
+    const secret = 'Hello, this is a private test message 7f3a.';
+    const cases = [
+      ['connection refused', () => useConfig(smtpConfig({ smtp_port: 4199 }))],
+      ['authentication rejected', () => { useConfig(smtpConfig()); writeFileSync(SMTP_REJECT_AUTH, '1'); }],
+      ['TLS required but server is plain (credentials must never be sent in clear)', () => useConfig(smtpConfig({ smtp_secure: 'ssl' }))],
+    ];
+    for (const [label, arrange] of cases) {
+      reset();
+      arrange();
+      for (let i = 0; i < 4; i++) {
+        const res = await post(request, valid({ lang: 'ru', message: secret }));
+        expect(res.status(), `${label} #${i + 1}`).toBe(502);
+        expect(await json(res)).toMatchObject({ ok: false, code: 'send_failed', message: content.ru.contact.status.error });
+      }
+      expect(smtpMessages(), label).toHaveLength(0);
+      rmSync(SMTP_REJECT_AUTH, { force: true });
+      useConfig(smtpConfig());
+      for (let i = 0; i < 3; i++) expect((await post(request, valid())).status(), `${label}: quota intact, send ${i + 1}`).toBe(200);
+      expect(smtpMessages(), label).toHaveLength(3);
+    }
+    // server accepts the connection but never answers: the 10 s timeout must end the request with send_failed
+    reset();
+    useConfig(smtpConfig());
+    writeFileSync(SMTP_HANG, '1');
+    const t0 = Date.now();
+    const res = await post(request, valid({ message: secret }));
+    const seconds = (Date.now() - t0) / 1000;
+    expect(res.status()).toBe(502);
+    expect((await json(res)).code).toBe('send_failed');
+    expect(seconds, 'timeout around 10 s').toBeGreaterThan(8);
+    expect(seconds).toBeLessThan(25);
+    rmSync(SMTP_HANG, { force: true });
+    // the plain-text credential check: the TLS case above must not have leaked the login
+    const log = existsSync(ERROR_LOG) ? readFileSync(ERROR_LOG, 'utf8') : '';
+    expect(log).toContain('smtp send failed');
+    expect(log, 'password must never be logged').not.toContain(SMTP_PASS);
+    expect(log, 'visitor message must never be logged').not.toContain(secret);
+    expect(log, 'visitor e-mail must never be logged').not.toContain('visitor@example.com');
+    for (const l of log.split('\n').filter((x) => x.includes('smtp send failed'))) expect(l.length, l).toBeLessThan(260);
+  });
+
+  test('TC-47 [D-07, NFR-05] SMTP configuration is validated: unusable settings give a generic 500, plain SMTP only to loopback', async ({ request }) => {
+    const bad = [
+      ['plain SMTP to a non-loopback host', { smtp_host: 'smtp.mail-provider.example', smtp_secure: 'none' }],
+      ['missing secure mode', { smtp_secure: '' }],
+      ['missing password', { smtp_pass: '' }],
+      ['login that is not an e-mail address', { smtp_user: 'not-an-address' }],
+      ['host with illegal characters', { smtp_host: '127.0.0.1;rm -rf' }],
+      ['port out of range', { smtp_port: 70000 }],
+    ];
+    for (const [label, over] of bad) {
+      reset();
+      useConfig(smtpConfig(over));
+      const res = await post(request, valid({ lang: 'en' }));
+      expect(res.status(), label).toBe(500);
+      expect(await json(res)).toMatchObject({ ok: false, code: 'server', message: content.en.contact.status.error });
+    }
+    expect(smtpMessages()).toHaveLength(0);
+    // without smtp_host the mail() path still works (existing behaviour)
+    reset();
+    expect((await post(request, valid())).status()).toBe(200);
+    expect(mails()).toHaveLength(1);
+  });
+
+  test('TC-48 [D-07, ADR-08] the vendored PHPMailer is unmodified and the vendor folder is closed to the web', async () => {
+    const dir = new URL('../src/php/vendor/phpmailer/', import.meta.url);
+    const sha = async (f) => (await import('node:crypto')).createHash('sha256').update(readFileSync(new URL(f, dir))).digest('hex');
+    expect(await sha('src/PHPMailer.php')).toBe('451486c23f7f82e822ddb0667237714d2ce265920c9ed9cf1128b4c5fc46b657');
+    expect(await sha('src/SMTP.php')).toBe('db2f51574ce9e004d32432dea93b354644aa0e05bc311e900b1254c77e5ad51d');
+    expect(await sha('src/Exception.php')).toBe('22ab858ae438d98f58f41f38ad2191d1b0d59570aebea0463a7948cfae1021b7');
+    expect(await sha('LICENSE')).toBe('a1a33180d02960ab1c5de36cf20b1a2f0fe9888d83826ad263da5db52f1b183b');
+    const deny = readFileSync(new URL('../.htaccess', dir), 'utf8');
+    expect(deny).toContain('Require all denied');
+    expect(existsSync(new URL('../../../../dist/api/vendor/.htaccess', dir).pathname), 'deny rule is part of the release').toBe(true);
+  });
+
   test('TC-43 [NFR-05] no PHP warnings, notices or fatal errors were logged during the whole run', async () => {
     const log = existsSync(ERROR_LOG) ? readFileSync(ERROR_LOG, 'utf8') : '';
     const unexpected = log
       .split('\n')
       .filter(Boolean)
-      .filter((l) => !/contact\.php: (config\.php missing or invalid|mail\(\) failed)/.test(l) && !/Development Server|Accepted|Closing|Failed to open stream/.test(l));
+      .filter((l) => !/contact\.php: (config\.php missing or invalid|mail\(\) failed|smtp send failed: .*)/.test(l) && !/Development Server|Accepted|Closing|Failed to open stream/.test(l));
     expect(unexpected).toEqual([]);
+    expect(log).not.toContain(SMTP_PASS);
   });
 });

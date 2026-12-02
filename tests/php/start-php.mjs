@@ -7,6 +7,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, rmSync, cpSync, writeFileSync, chmodSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { startFakeSmtp } from './fake-smtp.mjs';
 import { PHP_PORT, TMP, DOCROOT, API_DIR, RATE_DIR, MAIL_DIR, FAIL_FLAG, ERROR_LOG, SENDMAIL, TEST_CONFIG } from './paths.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -33,6 +34,7 @@ writeFileSync(
   `#!/bin/sh\nif [ -f "${FAIL_FLAG}" ]; then cat >/dev/null; exit 1; fi\nmkdir -p "${MAIL_DIR}"\ncat > "${MAIL_DIR}/mail.$$"\nexit 0\n`,
 );
 chmodSync(SENDMAIL, 0o755);
+await startFakeSmtp(); // loopback only; accepted messages are written to files, never relayed
 
 const child = spawn(
   php,
