@@ -1,0 +1,59 @@
+→ crawling http://127.0.0.1:4173/
+[200] http://127.0.0.1:4173/
+[200] http://127.0.0.1:4173/css/styles.css
+[200] http://127.0.0.1:4173/js/redirect.js
+[200] http://127.0.0.1:4173/kk/
+[200] http://127.0.0.1:4173/ru/
+[200] http://127.0.0.1:4173/en/
+[200] http://127.0.0.1:4173/js/js-flag.js
+[200] http://127.0.0.1:4173/js/main.js
+[200] http://127.0.0.1:4173/kk/education.html
+[200] http://127.0.0.1:4173/kk/learning.html
+[200] http://127.0.0.1:4173/kk/projects.html
+[200] http://127.0.0.1:4173/kk/about.html
+[200] http://127.0.0.1:4173/kk/plans.html
+[200] http://127.0.0.1:4173/kk/contact.html
+[200] http://127.0.0.1:4173/ru/education.html
+[200] http://127.0.0.1:4173/ru/learning.html
+[200] http://127.0.0.1:4173/ru/projects.html
+[200] http://127.0.0.1:4173/ru/about.html
+[200] http://127.0.0.1:4173/ru/plans.html
+[200] http://127.0.0.1:4173/ru/contact.html
+[200] http://127.0.0.1:4173/en/education.html
+[200] http://127.0.0.1:4173/en/learning.html
+[200] http://127.0.0.1:4173/en/projects.html
+[200] http://127.0.0.1:4173/en/about.html
+[200] http://127.0.0.1:4173/en/plans.html
+[200] http://127.0.0.1:4173/en/contact.html
+
+  [200] http://127.0.0.1:4173/
+http://127.0.0.1:4173/
+  [200] http://127.0.0.1:4173/css/styles.css
+  [200] http://127.0.0.1:4173/js/redirect.js
+  [200] http://127.0.0.1:4173/kk/
+  [200] http://127.0.0.1:4173/ru/
+  [200] http://127.0.0.1:4173/en/
+http://127.0.0.1:4173/kk/
+  [200] http://127.0.0.1:4173/js/js-flag.js
+  [200] http://127.0.0.1:4173/js/main.js
+  [200] http://127.0.0.1:4173/kk/education.html
+  [200] http://127.0.0.1:4173/kk/learning.html
+  [200] http://127.0.0.1:4173/kk/projects.html
+  [200] http://127.0.0.1:4173/kk/about.html
+  [200] http://127.0.0.1:4173/kk/plans.html
+  [200] http://127.0.0.1:4173/kk/contact.html
+http://127.0.0.1:4173/ru/
+  [200] http://127.0.0.1:4173/ru/education.html
+  [200] http://127.0.0.1:4173/ru/learning.html
+  [200] http://127.0.0.1:4173/ru/projects.html
+  [200] http://127.0.0.1:4173/ru/about.html
+  [200] http://127.0.0.1:4173/ru/plans.html
+  [200] http://127.0.0.1:4173/ru/contact.html
+http://127.0.0.1:4173/en/
+  [200] http://127.0.0.1:4173/en/education.html
+  [200] http://127.0.0.1:4173/en/learning.html
+  [200] http://127.0.0.1:4173/en/projects.html
+  [200] http://127.0.0.1:4173/en/about.html
+  [200] http://127.0.0.1:4173/en/plans.html
+  [200] http://127.0.0.1:4173/en/contact.html
+✓ Successfully scanned 26 links in 0.054 seconds.
