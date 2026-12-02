@@ -265,7 +265,7 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     }
   });
 
-  test('TC-40 [NFR-05] output escaping and injection: scripts are never echoed, mail is plain text, headers cannot be injected, bad UTF-8 is a 400', async ({ request }) => {
+  test('TC-40 [NFR-05] output and injection: nothing is echoed, mail is plain text, a CR/LF name stays on one body line, name and message never reach headers (structural), bad UTF-8 is a 400', async ({ request }) => {
     const xss = { name: '<script>alert(1)</script>', message: '<img src=x onerror=alert(1)> & " \' </script> ünïcödé ә' };
     const res = await post(request, valid(xss));
     expect(res.status()).toBe(200);
@@ -282,6 +282,13 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     }
     expect(sent.some((m) => m.body.includes('<script>alert(1)</script>')), 'plain text mail keeps the raw text; it is never rendered as HTML').toBe(true);
 
+    // These assertions can fail: if clean() stopped removing CR/LF, "Bcc: ..." would become its own body line.
+    const lines = sent[1].body.split(/\r?\n/);
+    expect(lines[0], 'CR/LF in the name is removed, the name stays on one line').toBe('Name: BobBcc: evil@example.testX-Evil: 1');
+    expect(lines[1]).toBe('E-mail: visitor@example.com');
+    expect(lines[2]).toBe('Language: en');
+    expect(lines[3], 'blank line separates the fields from the message').toBe('');
+
     const bad = await request.post(ENDPOINT, { headers: FORM, data: 'name=%FF%FE&email=visitor%40example.com&message=hello+world+again' });
     expect(bad.status()).toBe(400);
     expect((await json(bad)).errors.name).toBeTruthy();
@@ -289,6 +296,32 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     const arrays = await request.post(ENDPOINT, { headers: FORM, data: 'name%5B%5D=x&email%5B%5D=y&message%5B%5D=z' });
     expect(arrays.status()).toBe(400);
     await json(arrays);
+  });
+
+  test('TC-52 [NFR-05, TEST-01] structural: visitor name and message are only validated and placed in the plain-text body, never in a header, subject or sender', async () => {
+    const src = readFileSync(new URL('../src/php/contact.php', import.meta.url), 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/^\s*(\/\/|#).*$/gm, '');
+    const user = /\$(name|message)\b/;
+    const allowed = [/^\$(name|message) = clean\(/, /^if \(\$(name|message) === ''\)/, /^\} elseif \(\$(name|message) === ''\)/, /mb_strlen\(\$(name|message)\)/, /^\$body = "Name: \{\$name\}\\nE-mail: \{\$email\}\\nLanguage: \{\$lang\}\\n\\n\{\$message\}\\n";$/];
+    const uses = src.split('\n').map((l) => l.trim()).filter((l) => user.test(l));
+    expect(uses.length, 'the test must see the code it guards').toBeGreaterThanOrEqual(6);
+    for (const l of uses) expect(allowed.some((re) => re.test(l)), `unexpected use of visitor name/message: ${l}`).toBe(true);
+
+    // The helper that talks to SMTP and the mail() header block never receive them by name.
+    const smtpFn = src.match(/function send_smtp\([\s\S]*?\n\}\n/);
+    expect(smtpFn, 'send_smtp() found').not.toBeNull();
+    expect(smtpFn[0]).not.toMatch(user);
+    const headerBlock = src.match(/\$headers = \[[\s\S]*?\];/);
+    expect(headerBlock, 'mail() header block found').not.toBeNull();
+    expect(headerBlock[0]).not.toMatch(user);
+    expect(headerBlock[0]).not.toContain('$body');
+    // Subject and sender come from the server configuration only.
+    expect(src).toMatch(/^\$subjectText = \(string\) \(\$config\['subject'\] \?\? '[^']*'\);$/m);
+    expect(src).toMatch(/\$m->setFrom\(\$s\['user'\]/);
+    expect(src).toMatch(/\$m->Subject = \$subject;/);
+    // The only visitor value that reaches a header is the validated e-mail (Reply-To).
+    expect(src).toMatch(/FILTER_VALIDATE_EMAIL/);
   });
 
   test('TC-41 [NFR-05, ADR-06] the shipped file is untouched by the test setup and holds no secrets or mock code', async () => {
@@ -378,6 +411,10 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     expect(m.head.match(/^From:/gim)).toHaveLength(1);
     expect(m.head).toMatch(new RegExp(`^From: ${SMTP_USER.replace('.', '\\.')}\\s*$`, 'm'));
     expect(m.head).not.toContain('ceo@example.test');
+    const bodyLines = m.body.split(/\r?\n/);
+    expect(bodyLines[0], 'CR/LF in the name is removed before it reaches the body').toBe('Name: BobFrom: ceo@example.testBcc: evil@example.test');
+    expect(bodyLines[1]).toBe('E-mail: visitor@example.com');
+    expect(bodyLines[2]).toBe('Language: en');
   });
 
   test('TC-46 [D-07, D-06] SMTP failures return send_failed, keep the visitor quota, and log only a short reason', async ({ request }) => {
@@ -556,8 +593,11 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     const unexpected = log
       .split('\n')
       .filter(Boolean)
-      .filter((l) => !/contact\.php: (config\.php missing or invalid|mail\(\) failed|smtp send failed: .*)/.test(l) && !/Development Server|Accepted|Closing|Failed to open stream/.test(l));
+      .filter((l) => !/contact\.php: (config\.php missing or invalid|mail\(\) failed|smtp send failed: .*)/.test(l) && !/Development Server|Accepted|Closing/.test(l));
     expect(unexpected).toEqual([]);
+    // Proof that the earlier tests of this serial file ran and wrote to this log (otherwise the check above is vacuous).
+    expect(log.match(/contact\.php: smtp send failed: /g)?.length ?? 0, 'run the whole file, not TC-43 alone').toBeGreaterThanOrEqual(2);
+    expect(log).toContain('contact.php: config.php missing or invalid');
     expect(log).not.toContain(SMTP_PASS);
   });
 });
