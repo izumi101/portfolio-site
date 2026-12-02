@@ -1,0 +1,16 @@
+<?php
+// Copy this file to config.php ON THE SERVER, next to contact.php, and fill in real values.
+// config.php is git-ignored, is never copied into dist/ by the build and is blocked by .htaccess.
+// Never commit real addresses or secrets.
+return [
+    // Dedicated public alias that receives the messages (not your private or university address).
+    'to' => 'TODO-dedicated-alias@example.com',
+    // Sender address on your own hosting domain (required by most free hosts for mail()).
+    'from' => 'no-reply@your-subdomain.example',
+    // Subject line of the notification e-mail.
+    'subject' => 'Website contact form',
+    // Random string used when hashing visitor IPs for the rate limit. Generate your own.
+    'salt' => 'CHANGE-ME-to-a-long-random-string',
+    // Optional: folder for rate-limit files (default: system temp dir). Must not be web-accessible.
+    // 'rate_dir' => '/path/outside/htdocs/ratelimit',
+];

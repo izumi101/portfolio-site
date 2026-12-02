@@ -126,7 +126,17 @@ function main() {
   mkdirSync(DIST, { recursive: true });
   copyIfExists(join(SRC, 'css'), 'css');
   copyIfExists(join(SRC, 'js'), 'js');
-  copyIfExists(join(SRC, 'php'), 'api');
+  // Never copy a real config.php (or the example) into dist/: the owner creates config.php on the server.
+  cpSync(join(SRC, 'php'), join(DIST, 'api'), { recursive: true, filter: (f) => !/[\\/]config\.php(\.example)?$/.test(f) });
+  // Localized server messages come from the same content files as the UI (single source of truth).
+  write(
+    'api/messages.json',
+    JSON.stringify(
+      Object.fromEntries(LANGS.map((l) => [l, { validation: bundles[l].contact.validation, status: bundles[l].contact.status }])),
+      null,
+      2,
+    ),
+  );
   copyIfExists(join(SRC, 'static'), '.');
 
   let pageCount = 0;
