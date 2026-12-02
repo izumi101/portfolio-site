@@ -117,8 +117,11 @@ HTTPS redirect, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy
 - Rejected: third-party form services (privacy and dependency concerns); `mailto` link (exposes the address).
 
 **ADR-05: Subdomain choice.**
-- Decision: Ali picks one: `<studentID>.freedev.app` (teacher's example) or a name-based subdomain.
-- Trade-off: the student ID is a private identifier by the assignment's wording, but the teacher uses it as an acceptable example; a name-based subdomain avoids the question entirely.
+- Decision (2026-12-02, Ali): the site lives at `https://alinurkadyr.site.je`, a name-based free subdomain on InfinityFree. No student ID appears in the address.
+- Hosting facts as stated by Ali (not independently verified by the build tools): PHP 8.3, `mod_rewrite` and `.htaccess` enabled. The production build uses `SITE_URL=https://alinurkadyr.site.je`, which sets canonical links, absolute `hreflang`, `sitemap.xml` and `robots.txt`.
+- Pros: avoids publishing a private identifier (see `docs/02_content_privacy.md`); readable address.
+- Cons / risks: the domain `site.je` belongs to the host, so DNS cannot be controlled and the address may change if the host changes its free domains; HTTPS availability for this subdomain, the host's handling of `.htaccess` (HTTPS redirect, headers, custom 404) and the PHP 8.3 behaviour of `contact.php` (tested locally on PHP 8.6.0 only) are checked after deployment in `docs/07_deploy_checklist.md`.
+- Rejected: `<studentID>.freedev.app` (the teacher's example): it would put the student ID in a public address.
 
 **ADR-06: Server configuration outside the repository.**
 - Decision: the destination address and rate-limit salt are in `config.php`, created by Ali on the server; the repository has only `config.php.example`, `config.php` is git-ignored, and the build never copies either file into `dist/`. `.htaccess` also denies web access to them.
