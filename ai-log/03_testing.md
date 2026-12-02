@@ -79,7 +79,7 @@ Next I could add an `ai-log/` record for this testing exchange, or run a manual 
 
 ## Evaluation
 - Output used: tests/*.spec.mjs (TC-01 to TC-28), scripts/serve.mjs, docs/05_traceability.md, docs/06_defects.md, fixes D-01 to D-03
-- Problems found: contact.php and the real .htaccess were not tested (no PHP installed, no Apache); only Chrome was used; AC-13 passes only because the site has no images; npm audit shows 2 moderate advisories in dev tools
+- Problems found: contact.php and the real .htaccess were not tested (no PHP installed, no Apache); only Chrome was used; AC-13 passes only because the site has no images; npm audit shows 2 moderate advisories in dev tools; the agent listed the dev dependencies but installed them without waiting for my approval, which breaks the AGENTS.md rule to ask first
 - Changes made by me: I set the test scope and the allowed dev dependencies in the prompt and reviewed the results and the reported defects.
 - Verification (tests, commands, sources): Final run: Playwright 64/64, pa11y-ci 25/25, linkinator 26 links with 0 broken, Lighthouse 100 on all scores; raw output in docs/evidence/
 - Decision: Accepted; untested items (contact.php, .htaccess, other browsers) carried into the next exchange and the deployed-site checks
