@@ -76,7 +76,7 @@ Status "Fixed and re-verified" means the failing check was run again after the f
 | Severity | High (the only contact channel does not work on the live site) |
 | Cause | InfinityFree blocks PHP `mail()`. `contact.php` behaved as designed (generic localized error, 502 `send_failed`, visitor slot given back, see D-06) |
 | Fix | ADR-08: send through an external SMTP account with vendored PHPMailer 6.12.0 when `smtp_host` is configured (`contact.php`, `config.php.example`, build copies `vendor/`, `vendor/.htaccess` denies web access). The `mail()` path stays as fallback |
-| Status | **Fixed in code and verified locally** against a fake SMTP server (TC-44 to TC-48). **Not yet verified on the live host**: the host may block outgoing SMTP ports too, and no real provider was contacted. Verify with P-12 in `docs/07_deploy_checklist.md` |
+| Status | **Fixed and verified on the live host** (2026-12-02, P-12): after uploading the SMTP build and adding the `smtp_*` keys to the server `config.php`, the owner sent a message from the live form; the success text was shown (2.07 s) and the message arrived in the target mailbox through the external SMTP provider (port 465, SSL). The host does allow outgoing SMTP. Locally verified earlier against a fake SMTP server (TC-44 to TC-48) |
 | Lesson | A mock that cannot fail in the way production fails proves little: the tests now also cover refused connections, rejected logins, a TLS-only server, and a server that never answers |
 
 ### D-08 SMTP reply timeout was 300 seconds, not 10 (found by the new SMTP tests)
@@ -107,7 +107,7 @@ Status "Fixed and re-verified" means the failing check was run again after the f
 
 | ID | Issue | Why it is open |
 |----|-------|----------------|
-| O-01 | Real mail delivery is not verified. Tests use a mock sendmail and a fake SMTP server on localhost. D-07 showed the host blocks `mail()`; whether it allows outgoing SMTP (ports 465/587) is unknown, and no real provider was contacted | Needs the real host and your SMTP account; test with P-12. If SMTP is blocked, the fallback is an HTTPS e-mail API (ADR-08) |
+| O-01 | Real mail delivery: **verified on 2026-12-02 (P-12)** through the external SMTP provider from the host; a Kazakh-letters message was not sent. The message lands in the "Письма себе" folder because sender and recipient are the same account | Closed; keep as a known limitation in the report |
 | O-05 | Tested only on PHP 8.6.0 and the built-in server. The host runs PHP 8.3 (as stated by the owner): not tested, the code uses nothing newer than PHP 7.4. The host's `php.ini`, mail settings and the client IP seen behind its proxy are unknown | Check the host's PHP version in its control panel; if all visitors share one proxy IP the rate limit would count them together |
 | O-02 | `npm audit` reports 2 moderate advisories in `glob` and `minimatch` (transitive, via pa11y-ci / linkinator) | They are dev-only tools and never reach `dist/`. `npm audit fix` was not run to avoid changing the lock file without review |
 | O-03 | The Kazakh and Russian texts and the one repeated skills line have not been reviewed by a native second reader | Owner task (R-02 in the requirements risks) |

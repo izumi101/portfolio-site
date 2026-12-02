@@ -159,26 +159,26 @@ Result: `Pass`, `Fail` or `N/A`. Screenshot: file name, for example `deploy-P04.
 
 | ID | Date | Result | Screenshot | Notes |
 |----|------|--------|------------|-------|
-| P-01 root and language redirect | | | | |
-| P-02 http to https | | | | |
-| P-03 HTTPS certificate | | | | |
-| P-04 security headers | | | | |
-| P-05 no CSP errors | | | | |
-| P-06 all 21 pages | | | | |
-| P-07 mobile | | | | |
-| P-08 404 page | | | | |
-| P-09 config and hidden files blocked | | | | |
-| P-10 endpoint wrong method | | | | |
-| P-11 server-side validation | | | | |
-| P-12 real message and delivery | | | | |
-| P-13 rate limit live (optional) | | | | |
-| P-14 REMOTE_ADDR | | | | |
-| P-15 Kazakh letters | | | | |
-| P-16 sitemap and robots | | | | |
-| P-17 language metadata | | | | |
-| P-18 clean-up | | | | |
-| P-19 optional Lighthouse and pa11y | | | | |
-| P-20 vendor folder closed to the web | | | | |
-| P-21 error log hygiene | | | | |
+| P-01 root and language redirect | 2026-12-02 | Partial | docs/evidence/deploy-live-checks-2026-12-02.md | Root `/` in a browser with languages ru, ru-KZ, kk-KZ went to `/ru/`. English, Kazakh and the remembered choice were not tested. |
+| P-02 http to https | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-2026-12-02.md | `http://alinurkadyr.site.je/en/` ended on `https://alinurkadyr.site.je/en/`, no redirect loop. Status code of the redirect not read (browser only). |
+| P-03 HTTPS certificate | 2026-12-02 | Pass (indirect) | docs/evidence/deploy-live-checks-2026-12-02.md | All pages load over HTTPS in the browser without a certificate warning. The certificate details were not opened. |
+| P-04 security headers | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-2026-12-02.md | All expected headers present on `/en/` (CSP, nosniff, referrer-policy, permissions-policy, x-frame-options DENY, COOP, charset utf-8). The host adds `cache-control: max-age=2592000, public` (30 days): visitors may see updated pages late. |
+| P-05 no CSP errors | 2026-12-02 | Pass (with note) | docs/evidence/deploy-live-checks-2026-12-02.md | Page resources only: `/css/styles.css`, `/js/js-flag.js`, `/js/main.js`, all 200, no inline scripts, nothing injected by the host. The pane console also holds errors caused by my own probe requests to blocked/404 URLs (the host redirects those to errors.infinityfree.net, which `connect-src` blocks); they are not from the pages. |
+| P-06 all 21 pages | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-2026-12-02.md | 21 of 21 URLs return 200 with the right `<html lang>`, a canonical URL and a translated title. Visual check of each page not done. |
+| P-07 mobile | 2026-12-02 | Partial | docs/evidence/deploy-live-checks-2026-12-02.md | Emulated 375x812 on `/ru/`: no horizontal overflow, menu button opens and Escape closes it, language links `/kk/ /ru/ /en/` present. A real phone is still to do. |
+| P-08 404 page | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-2026-12-02.md | `/en/nope.html` returns status 404 with our own HTML page. |
+| P-09 config and hidden files blocked | 2026-12-02 | Pass (partial) | docs/evidence/deploy-live-checks-2026-12-02.md | `/api/config.php` and `/api/config.php.example`: 403. `/.htaccess` could not be opened by the tool, so it is not verified directly. |
+| P-10 endpoint wrong method | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-2026-12-02.md | GET `/api/contact.php`: 405, `Allow: POST`, body `{"ok":false,"code":"method_not_allowed"}`. |
+| P-11 server-side validation | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-2026-12-02.md | POST with a bad e-mail: 400, `code":"invalid"`, Kazakh message and `errors.email`. No mail sent. |
+| P-12 real message and delivery | 2026-12-02 | Pass | owner screenshots | Sent by the owner from the live form (Russian page, 15:02 local time): success text shown, `contact.php` took 2.07 s, the message arrived in the target mailbox (folder "Письма себе" because sender and recipient are the same account). The Kazakh-letters message of the checklist was not sent. |
+| P-13 rate limit live (optional) | 2026-12-02 | N/A |  |  |
+| P-14 REMOTE_ADDR | 2026-12-02 | Not run |  | Needs a temporary file on the host; to be done by the owner. |
+| P-15 Kazakh letters | 2026-12-02 | Partial | docs/evidence/deploy-live-checks-2026-12-02.md | On `/kk/contact.html`: charset UTF-8, 0 replacement characters, letters ә ғ қ ң ө ұ ү і Қ found in the text. Remaining letters and a visual check are still to do. |
+| P-16 sitemap and robots | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-2026-12-02.md | Sitemap has 21 `https://` URLs and 63 alternates; robots.txt has `Allow: /` and the sitemap line. |
+| P-17 language metadata | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-2026-12-02.md | `/ru/projects.html`: `lang="ru"`, correct canonical, hreflang kk, ru, en and x-default. |
+| P-18 clean-up | 2026-12-02 | Not run |  | To be checked by the owner in the File Manager. |
+| P-19 optional Lighthouse and pa11y | 2026-12-02 | N/A |  |  |
+| P-20 vendor folder closed to the web | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-2026-12-02.md | `api/vendor/phpmailer/src/PHPMailer.php` and `api/vendor/phpmailer/LICENSE`: 403. Contact form still sends (P-12). |
+| P-21 error log hygiene | 2026-12-02 | Not run |  | The host error log was not opened. |
 
 After filling the table: update the AC-10, AC-14 and NFR-05 rows in `docs/05_traceability.md` with the real results (only what you actually saw), and record any failure in `docs/06_defects.md`.
