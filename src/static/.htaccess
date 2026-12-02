@@ -1,0 +1,51 @@
+# Apache / InfinityFree configuration. Upload together with the rest of dist/ into htdocs/.
+# Each block is wrapped in <IfModule> so an unavailable module cannot cause a 500 error.
+
+# --- Encoding and listings ---
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .xml .txt
+Options -Indexes
+DirectoryIndex index.html
+
+# --- Custom 404 (trilingual page with links to /kk/, /ru/, /en/) ---
+ErrorDocument 404 /404.html
+
+# --- Force HTTPS ---
+# If the host terminates TLS in front of Apache it sends X-Forwarded-Proto; both cases are handled.
+# After deploying, open http://<your-subdomain>/ once: if the browser reports a redirect loop,
+# remove the three Rewrite lines below and rely on the host's "Force HTTPS" option instead.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- Security headers ---
+# The site has no inline scripts or styles and no third-party resources, so the CSP can be strict.
+# img-src data: is only for the inline SVG favicon.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()"
+  Header always set X-Frame-Options "DENY"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# --- Block configuration and hidden files ---
+# config.php is read by contact.php from the filesystem and must never be served over HTTP.
+<FilesMatch "^(config\.php(\.example)?|\.ht.*|.*\.(md|mjs|log|bak|sql))$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# --- Compression for text assets ---
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
