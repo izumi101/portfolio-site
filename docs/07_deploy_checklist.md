@@ -27,7 +27,7 @@ Optional local backup of exactly what you upload (kept outside the repository):
 cd dist && zip -r ~/alinurkadyr-site-release-$(date +%F).zip . && cd ..
 ```
 
-## 2. What to upload to `htdocs/` (35 files)
+## 2. What to upload to `htdocs/` (41 files)
 
 Upload the **contents** of `dist/` (not the `dist` folder itself), keeping the folder structure. `.htaccess` is a hidden file: in Finder press Cmd+Shift+. to show it, and check afterwards that it appears in the File Manager.
 
