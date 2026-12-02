@@ -1,0 +1,79 @@
+import { test, expect } from '@playwright/test';
+import { LANGS, ALL_PAGES, content, url } from './helpers.mjs';
+
+test.describe('404, no-JS and links', () => {
+  test('TC-25 [AC-14, FR-11] unknown URL returns 404 with links to every language home', async ({ page }) => {
+    const res = await page.goto('/ru/does-not-exist.html');
+    expect(res.status()).toBe(404);
+    for (const l of LANGS) await expect(page.locator(`main a[href="/${l}/"]`)).toBeVisible();
+    await page.locator('main a[href="/ru/"]').click();
+    await expect(page).toHaveURL('/ru/');
+  });
+
+  for (const lang of LANGS) {
+    test(`TC-25b [AC-14] localized 404 page has heading and link to home (${lang})`, async ({ page }) => {
+      await page.goto(`/${lang}/404.html`);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('h1')).toHaveText(content[lang]['404'].h1);
+      const home = page.locator('main a.button');
+      await expect(home).toHaveText(content[lang]['404'].home);
+      await expect(home).toHaveAttribute('href', `/${lang}/`);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    });
+  }
+
+  test('TC-26 [NFR-10] without JavaScript the site is readable, navigable and the root offers language links', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page, 'no redirect without JS').toHaveURL(/\/$/);
+    for (const l of LANGS) await expect(page.locator(`main a[href="/${l}/"]`)).toBeVisible();
+    await page.locator('main a[href="/kk/"]').click();
+    await expect(page).toHaveURL('/kk/');
+    await expect(page.locator('.menu-toggle')).toHaveCount(0);
+    await expect(page.locator('#site-nav ul')).toBeVisible();
+    for (const a of await page.locator('#site-nav a').all()) await expect(a).toBeVisible();
+    await page.locator('.lang-switch a[data-lang="en"]').click();
+    await expect(page).toHaveURL('/en/');
+    await page.locator('#site-nav a[href="/en/contact.html"]').click();
+    const form = page.locator('form.contact-form');
+    await expect(form).toBeVisible();
+    await expect(form).toHaveAttribute('method', /post/i);
+    await expect(form).toHaveAttribute('action', '/api/contact.php');
+    const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+    expect(sw).toBeLessThanOrEqual(cw);
+    await ctx.close();
+  });
+
+  test('TC-27 [NFR-10] all internal links, stylesheets and scripts resolve; external links are only the allowed GitHub URLs', async ({ page, request }) => {
+    const internal = new Set();
+    const external = new Set();
+    const collect = async () => {
+      const refs = await page.evaluate(() =>
+        [...document.querySelectorAll('a[href], link[href], script[src]')].map((e) => e.getAttribute('href') ?? e.getAttribute('src')),
+      );
+      for (const r of refs) {
+        if (r.startsWith('data:')) continue;
+        if (/^https?:/.test(r)) external.add(r);
+        else if (r.startsWith('#')) expect(await page.locator(r).count(), `fragment ${r}`).toBe(1);
+        else internal.add(r.split('#')[0]);
+      }
+    };
+    for (const l of LANGS) {
+      for (const p of ALL_PAGES) {
+        await page.goto(p === '404' ? `/${l}/404.html` : url(l, p));
+        await collect();
+      }
+    }
+    await page.goto('/');
+    await collect();
+    for (const href of internal) {
+      const res = await request.get(href);
+      expect(res.status(), href).toBe(200);
+    }
+    expect([...external].sort()).toEqual(
+      ['https://github.com/HiEventsDev/Hi.Events', 'https://github.com/izumi101', 'https://github.com/izumi101/EventHub'].sort(),
+    );
+    test.info().annotations.push({ type: 'note', description: `${internal.size} internal URLs checked` });
+  });
+});

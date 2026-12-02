@@ -1,0 +1,23 @@
+{
+  "name": "portfolio-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Trilingual static personal website (build tooling and tests only; no runtime dependencies)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "i18n": "node scripts/check-i18n.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "playwright test",
+    "a11y": "pa11y-ci",
+    "links": "linkinator dist --recurse --skip \"^https?://(?!localhost|127\\.0\\.0\\.1)\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "linkinator": "^8.1.0",
+    "pa11y-ci": "^5.0.0"
+  }
+}
