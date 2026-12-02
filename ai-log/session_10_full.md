@@ -468,7 +468,7 @@ test('TC-53 [NFR-10] stylesheet and script URLs carry the first 8 hex characters
 
 **Files not touched:** contact.php (its no-JS page still links `/css/styles.css`), config.php, content/*.json, the privacy statement, main.js, docs/07_deploy_checklist.md, docs/evidence/manual-checks-2026-12-02.md.
 
-**Scratch scripts.** These live in /private/tmp/claude-501/-Users-ali-nd--claude-spares-spare-HaDoE7/a44e96d2-6f9c-4390-9ca2-e57a092e1fe0/scratchpad/ and are not in the repository:
+**Scratch scripts.** These live in /private/tmp/claude-501/-Users-<username>--claude-spares-spare-HaDoE7/a44e96d2-6f9c-4390-9ca2-e57a092e1fe0/scratchpad/ and are not in the repository:
 - shoot.mjs
 - contrast.mjs
 - layout-check.mjs
@@ -562,7 +562,7 @@ Write the final report for the user's latest request ("...rebuild the release as
   - Nothing was deployed and no remote host was contacted.
 - If a follow-up is proposed (for example, the HTML Cache-Control header in .htaccess), end with it as a single closing question.
 
-If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /Users/ali.nd/.claude/projects/-Users-ali-nd-Desktop-portfolio-site/a44e96d2-6f9c-4390-9ca2-e57a092e1fe0.jsonl
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /Users/<username>/.claude/projects/-Users-<username>-Desktop-portfolio-site/a44e96d2-6f9c-4390-9ca2-e57a092e1fe0.jsonl
 Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
 
 The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.

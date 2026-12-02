@@ -115,7 +115,7 @@ Do you want me to write the HTTPS e-mail API fallback now, so you have it ready 
 [USER follow-up] <task-notification>
 <task-id>bt2m0tdb2</task-id>
 <tool-use-id>toolu_01CbyWwNzdRTamyG6JS9Sorb</tool-use-id>
-<output-file>/private/tmp/claude-501/-Users-ali-nd-Desktop-portfolio-site/2a087664-98bd-449b-9917-e033505d966a/tasks/bt2m0tdb2.output</output-file>
+<output-file>/private/tmp/claude-501/-Users-<username>-Desktop-portfolio-site/2a087664-98bd-449b-9917-e033505d966a/tasks/bt2m0tdb2.output</output-file>
 <status>completed</status>
 <summary>Background command "Look for a local PHPMailer copy or composer cache" completed (exit code 0)</summary>
 </task-notification>
