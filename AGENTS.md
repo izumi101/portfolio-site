@@ -16,7 +16,7 @@ Personal website of Ali Nurkadyr, trilingual (Kazakh `kk`, Russian `ru`, English
 2. Never publish: phone, address, student ID, grades, documents, teammates' names, employer internal data.
 3. Do not connect to, deploy to, or modify any remote system (hosting, production, GitHub settings). The owner deploys manually.
 4. No secrets in the repository. No credentials in code, docs or commits.
-5. Ask before adding any dependency. Runtime dependencies are not allowed; dev dependencies only for testing (Playwright, pa11y-ci, linkinator, Lighthouse).
+5. Ask before adding any dependency. Runtime dependencies are not allowed, with one exception approved by the owner on 2026-12-02: PHPMailer 6.12.0, vendored for server-side SMTP (ADR-08); dev dependencies only for testing (Playwright, pa11y-ci, linkinator, Lighthouse).
 6. Keep content separate from presentation: text lives in `content/*.json`, not in templates.
 7. Every important change gets a small commit with a meaningful message.
 

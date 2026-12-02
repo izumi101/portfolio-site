@@ -2,7 +2,7 @@ sequenceDiagram
     actor V as Visitor
     participant B as Browser (main.js)
     participant P as contact.php
-    participant M as Mail server
+    participant M as SMTP provider (PHP mail() if no smtp_host)
     V->>B: Fill form, press Send
     B->>B: Validate fields (localized messages)
     alt invalid
@@ -14,7 +14,7 @@ sequenceDiagram
             P-->>B: JSON with localized errors
             B-->>V: Show error
         else accepted
-            P->>M: mail() to address from config.php
+            P->>M: PHPMailer over TLS (or mail()) to the address from config.php
             M-->>P: ok or failure
             P-->>B: JSON ok (or 502)
             B-->>V: Localized success, or error plus GitHub hint

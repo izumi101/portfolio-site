@@ -41,6 +41,7 @@ Items with owner "team" or other people (C-08) need permission: names and photos
 | Projects (EventHub, console prototype, AI agent) | Public (limited) | Generic descriptions; no bank data; teammates not named |
 | GitHub username | Public | Professional link |
 | Contact e-mail | Public (alias) | Use a dedicated address, not the main private or university one |
+| Visitor message (name, e-mail, text) | Visitor data, third-party processing | Sent by `contact.php` through SMTP to Ali's dedicated alias. The SMTP provider and the hosting service process it in transit; it is **not stored on the site**. Only a salted SHA-256 hash of the visitor IP plus timestamps is kept for at most one hour for the rate limit. The privacy statement says so (ADR-08) |
 | Student ID | Omitted from content | Private identifier. Only appears in the subdomain if Ali picks the teacher's suggested format (see ADR-05) |
 | Phone number | Omitted | Required by assignment |
 | Home address | Omitted | Required by assignment |
@@ -61,6 +62,7 @@ Items with owner "team" or other people (C-08) need permission: names and photos
 | Account security | Weak password on hosting or GitHub account | Medium | High | Unique password, 2FA on GitHub and e-mail; never store credentials in the repository |
 | Spam / abuse of contact form | Bots flood the form or misuse mail sending | Medium | Low | Honeypot, server validation, rate limit, escaped output, mailto fallback |
 | Third parties | Teammates named without permission | Medium | Medium | Do not name teammates, or get written consent |
+| Mail provider and host see messages | The SMTP provider (and the hosting service) can read contact messages in transit and may keep copies under their own policies | Medium | Medium | Say so in the privacy statement (done); use a dedicated sender account with an app password; never put secrets in messages; choose a provider Ali already trusts |
 
 ## 4. Pre-launch privacy checklist
 - [ ] No phone, address, student ID, grades or documents anywhere (pages, metadata, alt text, source, comments, git history).
@@ -75,6 +77,6 @@ Items with owner "team" or other people (C-08) need permission: names and photos
 Primary: dedicated public e-mail alias (Ali to create) shown as text and `mailto:` link. Secondary: contact form on the Contact page that sends to the alias without exposing it in HTML. Professional link: GitHub.
 
 ## 6. Privacy statement (draft, EN)
-"This website does not use cookies for tracking and does not collect analytics. Your language choice is stored only in your browser. If you send a message through the contact form, your name, e-mail and text are used only to reply to you and are not shared. I do not publish my phone number, home address, grades or documents."
+"This website does not use cookies for tracking and does not collect analytics. Your language choice is stored only in your browser. If you send a message through the contact form, your name, e-mail and text are passed to my mail provider and to the hosting service only to deliver the message, are used only to reply to you, are not stored on this website and are not shared otherwise. To limit spam, a scrambled (hashed) form of your IP address is kept for at most one hour. I do not publish my phone number, home address, grades or documents."
 
 KK and RU versions are produced and reviewed during implementation (C-14).

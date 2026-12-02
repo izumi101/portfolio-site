@@ -40,4 +40,4 @@ Run the build, upload the contents of `dist/` to InfinityFree `htdocs/` through 
 - Text and photos: all rights reserved by Ali Nurkadyr.
 - Icons: own inline SVG or Lucide (ISC), listed here if used.
 - Fonts: system font stack, no external font files.
-- Runtime dependencies: none. Dev dependencies (testing only): Playwright, pa11y-ci, linkinator, Lighthouse.
+- Runtime dependencies: none in the browser. Server side only: PHPMailer 6.12.0 (GNU LGPL 2.1, unmodified, vendored in `src/php/vendor/phpmailer/` with its `LICENSE`; see ADR-08 in `docs/03_design.md`). Dev dependencies (testing only): Playwright, pa11y-ci, linkinator, Lighthouse.

@@ -29,3 +29,7 @@ flowchart LR
     P --> H
     A --> H
     X -. read by .-> P
+    P -. SMTP over TLS .-> SM[SMTP provider]
+    V[vendor phpmailer] --> B
+    B --> V2[api vendor phpmailer, web access denied]
+    V2 -. loaded by .-> P

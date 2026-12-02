@@ -73,7 +73,7 @@ In scope: static multilingual personal site (KK/RU/EN), responsive, accessible, 
 | NFR-04 | Privacy | No private identifiers, address, phone, grades or documents; no tracking; privacy statement published. | Content review checklist |
 | NFR-05 | Security | HTTPS only; no secrets in the repository; server-side validation and output escaping; security headers where hosting allows. | Security review, repo scan |
 | NFR-06 | Performance | Mobile Lighthouse Performance at least 90; each page under 500 KB transferred; no render-blocking third-party code. | Lighthouse |
-| NFR-07 | Maintainability | Zero runtime dependencies; content separated from templates; build and check commands documented. | Code review, README |
+| NFR-07 | Maintainability | No runtime dependencies in the browser and one vendored server-side library (PHPMailer, ADR-08); content separated from templates; build and check commands documented. | Code review, README |
 | NFR-08 | Compatibility | Works in the latest two versions of Chrome, Firefox, Safari, Edge; iOS Safari; Android Chrome. | Manual matrix |
 | NFR-09 | Internationalization | UTF-8 everywhere; Kazakh letters (ә ғ қ ң ө ұ ү һ і) render correctly; consistent terminology. | Visual check on deployed site |
 | NFR-10 | Reliability | Missing JS or a failed request does not break reading; source files are backed up. | No-JS test, backup record |

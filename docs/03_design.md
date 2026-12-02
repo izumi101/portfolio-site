@@ -84,7 +84,7 @@ Request flow: browser validates (localized messages from `data-msg-*` attributes
 | Honeypot | hidden `website` field; if filled (or not a plain string), the server answers "success" and sends nothing |
 | Rate limit | 3 accepted messages per IP hash per hour, then 429 with `Retry-After`; invalid requests and failed sends do not use a slot |
 | Output | JSON only, encoded with `JSON_HEX_*` flags; mail is `text/plain` UTF-8; the visitor's text is never echoed back or placed in headers (except the validated Reply-To) |
-| Secrets | destination address and salt live in server-side `config.php` only; missing or invalid config returns a generic 500 and logs without user data |
+| Secrets | destination address, salt and the SMTP login (`smtp_user`, `smtp_pass`) live in server-side `config.php` only; missing or invalid config returns a generic 500 and logs without user data. The SMTP password and the visitor's data are never logged: a failed send logs one line `smtp send failed: <reason>` with e-mail addresses removed and at most 120 characters |
 | Failure UX | on 5xx or network error the page shows the localized error plus a hint to use the GitHub link; no e-mail address is ever shown |
 
 ### Server headers (`.htaccess`)
@@ -110,7 +110,7 @@ HTTPS redirect, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy
 - Cons: no private photos or documents can be shown.
 - Rejected: cosmetic login (no real access control) and a real login (needs a threat model and server code for no content benefit).
 
-**ADR-04: Contact via form with PHP endpoint, no `mailto` fallback.** (Revised: the earlier draft had a `mailto` fallback; `content/facts.md` now decides that no e-mail address appears on the pages.)
+**ADR-04: Contact via form with PHP endpoint, no `mailto` fallback.** (The sending mechanism was changed by ADR-08 after the live test. Earlier revision: the earlier draft had a `mailto` fallback; `content/facts.md` now decides that no e-mail address appears on the pages.)
 - Decision: the address never appears in HTML or the repository; the server validates and sends. If the server fails, the page shows a localized error and points to the GitHub link.
 - Pros: no address scraping; demonstrates validation and graceful failure.
 - Cons: PHP `mail()` on free hosting may be limited or land in spam, and there is no direct fallback channel; Ali must test delivery after deployment.
@@ -134,6 +134,25 @@ HTTPS redirect, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy
 - Pros: strong XSS mitigation at no runtime cost; also forces separation of content and presentation.
 - Cons: any future inline snippet or third-party embed breaks until the policy is changed on purpose.
 - Rejected: CSP with `'unsafe-inline'` (defeats the purpose).
+
+**ADR-08: Send contact mail through external SMTP with a vendored PHPMailer.**
+- Context: the live test on 2026-12-02 showed that the free host blocks PHP `mail()`; the endpoint returned `send_failed` (defect D-07). The local tests used a mock sendmail and could not detect this.
+- Decision (approved by Ali): when `config.php` contains `smtp_host`, `contact.php` sends through that SMTP account with PHPMailer. From is the SMTP login (providers require it), Reply-To is the visitor's validated e-mail, connect timeout and per-reply timeout 10 s, no debug output, TLS required (`ssl` on 465 or `tls`/STARTTLS on 587; unencrypted SMTP is accepted only for a loopback host, which exists for the tests). Without `smtp_host` the old `mail()` path is used. Any failure returns the existing `send_failed` code, gives the visitor's rate-limit slot back, and logs only a short sanitised reason.
+- Vendored library (only the files needed): PHPMailer **6.12.0**, tag `v6.12.0` (commit `d1ac35d784bf9f5e61b424901d5a014967f15b12`), downloaded once on 2026-12-02 from `https://github.com/PHPMailer/PHPMailer/archive/refs/tags/v6.12.0.tar.gz` (115 265 bytes, archive sha256 `98d870b51f4a286a6c6cf149ffe2edf58b4a1dc46c85daf371d95085ba3bf36a`). Files, unmodified, in `src/php/vendor/phpmailer/`:
+
+  | File | sha256 |
+  |------|--------|
+  | `src/Exception.php` | `22ab858ae438d98f58f41f38ad2191d1b0d59570aebea0463a7948cfae1021b7` |
+  | `src/PHPMailer.php` | `451486c23f7f82e822ddb0667237714d2ce265920c9ed9cf1128b4c5fc46b657` |
+  | `src/SMTP.php` | `db2f51574ce9e004d32432dea93b354644aa0e05bc311e900b1254c77e5ad51d` |
+  | `LICENSE` | `a1a33180d02960ab1c5de36cf20b1a2f0fe9888d83826ad263da5db52f1b183b` |
+
+  Test TC-48 fails if any of these four files changes. `src/php/vendor/.htaccess` denies direct web access to the whole vendor folder (copied to `dist/api/vendor/`).
+- Licence and credit: PHPMailer is licensed under the GNU LGPL 2.1. The unmodified source and its `LICENSE` are kept together, the library is not linked into anything the visitor downloads, and it is credited in `README.md` and `VENDORED.txt`. Anyone may replace the vendored copy with another version of PHPMailer.
+- Why SMTP: it is the standard way to send mail from hosting that blocks `mail()`; delivery is done by a provider whose reputation, SPF and DKIM are already set up.
+- Why vendored instead of Composer: there is no Composer on the development machine or on the free host, and a Composer install would add an autoloader and about twenty files for three needed ones. Three hash-pinned files can be reviewed and verified by test. This is the project's only runtime dependency (an exception to NFR-07 and hard rule 5, approved by Ali).
+- Rejected: **Formspree-like form services**: the browser would post visitor data to a third party, which breaks `form-action 'self'` and `connect-src 'self'` in the strict CSP (ADR-07), adds a script or redirect, and gives away privacy. **PHP `mail()`**: blocked by the host. **A hand-written SMTP client**: easy to get wrong (TLS, header injection). **Server-side HTTPS e-mail API** (calling a provider's REST API on port 443): the best fallback if the free host also blocks outgoing SMTP ports; not chosen now because it needs another vendor account and cURL support.
+- Risks, not yet verified on the host: the free host may block outgoing SMTP ports as well (then `send_failed` again, with the reason in the host error log); provider daily limits and spam filtering; the password is stored in `config.php` on the server (use an app password, never the main password). The privacy statement was updated: the message is passed to the mail provider and the hosting service and is not stored on the site.
 
 ## 5. UML (editable Mermaid source)
 
@@ -188,6 +207,10 @@ flowchart LR
     P --> H
     A --> H
     X -. read by .-> P
+    P -. SMTP over TLS .-> SM[SMTP provider]
+    V[vendor phpmailer] --> B
+    B --> V2[api vendor phpmailer, web access denied]
+    V2 -. loaded by .-> P
 ```
 
 ### 5.3 Sequence diagram: contact form (`docs/diagrams/sequence_contact_form.mmd`)
@@ -196,7 +219,7 @@ sequenceDiagram
     actor V as Visitor
     participant B as Browser (main.js)
     participant P as contact.php
-    participant M as Mail server
+    participant M as SMTP provider (PHP mail() if no smtp_host)
     V->>B: Fill form, press Send
     B->>B: Validate fields (localized messages)
     alt invalid
@@ -208,7 +231,7 @@ sequenceDiagram
             P-->>B: JSON with localized errors
             B-->>V: Show error
         else accepted
-            P->>M: mail() to address from config.php
+            P->>M: PHPMailer over TLS (or mail()) to the address from config.php
             M-->>P: ok or failure
             P-->>B: JSON ok (or 502)
             B-->>V: Localized success, or error plus GitHub hint
