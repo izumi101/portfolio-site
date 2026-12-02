@@ -14,25 +14,18 @@ document.querySelectorAll('a[data-lang]').forEach((a) => {
   a.addEventListener('click', () => saveLang(a.dataset.lang));
 });
 
-// --- Mobile menu: button is created by JS, so no dead button without JS ---
+// --- Mobile menu: button is in the HTML but hidden by CSS unless JS is on (see js-flag.js) ---
 const nav = document.getElementById('site-nav');
-if (nav) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'menu-toggle';
-  button.textContent = nav.dataset.menuLabel || 'Menu';
-  button.setAttribute('aria-expanded', 'false');
-  button.setAttribute('aria-controls', 'site-nav');
-  nav.before(button);
-
+const button = document.querySelector('.menu-toggle');
+if (nav && button) {
   const mq = window.matchMedia('(min-width: 48em)');
   const set = (open) => {
-    nav.dataset.collapsed = String(!open);
+    nav.classList.toggle('is-open', open);
     button.setAttribute('aria-expanded', String(open));
   };
-  set(false);
   button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('keydown', (e) => {
+  // Escape closes the open menu whether focus is on the button or inside the list.
+  document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true' && !mq.matches) {
       set(false);
       button.focus();

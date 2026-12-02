@@ -159,7 +159,8 @@ function main() {
           current: p === name,
         })),
         langs: langs.map((l) => ({ ...l, href: `/${l.code}/${is404 ? '404' : name === 'index' ? '' : name}${name === 'index' ? '' : '.html'}`, current: l.code === lang })),
-        alternates: is404 ? [] : LANGS.map((code) => ({ code, href: absolute(hrefFor(code, name)) })),
+        // hreflang must be absolute URLs, so alternates are emitted only when SITE_URL is known
+        alternates: is404 || !SITE_URL ? [] : LANGS.map((code) => ({ code, href: absolute(hrefFor(code, name)) })),
         defaultHref: absolute(hrefFor(DEFAULT_LANG, name)),
         canonical: is404 || !SITE_URL ? '' : absolute(hrefFor(lang, name)),
         noindex: is404,

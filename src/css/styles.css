@@ -87,18 +87,16 @@ ul { list-style: disc; }
 .site-nav a:hover { color: var(--fg); text-decoration: underline; }
 .site-nav a[aria-current="page"] { color: var(--fg); font-weight: 600; text-decoration: underline; text-underline-offset: .35em; }
 
-/* Menu button exists only when JS is available (main.js) */
+/* Menu button is in the HTML but shown only on small screens when JS is on (js-flag.js sets .js before paint) */
 .menu-toggle {
-  font: inherit; color: var(--fg); background: none; border: 1px solid var(--border);
+  display: none; font: inherit; color: var(--fg); background: none; border: 1px solid var(--border);
   border-radius: 4px; min-height: 2.75rem; padding: 0 1rem; cursor: pointer;
 }
 .menu-toggle:hover { background: var(--surface); }
 @media (max-width: 47.99em) {
-  .js .site-nav[data-collapsed="true"] ul { display: none; }
+  .js .menu-toggle { display: inline-block; }
+  .js .site-nav:not(.is-open) ul { display: none; }
   .js .site-nav ul { flex-direction: column; padding-top: .5rem; }
-}
-@media (min-width: 48em) {
-  .menu-toggle { display: none; }
 }
 
 /* Hero, cards, entries */
