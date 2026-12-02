@@ -1,5 +1,7 @@
 # AI exchange record (copy this file for each exchange: 01_..., 02_...)
 
+> Redaction note: the local username and a third-party mailbox were replaced with placeholders in `ai-log/` after the fact (PRIV-02, 2026-12-02); quoted text is otherwise unchanged and git history was not rewritten.
+
 - Exchange no.: 
 - Phase: planning | implementation | testing | debugging | refactoring | review
 - Date and time: 

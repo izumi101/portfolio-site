@@ -262,8 +262,8 @@ I scanned the 17 commits (every revision), the 66 tracked files, the ignored fil
 
 | # | Finding | Where | Severity |
 |---|---|---|---|
-| 1 | A third-party e-mail address, `kibo.kz.contact.01@gmail.com`. It is the course's submission mailbox, not yours. | `docs/00_plan.md:11`, in all 17 commits | Low to medium if the repo is public |
-| 2 | Your local macOS username in file paths (`/Users/ali.nd/…`). | `docs/evidence/playwright-run1.txt` (4×), `playwright-run3.txt` (1×); both introduced by me | Low |
+| 1 | A third-party e-mail address, `<third-party-mailbox>`. It is the course's submission mailbox, not yours. | `docs/00_plan.md:11`, in all 17 commits | Low to medium if the repo is public |
+| 2 | Your local macOS username in file paths (`/Users/<username>/…`). | `docs/evidence/playwright-run1.txt` (4×), `playwright-run3.txt` (1×); both introduced by me | Low |
 
 **Checked and clean**
 - **Commit authors:** all 17 commits use `195306862+izumi101@users.noreply.github.com`, with no private e-mail.

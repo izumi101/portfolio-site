@@ -11,7 +11,7 @@
 ~~~~
 <pasted_content id="88d5">
 Yes to both, working tree only, history untouched:
-1. Replace /Users/ali.nd with ~ in docs/evidence/ (keep the raw output otherwise unchanged and note this redaction in docs/05_traceability.md).
+1. Replace /Users/<username> with ~ in docs/evidence/ (keep the raw output otherwise unchanged and note this redaction in docs/05_traceability.md).
 2. In docs/00_plan.md replace the third-party e-mail with "the course submission mailbox from the assignment slides".
 Then:
 3. Record the subdomain decision in docs/03_design.md (ADR-05): the site will live at https://alinurkadyr.site.je (name-based, no student ID), on InfinityFree, PHP 8.3, mod_rewrite and .htaccess enabled.
@@ -30,7 +30,7 @@ My own redaction note reintroduced the username it was removing. Rewording it.
 The release for `https://alinurkadyr.site.je` is built and checked, and the deploy checklist is written. I deployed nothing and connected to no remote system.
 
 ## Redactions (working tree only, history untouched)
-- **Evidence files:** `/Users/ali.nd` became `~` in `docs/evidence/` (13 occurrences in 9 files); nothing else in them changed. The redaction note in `docs/05_traceability.md` doesn't repeat the username, and no file in the working tree contains it any more.
+- **Evidence files:** `/Users/<username>` became `~` in `docs/evidence/` (13 occurrences in 9 files); nothing else in them changed. The redaction note in `docs/05_traceability.md` doesn't repeat the username, and no file under `docs/` or `src/` contains it any more. **Correction (2026-12-02, finding PRIV-02):** the original wording said no file in the working tree contained it, which was false: the `ai-log/` files still held the username and a third-party mailbox. They were redacted afterwards (placeholders `/Users/<username>` and `<third-party-mailbox>`); git history was not rewritten.
 - **Plan file:** the third-party mailbox in `docs/00_plan.md` now reads "the course submission mailbox from the assignment slides".
 - **Still in history:** the old commits still contain the original paths and the mailbox.
 - **Left as is:** temp-folder paths like `/private/var/folders/...` in the evidence files, since they hold no username.

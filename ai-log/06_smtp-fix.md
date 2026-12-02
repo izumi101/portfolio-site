@@ -107,7 +107,7 @@ return [
 
 ## Also changed
 - **AGENTS.md and requirements:** AGENTS.md hard rule 5, NFR-07 in `docs/01_requirements.md` and the README licence list now record PHPMailer as the one approved runtime exception.
-- **Evidence redaction:** the new `docs/evidence/` logs got the same `/Users/ali.nd` to `~` redaction; the working tree has no username left.
+- **Evidence redaction:** the new `docs/evidence/` logs got the same `/Users/<username>` to `~` redaction; the working tree has no username left.
 - **Commits:** the work is in 5 small commits, the last being `6092e99`.
 
 Do you want me to write the HTTPS e-mail API fallback now, so you have it ready if P-12 shows the host blocks outgoing SMTP?

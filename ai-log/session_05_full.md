@@ -262,8 +262,8 @@ I scanned the 17 commits (every revision), the 66 tracked files, the ignored fil
 
 | # | Finding | Where | Severity |
 |---|---|---|---|
-| 1 | A third-party e-mail address, `kibo.kz.contact.01@gmail.com`. It is the course's submission mailbox, not yours. | `docs/00_plan.md:11`, in all 17 commits | Low to medium if the repo is public |
-| 2 | Your local macOS username in file paths (`/Users/ali.nd/…`). | `docs/evidence/playwright-run1.txt` (4×), `playwright-run3.txt` (1×); both introduced by me | Low |
+| 1 | A third-party e-mail address, `<third-party-mailbox>`. It is the course's submission mailbox, not yours. | `docs/00_plan.md:11`, in all 17 commits | Low to medium if the repo is public |
+| 2 | Your local macOS username in file paths (`/Users/<username>/…`). | `docs/evidence/playwright-run1.txt` (4×), `playwright-run3.txt` (1×); both introduced by me | Low |
 
 **Checked and clean**
 - **Commit authors:** all 17 commits use `195306862+izumi101@users.noreply.github.com`, with no private e-mail.
@@ -337,7 +337,7 @@ Four more failures were my test setup, not the product:
 - The client IP the rate limit sees behind the host's proxy. If all visitors share one IP, they would be counted together.
 
 **Privacy pass update**
-- The new run logs in `docs/evidence/` add more local paths (`/Users/ali.nd/…`) to finding #2. It now covers 9 evidence files, not 2. I still haven't changed anything there, since you asked for findings only.
+- The new run logs in `docs/evidence/` add more local paths (`/Users/<username>/…`) to finding #2. It now covers 9 evidence files, not 2. I still haven't changed anything there, since you asked for findings only.
 - The other findings are unchanged.
 
 Everything is committed (`181d119`). Want me to redact the local paths in `docs/evidence/` in the working tree only, leaving history untouched?
@@ -346,7 +346,7 @@ Everything is committed (`181d119`). Want me to redact the local paths in `docs/
 
 <pasted_content id="88d5">
 Yes to both, working tree only, history untouched:
-1. Replace /Users/ali.nd with ~ in docs/evidence/ (keep the raw output otherwise unchanged and note this redaction in docs/05_traceability.md).
+1. Replace /Users/<username> with ~ in docs/evidence/ (keep the raw output otherwise unchanged and note this redaction in docs/05_traceability.md).
 2. In docs/00_plan.md replace the third-party e-mail with "the course submission mailbox from the assignment slides".
 Then:
 3. Record the subdomain decision in docs/03_design.md (ADR-05): the site will live at https://alinurkadyr.site.je (name-based, no student ID), on InfinityFree, PHP 8.3, mod_rewrite and .htaccess enabled.
@@ -368,7 +368,7 @@ My own redaction note reintroduced the username it was removing. Rewording it.
 The release for `https://alinurkadyr.site.je` is built and checked, and the deploy checklist is written. I deployed nothing and connected to no remote system.
 
 ## Redactions (working tree only, history untouched)
-- **Evidence files:** `/Users/ali.nd` became `~` in `docs/evidence/` (13 occurrences in 9 files); nothing else in them changed. The redaction note in `docs/05_traceability.md` doesn't repeat the username, and no file in the working tree contains it any more.
+- **Evidence files:** `/Users/<username>` became `~` in `docs/evidence/` (13 occurrences in 9 files); nothing else in them changed. The redaction note in `docs/05_traceability.md` doesn't repeat the username, and no file in the working tree contains it any more.
 - **Plan file:** the third-party mailbox in `docs/00_plan.md` now reads "the course submission mailbox from the assignment slides".
 - **Still in history:** the old commits still contain the original paths and the mailbox.
 - **Left as is:** temp-folder paths like `/private/var/folders/...` in the evidence files, since they hold no username.
@@ -532,7 +532,7 @@ return [
 
 ## Also changed
 - **AGENTS.md and requirements:** AGENTS.md hard rule 5, NFR-07 in `docs/01_requirements.md` and the README licence list now record PHPMailer as the one approved runtime exception.
-- **Evidence redaction:** the new `docs/evidence/` logs got the same `/Users/ali.nd` to `~` redaction; the working tree has no username left.
+- **Evidence redaction:** the new `docs/evidence/` logs got the same `/Users/<username>` to `~` redaction; the working tree has no username left.
 - **Commits:** the work is in 5 small commits, the last being `6092e99`.
 
 Do you want me to write the HTTPS e-mail API fallback now, so you have it ready if P-12 shows the host blocks outgoing SMTP?
