@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { checkHtaccess, SECURITY_HEADERS } from '../scripts/htaccess-rules.mjs';
 import { LANGS, ALL_PAGES, content, url } from './helpers.mjs';
 
 test.describe('404, no-JS and links', () => {
@@ -101,6 +103,42 @@ test.describe('404, no-JS and links', () => {
       expect(res.status(), file).toBe(200);
       const hash = createHash('sha256').update(await res.body()).digest('hex').slice(0, 8);
       expect([...used], `${file}: every page uses the version of the file the server returns`).toEqual([hash]);
+    }
+  });
+
+  test('TC-54 [NFR-10, NFR-05] structural: .htaccess sends Cache-Control: no-cache for .html only and keeps every security header', async ({ request }) => {
+    const src = readFileSync(new URL('../src/static/.htaccess', import.meta.url), 'utf8');
+    const dist = readFileSync(new URL('../dist/.htaccess', import.meta.url), 'utf8');
+    expect(dist, 'dist/.htaccess is the source file, unchanged').toBe(src);
+    expect(checkHtaccess(src)).toEqual([]);
+
+    // The check must fail when the rule or a security header is broken.
+    const rule = 'Header always set Cache-Control "no-cache"';
+    const mutations = {
+      'rule removed': src.replace(rule, ''),
+      'rule for every file': src.replace('<FilesMatch "\\.html$">', '<FilesMatch ".">'),
+      'unset removed': src.replace('Header unset Cache-Control', ''),
+      'no IfModule guard': src.replace(/<IfModule mod_headers\.c>\n(\s*<FilesMatch)/, '$1'),
+      'CSS/JS no-cache too': src.replace('</IfModule>\n\n# --- Block', '  Header always set Cache-Control "no-cache"\n</IfModule>\n\n# --- Block'),
+      'CSP weakened': src.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'"),
+      'X-Frame-Options removed': src.replace(/^\s*Header always set X-Frame-Options.*\n/m, ''),
+    };
+    for (const [name, mutated] of Object.entries(mutations)) {
+      expect(mutated, `mutation "${name}" applies`).not.toBe(src);
+      expect(checkHtaccess(mutated).length, `mutation "${name}" is detected`).toBeGreaterThan(0);
+    }
+
+    // The dev server applies the same rule: HTML (also index.html behind /, /kk/, /ru/, /en/ and the 404 page)
+    // is revalidated, versioned CSS/JS are not touched, security headers are on every response.
+    for (const path of ['/', ...LANGS.map((l) => `/${l}/`), '/en/projects.html', '/404.html', '/no-such-page']) {
+      const res = await request.get(path);
+      expect(res.headers()['cache-control'], path).toBe('no-cache');
+      expect(res.headers()['content-security-policy'], path).toBe(SECURITY_HEADERS['Content-Security-Policy']);
+    }
+    for (const path of ['/css/styles.css', '/js/main.js', '/js/js-flag.js', '/js/redirect.js']) {
+      const res = await request.get(path);
+      expect(res.headers()['cache-control'], path).toBeUndefined();
+      expect(res.headers()['x-frame-options'], path).toBe('DENY');
     }
   });
 
