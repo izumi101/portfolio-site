@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph Source
+        C[content JSON kk ru en]
+        T[templates HTML]
+        S[CSS and JS]
+        F[facts.md]
+    end
+    subgraph Build
+        K[check-i18n.mjs]
+        B[build.mjs]
+    end
+    subgraph Output
+        D[dist kk ru en]
+        P[api contact.php]
+    end
+    H[(InfinityFree htdocs)]
+    F -. reviewed by Ali .-> C
+    C --> K --> B
+    T --> B
+    S --> B
+    B --> D
+    D --> H
+    P --> H

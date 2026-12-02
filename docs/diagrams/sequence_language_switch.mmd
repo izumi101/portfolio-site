@@ -1,0 +1,13 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant S as Web server (InfinityFree)
+    V->>B: Open site root /
+    B->>B: Read localStorage.lang or navigator.language
+    B->>S: GET /ru/index.html
+    S-->>B: HTML (lang=ru, UTF-8)
+    V->>B: Click EN on /ru/projects.html
+    B->>B: Save localStorage.lang = en
+    B->>S: GET /en/projects.html
+    S-->>B: HTML (lang=en)
+    B-->>V: Same page in English

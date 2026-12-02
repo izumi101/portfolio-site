@@ -1,0 +1,26 @@
+classDiagram
+    class Builder {
+      +loadContent(lang)
+      +renderPage(template, content)
+      +writeDist(lang)
+      +buildRootRedirect()
+      +buildSitemap()
+    }
+    class I18nChecker {
+      +compareKeys(kk, ru, en)
+      +findEmptyValues()
+      +report()
+    }
+    class Template {
+      +name
+      +placeholders
+    }
+    class ContentBundle {
+      +lang
+      +pages
+      +ui
+      +meta
+    }
+    Builder --> Template
+    Builder --> ContentBundle
+    I18nChecker --> ContentBundle
