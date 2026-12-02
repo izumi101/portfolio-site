@@ -1,16 +1,25 @@
-/* Minimal, restrained, mobile-first. System fonts, no external resources. */
+/* Light, friendly, mobile-first. One accent colour, system fonts, no external resources. */
 :root {
   color-scheme: light dark;
-  --bg: #ffffff;
-  --fg: #1a1a1a;
-  --muted: #595959;
-  --border: #e2e2e2;
-  --surface: #f6f6f6;
-  --link: #0b57d0;
-  --focus: #0b57d0;
-  --btn-bg: #1a1a1a;
-  --btn-fg: #ffffff;
-  --error: #b3261e;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface-2: #eef2f5;
+  --fg: #1f2328;
+  --fg-soft: #424a53;
+  --muted: #59636e;
+  --border: #d9e0e6;
+  --border-strong: #6e7781;
+  /* The one accent colour: links, primary buttons, focus ring, current page. Contrast checked for every pair used. */
+  --accent: #0b7285;
+  --accent-hover: #095c6b;
+  --accent-soft: #e3f4f7;
+  --accent-ink: #0a5664;
+  --on-accent: #ffffff;
+  --link: var(--accent);
+  --focus: var(--accent);
+  --error: #b42318;
+  --shadow: 0 1px 2px rgb(31 35 40 / 6%), 0 2px 8px rgb(31 35 40 / 4%);
+  --radius: 12px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --space: 1rem;
@@ -18,16 +27,21 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121212;
-    --fg: #e8e8e8;
-    --muted: #a9a9a9;
-    --border: #2e2e2e;
-    --surface: #1b1b1b;
-    --link: #8ab4f8;
-    --focus: #8ab4f8;
-    --btn-bg: #e8e8e8;
-    --btn-fg: #121212;
-    --error: #f2b8b5;
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface-2: #222a33;
+    --fg: #e6edf3;
+    --fg-soft: #c3ccd5;
+    --muted: #9aa4ae;
+    --border: #2d353f;
+    --border-strong: #848d97;
+    --accent: #58c4d8;
+    --accent-hover: #86d8e7;
+    --accent-soft: #11313a;
+    --accent-ink: #9fe6f2;
+    --on-accent: #04232b;
+    --error: #ff9f94;
+    --shadow: none;
   }
 }
 
@@ -54,8 +68,8 @@ ul { padding-left: 1.25rem; }
 .muted, .role, .tech-label { color: var(--muted); }
 .role { margin-bottom: 1.25rem; }
 
-a { color: var(--link); text-underline-offset: .15em; }
-a:hover { text-decoration-thickness: 2px; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 
 .visually-hidden {
@@ -64,8 +78,9 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .skip-link {
   position: absolute; left: var(--space); top: -4rem; z-index: 10;
-  background: var(--btn-bg); color: var(--btn-fg); padding: .5rem 1rem; border-radius: 4px;
+  background: var(--accent); color: var(--on-accent); padding: .5rem 1rem; border-radius: 8px; font-weight: 600; text-decoration: none;
 }
+.skip-link:hover { color: var(--on-accent); }
 .skip-link:focus { top: var(--space); }
 
 /* Header */
@@ -103,13 +118,13 @@ ul { list-style: disc; }
 .hero { padding-block: 1.5rem 1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .button {
-  display: inline-block; min-height: 2.75rem; padding: .6rem 1.25rem; border: 1px solid var(--btn-bg);
-  background: var(--btn-bg); color: var(--btn-fg); border-radius: 6px; font: inherit; font-weight: 600;
-  text-decoration: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .625rem 1.25rem;
+  border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: var(--on-accent);
+  font: inherit; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; cursor: pointer; box-shadow: var(--shadow);
 }
-.button:hover { opacity: .88; }
-.button-secondary { background: transparent; color: var(--fg); border-color: var(--border); }
-.button-secondary:hover { background: var(--surface); opacity: 1; }
+.button:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+.button-secondary { background: var(--surface); color: var(--accent-ink); }
+.button-secondary:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
 
 .cards { display: grid; gap: var(--space); grid-template-columns: 1fr; }
 .card { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; background: var(--surface); }
