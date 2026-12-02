@@ -71,7 +71,7 @@ Navigation: relative links within the same language directory (`/ru/projects.htm
 
 Language-switching mechanism: every page contains links to the same page in the other two languages (generated at build time with `hreflang` alternates). JS saves the choice in `localStorage` key `lang`. The root `index.html` loads `js/redirect.js` (external file, so the CSP needs no inline script), which reads `localStorage`, then `navigator.language`, otherwise English, and redirects. Without JS the root page still shows three plain language links. Internal links and assets are root-absolute (`/ru/projects.html`, `/css/styles.css`), so the same 404 page works at any URL depth.
 
-Storage approach: no database and no cookies. Only `localStorage.lang` in the visitor's browser. Contact messages are sent by e-mail and not stored on the server except the rate-limit file (salted SHA-256 hash of the IP plus timestamps, kept in the system temp directory outside the web root; entries older than one hour are deleted on every request).
+Storage approach: no database and no cookies. Only `localStorage.lang` in the visitor's browser. Contact messages are sent by e-mail and not stored on the server except the rate-limit file (salted SHA-256 hash of the IP plus timestamps, kept in the system temp directory outside the web root; expired entries, older than one hour, are deleted when the next valid submission reaches the rate limiter, so a hash can remain on disk until then; it is used for nothing else).
 
 ### Contact endpoint (`/api/contact.php`)
 Request flow: browser validates (localized messages from `data-msg-*` attributes) -> `fetch` POST -> server validates again -> rate limit -> `mail()` -> JSON reply `{ok, message | errors}` in the visitor's language (`lang` field).

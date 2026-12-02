@@ -233,7 +233,7 @@
     },
     "privacy": {
       "title": "Privacy statement",
-      "text": "This website does not use cookies for tracking and does not collect analytics. Your language choice is stored only in your browser. If you send a message through the contact form, your name, e-mail and text are passed to my mail provider and to the hosting service only to deliver the message, are used only to reply to you, are not stored on this website and are not shared otherwise. To limit spam, a scrambled (hashed) form of your IP address is kept for at most one hour. I do not publish my phone number, home address, grades or documents."
+      "text": "This website does not use cookies for tracking and does not collect analytics. Your language choice is stored only in your browser. If you send a message through the contact form, your name, e-mail and text are passed to my mail provider and to the hosting service only to deliver the message, are used only to reply to you, are not stored on this website and are not shared otherwise. To limit spam, a scrambled (hashed) form of your IP address is kept until the next message submission after one hour has passed, and it is used for nothing else. I do not publish my phone number, home address, grades or documents."
     }
   },
   "404": {
