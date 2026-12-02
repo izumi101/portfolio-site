@@ -33,6 +33,19 @@ ErrorDocument 404 /404.html
   Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>
 
+# --- Caching: HTML must be revalidated ---
+# The host lets browsers cache every file for 30 days (P-04). Stylesheets and scripts carry ?v=<content hash>
+# in their URLs, so they may stay cached; HTML pages (also index.html served for /, /kk/, /ru/, /en/) may not,
+# or returning visitors see old pages. no-cache = the browser may keep a copy but must revalidate it first.
+# "unset" removes a 30-day value set by Apache itself (mod_expires); without it "always set" sends a second
+# Cache-Control header. A value added by the host's proxy in front of Apache cannot be removed here (P-22).
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header unset Cache-Control
+    Header always set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
 # --- Block configuration and hidden files ---
 # config.php is read by contact.php from the filesystem and must never be served over HTTP.
 <FilesMatch "^(config\.php(\.example)?|\.ht.*|.*\.(md|mjs|log|bak|sql))$">
