@@ -36,3 +36,7 @@ scrollWidth 375 = innerWidth 375 (no horizontal overflow); menu button aria-expa
 
 ## P-15 /kk/contact.html
 charset UTF-8; 0 replacement characters; letters found in the text: ә ғ қ ң ө ұ ү і Қ.
+
+## P-14 and P-18 (owner screenshots, 15:18 to 15:20)
+- Temporary `api/ip-check.php`: REMOTE_ADDR equals X-Forwarded-For (a single client address), CF-Connecting-IP none, PHP_VERSION 8.4.28, mbstring yes. The address itself is not recorded here.
+- After deleting the script: `htdocs/api/` lists vendor/, config.php, contact.php, messages.json; the old URL returns our trilingual 404 page.
