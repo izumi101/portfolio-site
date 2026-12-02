@@ -19,7 +19,8 @@ const files = existsSync(DIST) ? walk(DIST).map((f) => relative(DIST, f).split(s
 const text = (f) => readFileSync(join(DIST, f), 'utf8');
 const TEXT = new Set(['.html', '.css', '.js', '.json', '.xml', '.txt', '.php', '']);
 
-for (const required of ['index.html', '404.html', '.htaccess', 'robots.txt', 'sitemap.xml', 'css/styles.css', 'js/main.js', 'js/js-flag.js', 'js/redirect.js', 'api/contact.php', 'api/messages.json']) {
+for (const required of ['index.html', '404.html', '.htaccess', 'robots.txt', 'sitemap.xml', 'css/styles.css', 'js/main.js', 'js/js-flag.js', 'js/redirect.js', 'api/contact.php', 'api/messages.json',
+  'api/vendor/.htaccess', 'api/vendor/phpmailer/LICENSE', 'api/vendor/phpmailer/VENDORED.txt', 'api/vendor/phpmailer/src/Exception.php', 'api/vendor/phpmailer/src/PHPMailer.php', 'api/vendor/phpmailer/src/SMTP.php']) {
   if (!files.includes(required)) fail(`missing file: ${required}`);
 }
 for (const lang of ['kk', 'ru', 'en']) {
@@ -27,11 +28,14 @@ for (const lang of ['kk', 'ru', 'en']) {
     if (!files.includes(`${lang}/${p}.html`)) fail(`missing page: ${lang}/${p}.html`);
   }
 }
+const vendorFiles = files.filter((f) => f.startsWith('api/vendor/'));
+if (vendorFiles.length !== 6) fail(`api/vendor has ${vendorFiles.length} files, expected exactly 6 (3 PHPMailer sources, LICENSE, VENDORED.txt, .htaccess)`);
+if (files.includes('api/vendor/.htaccess') && !/Require all denied/.test(text('api/vendor/.htaccess'))) fail('api/vendor/.htaccess does not deny access');
 for (const f of files) {
   if (/(^|\/)config\.php(\.example)?$/.test(f)) fail(`must NOT be uploaded: ${f}`);
   if (/\.(md|mjs|log|bak|map)$|node_modules|\.DS_Store/.test(f)) fail(`unexpected file in release: ${f}`);
   if (!TEXT.has(extname(f)) && !/\.(svg|png|jpg|webp|ico)$/.test(f)) fail(`unexpected file type: ${f}`);
-  if (TEXT.has(extname(f)) && f !== 'api/contact.php') {
+  if (TEXT.has(extname(f)) && f !== 'api/contact.php' && !f.startsWith('api/vendor/')) { // vendored library text is checked by hash in TC-48
     const t = text(f);
     if (/localhost|127\.0\.0\.1/.test(t)) fail(`${f}: contains a local address (built with the wrong SITE_URL?)`);
     if (/TODO\(Ali\)/.test(t)) fail(`${f}: contains TODO(Ali)`);

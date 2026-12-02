@@ -1,16 +1,25 @@
 <?php
 // Copy this file to config.php ON THE SERVER, next to contact.php, and fill in real values.
 // config.php is git-ignored, is never copied into dist/ by the build and is blocked by .htaccess.
-// Never commit real addresses or secrets.
+// Never commit real addresses, passwords or app passwords, and never paste them into chats or screenshots.
 return [
     // Dedicated public alias that receives the messages (not your private or university address).
     'to' => 'TODO-dedicated-alias@example.com',
-    // Sender address on your own hosting domain (required by most free hosts for mail()).
-    'from' => 'no-reply@your-subdomain.example',
     // Subject line of the notification e-mail.
     'subject' => 'Website contact form',
-    // Random string used when hashing visitor IPs for the rate limit. Generate your own.
+    // Random string used when hashing visitor IPs for the rate limit. Generate your own (openssl rand -hex 32).
     'salt' => 'CHANGE-ME-to-a-long-random-string',
+
+    // --- SMTP (used when smtp_host is set; the free host blocks PHP mail(), see docs ADR-08) ---
+    'smtp_host' => 'smtp.mail-provider.example',
+    'smtp_port' => 465,                 // 465 for 'ssl', 587 for 'tls'
+    'smtp_secure' => 'ssl',             // 'ssl' (implicit TLS) or 'tls' (STARTTLS)
+    'smtp_user' => 'TODO-sender-account@mail-provider.example', // login AND the From address (the provider requires this)
+    'smtp_pass' => 'TODO-app-password-from-your-mail-provider', // use an app password, never your main password
+
+    // --- Without smtp_host the code falls back to PHP mail() and needs this sender address instead ---
+    // 'from' => 'no-reply@your-subdomain.example',
+
     // Optional: folder for rate-limit files (default: system temp dir). Must not be web-accessible.
     // 'rate_dir' => '/path/outside/htdocs/ratelimit',
 ];
