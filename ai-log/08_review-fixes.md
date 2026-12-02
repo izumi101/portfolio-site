@@ -76,7 +76,7 @@ Both doc commits are done. The release is rebuilt with `SITE_URL=https://alinurk
 - **`7239754`:** the three "no username left" lines (`06_smtp-fix.md`, `session_05_full.md`, `session_06_full.md`) keep their original sentence, with your correction text appended.
 - **`5c5eb50`:** `docs/03_design.md` now has an "Origin check" row and a "Result format" row in the contact endpoint table.
 
-**Zip:** `release/alinurkadyr-site-release-2026-12-02-r2.zip` in the project folder (full path `/Users/ali.nd/Desktop/portfolio-site/release/alinurkadyr-site-release-2026-12-02-r2.zip`).
+**Zip:** `release/alinurkadyr-site-release-2026-12-02-r2.zip` in the project folder (full path `<project-folder>/release/alinurkadyr-site-release-2026-12-02-r2.zip`).
 - Size: 131 000 bytes.
 - sha256: `4404ce2af57effa7d50a524fac917e8f026189e6d2c4db70a2cb2e3e85f1e248`.
 - It is git-ignored, and it is a different file from the earlier `…-2026-12-02.zip`.
