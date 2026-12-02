@@ -181,6 +181,6 @@ Result: `Pass`, `Fail` or `N/A`. Screenshot: file name, for example `deploy-P04.
 | P-19 optional Lighthouse and pa11y | 2026-12-02 | N/A |  |  |
 | P-20 vendor folder closed to the web | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-2026-12-02.md | `api/vendor/phpmailer/src/PHPMailer.php` and `api/vendor/phpmailer/LICENSE`: 403. Contact form still sends (P-12). |
 | P-21 error log hygiene | 2026-12-02 | N/A | owner screenshots of the dashboard and control panel | No error log is offered on the free plan: the dashboard (Advanced: DNS, Redirects, Protected Directories, Error Pages, PHP Options, Blocked IPs) and the control panel (Metrics has only Account Statistics) have no log viewer. Log hygiene is covered only by the code and tests (`contact.php` logs one short reason with no addresses, message text or password, TC-43 and TC-46). Recorded as a known limitation |
-| P-22 HTML no-cache, CSS/JS cached | | Not run | | Added after the r4 release; needs release r5 or later on the host |
+| P-22 HTML no-cache, CSS/JS cached | 2026-12-02 | Pass | docs/evidence/deploy-live-checks-r5-2026-12-02.md | HTML: one no-cache header; CSS/JS keep max-age. Host adds Expires, which Cache-Control overrides |
 
 After filling the table: update the AC-10, AC-14 and NFR-05 rows in `docs/05_traceability.md` with the real results (only what you actually saw), and record any failure in `docs/06_defects.md`.
