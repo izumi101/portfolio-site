@@ -9,7 +9,7 @@
       {{#each tech}}<li>{{this}}</li>
       {{/each}}
     </ul>
-    {{#if credit}}<p class="note">{{credit}}</p>
+    {{#if credit}}<p class="note">{{credit}}{{#if credit_link}} <a href="{{credit_link.url}}" rel="noopener noreferrer" target="_blank">{{credit_link.label}}<span class="visually-hidden"> {{ui.new_tab}}</span></a>{{/if}}</p>
     {{/if}}{{#if repo}}<p><a href="{{repo.url}}" rel="noopener noreferrer" target="_blank">{{repo.label}}<span class="visually-hidden"> {{ui.new_tab}}</span></a></p>
     {{/if}}</li>
   {{/each}}

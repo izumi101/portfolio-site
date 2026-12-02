@@ -126,13 +126,14 @@
         "name": "EventHub",
         "summary": "Full-stack event ticketing platform, a KBTU team project. I am the team lead.",
         "tech": ["Angular", "Django/DRF", "PostgreSQL", "Docker", "Redis caching"],
-        "credit": "Adapted from the open-source Hi.Events platform with a rewritten stack. Original project licence: TODO(Ali) confirm the Hi.Events licence name and link to it.",
+        "credit": "Based on Hi.Events (AGPL-3.0 with additional terms, attribution required).",
+        "credit_link": { "label": "Hi.Events on GitHub", "url": "https://github.com/HiEventsDev/Hi.Events" },
         "repo": { "label": "Repository on GitHub", "url": "https://github.com/izumi101/EventHub" }
       },
       {
         "name": "AI call-quality analysis agent",
         "summary": "An AI agent that analyzes the quality of sales calls: it pulls calls through a CRM API, transcribes them and checks them against a checklist, for example ignored client questions or unkept promises. No real calls or company data are shown.",
-        "tech": ["TODO(Ali) list the technologies"]
+        "tech": ["Claude (LLM)", "CRM API integration", "Speech transcription", "Speaker labelling", "Checklist-based scoring"]
       },
       {
         "name": "Operator console prototype",

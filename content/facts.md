@@ -28,8 +28,8 @@ Status: CONFIRMED by Ali on 2026-12-02 (items marked DEFAULT are decisions taken
 - Period: 11 September 2025 to present
 
 ## Projects (generic descriptions, no internal data)
-- EventHub: full-stack event ticketing platform, KBTU team project. Angular, Django/DRF, PostgreSQL, Docker, Redis caching. Ali is the team lead. Adapted from the open-source Hi.Events platform with a rewritten stack (credit the original project and its licence on the site). Team members are not named. Repository (public, Ali's own): https://github.com/izumi101/EventHub
-- AI call-quality analysis agent: an AI agent that analyzes the quality of sales calls by pulling them through a CRM API, transcribing, and checking them against a checklist (for example ignored client questions or unkept promises). No company name, no real data.
+- EventHub: full-stack event ticketing platform, KBTU team project. Angular, Django/DRF, PostgreSQL, Docker, Redis caching. Ali is the team lead. Adapted from the open-source Hi.Events platform with a rewritten stack (credit the original project and its licence on the site). Confirmed by Ali 2026-12-02: credit text "Based on Hi.Events (AGPL-3.0 with additional terms, attribution required)", linking to https://github.com/HiEventsDev/Hi.Events. Team members are not named. Repository (public, Ali's own): https://github.com/izumi101/EventHub
+- AI call-quality analysis agent: an AI agent that analyzes the quality of sales calls by pulling them through a CRM API, transcribing, and checking them against a checklist (for example ignored client questions or unkept promises). No company name, no real data. Technologies (confirmed by Ali 2026-12-02): Claude (LLM), CRM API integration, speech transcription, speaker labelling, checklist-based scoring.
 - Operator console prototype: HTML prototype of an operator workspace for card-file style lookup. Generic description only, no screenshots.
 - Personal habit tracker built with Claude Code (for own use, not for production).
 - This personal website (vibe-coded, trilingual): add after launch.
