@@ -4,6 +4,7 @@
 // Read-only: it never connects to any server and never changes files.
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { checkHtaccess } from './htaccess-rules.mjs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep, extname } from 'node:path';
 
@@ -73,6 +74,8 @@ if (files.includes('sitemap.xml')) {
 }
 if (files.includes('robots.txt') && !text('robots.txt').includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) fail('robots.txt: sitemap line does not match SITE_URL');
 if (files.includes('.htaccess') && !/RewriteRule \^ https:\/\//.test(text('.htaccess'))) fail('.htaccess: HTTPS redirect rule missing');
+// Cache-Control: no-cache for .html only, security headers unchanged (same check as TC-54).
+if (files.includes('.htaccess')) for (const p of checkHtaccess(text('.htaccess'))) fail(`.htaccess: ${p}`);
 
 console.log(`Release check for ${SITE_URL || '(no SITE_URL)'}: ${files.length} files`);
 let total = 0;
