@@ -8,12 +8,12 @@
 <meta name="color-scheme" content="light dark">
 {{#if noindex}}<meta name="robots" content="noindex">
 {{/if}}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b7285'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/css/styles.css">
-<script src="/js/js-flag.js"></script>
+<link rel="stylesheet" href="{{assets.css}}">
+<script src="{{assets.jsFlag}}"></script>
 {{#if canonical}}<link rel="canonical" href="{{canonical}}">
 {{/if}}{{#each alternates}}<link rel="alternate" hreflang="{{code}}" href="{{href}}">
 {{/each}}{{#if alternates}}<link rel="alternate" hreflang="x-default" href="{{defaultHref}}">
-{{/if}}<script type="module" src="/js/main.js"></script>
+{{/if}}<script type="module" src="{{assets.main}}"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">{{ui.skip_link}}</a>

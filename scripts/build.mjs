@@ -2,6 +2,7 @@
 // Static site builder: content/*.json + src/templates -> dist/{kk,ru,en}/ (no dependencies).
 // Optional env: SITE_URL (e.g. https://example.freedev.app) enables canonical, absolute hreflang, sitemap.xml, robots.txt.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { checkI18n, loadBundles, LANGS } from './check-i18n.mjs';
@@ -109,6 +110,10 @@ function write(rel, data) {
   writeFileSync(file, data);
 }
 const copyIfExists = (from, to) => existsSync(from) && cpSync(from, join(DIST, to), { recursive: true });
+// Cache busting: the host lets browsers cache files for 30 days (docs/07_deploy_checklist.md, P-04), so every
+// stylesheet and script URL carries the first 8 hex characters of the file's sha256: a changed file gets a new URL.
+const ASSETS = { css: 'css/styles.css', jsFlag: 'js/js-flag.js', main: 'js/main.js', redirect: 'js/redirect.js' };
+const versioned = (rel) => `/${rel}?v=${createHash('sha256').update(readFileSync(join(DIST, rel))).digest('hex').slice(0, 8)}`;
 
 // ---------- build ----------
 function main() {
@@ -138,6 +143,7 @@ function main() {
     ),
   );
   copyIfExists(join(SRC, 'static'), '.');
+  const assets = Object.fromEntries(Object.entries(ASSETS).map(([key, rel]) => [key, versioned(rel)]));
 
   let pageCount = 0;
   for (const lang of LANGS) {
@@ -165,6 +171,7 @@ function main() {
         canonical: is404 || !SITE_URL ? '' : absolute(hrefFor(lang, name)),
         noindex: is404,
         year: site.year,
+        assets,
       };
       ctx.content = renderTemplate(`${name}.html`, ctx);
       write(`${lang}/${name}.html`, renderTemplate('layout.html', ctx));
@@ -182,8 +189,8 @@ function main() {
       heading: kind === '404' ? bundles[code]['404'].h1 : bundles[code].home.h1,
       text: kind === '404' ? bundles[code]['404'].text : bundles[code].home.role,
     }));
-  write('index.html', renderTemplate('root.html', { site, entries: rootEntries('index'), redirect: true, noindex: false, title: site.name }));
-  write('404.html', renderTemplate('root.html', { site, entries: rootEntries('404'), redirect: false, noindex: true, title: `404 — ${site.name}` }));
+  write('index.html', renderTemplate('root.html', { site, assets, entries: rootEntries('index'), redirect: true, noindex: false, title: site.name }));
+  write('404.html', renderTemplate('root.html', { site, assets, entries: rootEntries('404'), redirect: false, noindex: true, title: `404 — ${site.name}` }));
 
   // Sitemap and robots only when the public URL is known
   if (SITE_URL) {

@@ -6,8 +6,8 @@
 <title>{{title}}</title>
 <meta name="color-scheme" content="light dark">
 {{#if noindex}}<meta name="robots" content="noindex">
-{{/if}}<link rel="stylesheet" href="/css/styles.css">
-{{#if redirect}}<script src="/js/redirect.js"></script>
+{{/if}}<link rel="stylesheet" href="{{assets.css}}">
+{{#if redirect}}<script src="{{assets.redirect}}"></script>
 {{/if}}</head>
 <body>
 <a class="skip-link" href="#main">{{#each entries}}<span lang="{{code}}">{{skip}}</span>{{/each}}</a>
