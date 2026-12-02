@@ -21,9 +21,51 @@ const RATE_LIMIT_WINDOW = 3600; // seconds; entries older than this are deleted
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
+header('Vary: Accept');
+
+/** Browsers submitting the form without JavaScript ask for HTML; fetch() and API clients get JSON. */
+function wants_html(): bool
+{
+    $accept = strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? ''));
+    return str_contains($accept, 'text/html') && !str_contains($accept, 'application/json');
+}
+
+/** Small localized result page for the no-JavaScript case: same-origin stylesheet only, no inline script or style (CSP). */
+function respond_html(int $status, array $payload): void
+{
+    $all = load_messages();
+    $lang = (string) ($GLOBALS['request_lang'] ?? 'en');
+    $t = $all[$lang] ?? ($all['en'] ?? []);
+    $e = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $title = (string) ($t['page']['title'] ?? 'Contact');
+    $back = (string) ($t['status']['back'] ?? 'Back to the contact page');
+    $text = (string) ($payload['message'] ?? ($t['status']['error'] ?? 'Error'));
+    $errors = isset($payload['errors']) && is_array($payload['errors']) ? array_filter($payload['errors'], 'is_string') : [];
+    http_response_code($status);
+    header('Content-Type: text/html; charset=utf-8');
+    echo "<!doctype html>\n<html lang=\"" . $e($lang) . "\">\n<head>\n<meta charset=\"utf-8\">\n"
+        . "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+        . "<meta name=\"robots\" content=\"noindex\">\n<title>" . $e($title) . "</title>\n"
+        . "<link rel=\"stylesheet\" href=\"/css/styles.css\">\n</head>\n<body>\n<main id=\"main\" class=\"wrap\">\n"
+        . '<h1>' . $e($title) . "</h1>\n";
+    if ($errors) {
+        echo "<div class=\"form-status\" role=\"alert\">\n";
+        foreach ($errors as $msg) {
+            echo '<p>' . $e($msg) . "</p>\n";
+        }
+        echo "</div>\n";
+    } else {
+        echo '<p class="form-status" role="status">' . $e($text) . "</p>\n";
+    }
+    echo '<p><a class="button" href="/' . $e($lang) . '/contact.html">' . $e($back) . "</a></p>\n</main>\n</body>\n</html>\n";
+    exit;
+}
 
 function respond(int $status, array $payload): void
 {
+    if (wants_html()) {
+        respond_html($status, $payload);
+    }
     http_response_code($status);
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     exit;
@@ -225,6 +267,7 @@ if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX_BODY_BYTES) {
 $all = load_messages();
 $lang = $_POST['lang'] ?? 'en';
 $lang = (is_string($lang) && isset($all[$lang])) ? $lang : 'en';
+$GLOBALS['request_lang'] = $lang;
 $t = $all[$lang] ?? [];
 $msg = static fn (string $group, string $key, string $fallback): string => (string) ($t[$group][$key] ?? $fallback);
 

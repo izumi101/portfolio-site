@@ -4,7 +4,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync, existsSync, rmSync, writeFileSync, renameSync, readdirSync, utimesSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { LANGS, content, url, API } from './helpers.mjs';
+import { LANGS, content, url, API, fillValid, submit } from './helpers.mjs';
 import { ENDPOINT, API_DIR, RATE_DIR, MAIL_DIR, FAIL_FLAG, ERROR_LOG, TEST_CONFIG, SMTP_DIR, SMTP_REJECT_AUTH, SMTP_HANG, SMTP_USER, SMTP_PASS, smtpConfig } from './php/paths.mjs';
 
 test.describe.configure({ mode: 'serial' });
@@ -486,6 +486,70 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     }
     expect(mails()).toHaveLength(3);
   });
+
+  test('TC-50 [FR-10, NFR-10, A11Y-02] content negotiation: browsers (Accept text/html) get a small localized HTML page, API clients and fetch() get JSON', async ({ request }) => {
+    for (const lang of LANGS) {
+      const c = content[lang].contact;
+      const ok = await request.post(ENDPOINT, { form: valid({ lang }), headers: { Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' } });
+      expect(ok.status()).toBe(200);
+      expect(ok.headers()['content-type']).toMatch(/^text\/html; charset=utf-8/i);
+      expect(ok.headers()['vary']).toMatch(/accept/i);
+      const html = await ok.text();
+      expect(html).not.toMatch(/Warning|Notice|Deprecated|Fatal|Parse error|Stack trace/i);
+      expect(html).toContain(`<html lang="${lang}">`);
+      expect(html).toContain(c.status.success);
+      expect(html).toContain(`href="/${lang}/contact.html"`);
+      expect(html).toContain(c.status.back);
+      expect(html, 'CSP-safe: no inline script, style or handlers').not.toMatch(/<script|<style|\sstyle=|\son[a-z]+=/i);
+      expect(html).not.toContain('Test Visitor'); // visitor input is never echoed
+
+      const bad = await request.post(ENDPOINT, { form: valid({ lang, name: '' }), headers: { Accept: 'text/html' } });
+      expect(bad.status()).toBe(400);
+      expect(await bad.text()).toContain(c.validation.name_required);
+    }
+    // anything that does not ask for HTML keeps the JSON contract
+    for (const headers of [{ Accept: 'application/json' }, { Accept: 'text/html, application/json' }, { Accept: '*/*' }, {}]) {
+      rmSync(RATE_DIR, { recursive: true, force: true }); // 4 valid posts from one IP would hit the 3-per-hour limit
+      const res = await request.post(ENDPOINT, { form: valid(), headers });
+      expect(res.status(), JSON.stringify(headers)).toBe(200);
+      expect((await json(res)).ok).toBe(true);
+    }
+    // errors that happen before the language is known are still a page, in English
+    const get = await request.get(ENDPOINT, { headers: { Accept: 'text/html' } });
+    expect(get.status()).toBe(405);
+    expect(await get.text()).toContain('<html lang="en">');
+  });
+
+  for (const lang of LANGS) {
+    test(`TC-51 [FR-10, NFR-10, A11Y-02] no-JS submit shows a localized result page with a link back to the contact page (${lang})`, async ({ browser }) => {
+      const ctx = await browser.newContext({ javaScriptEnabled: false });
+      const page = await ctx.newPage();
+      const c = content[lang].contact;
+      // page is on :4173, PHP on :4174; in production they share one origin (see TC-42)
+      await page.route(API, async (route) => {
+        const headers = { ...route.request().headers(), origin: new URL(ENDPOINT).origin, 'sec-fetch-site': 'same-origin' };
+        await route.fulfill({ response: await route.fetch({ url: ENDPOINT, headers }) });
+      });
+      await page.goto(url(lang, 'contact'));
+      await page.locator('form.contact-form button[type="submit"]').click(); // empty form: server-side validation page
+      await expect(page).toHaveURL(/\/api\/contact\.php$/);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('h1')).toHaveText(content[lang].contact.h1);
+      await expect(page.locator('.form-status')).toContainText(c.validation.name_required);
+      await expect(page.locator('.form-status')).toContainText(c.validation.email_required);
+      expect(mails()).toHaveLength(0);
+      await page.getByRole('link', { name: c.status.back }).click();
+      await expect(page).toHaveURL(url(lang, 'contact'));
+
+      await fillValid(page);
+      await submit(page);
+      await expect(page.locator('.form-status')).toHaveText(c.status.success);
+      expect(mails()).toHaveLength(1);
+      await page.getByRole('link', { name: c.status.back }).click();
+      await expect(page).toHaveURL(url(lang, 'contact'));
+      await ctx.close();
+    });
+  }
 
   test('TC-43 [NFR-05] no PHP warnings, notices or fatal errors were logged during the whole run', async () => {
     const log = existsSync(ERROR_LOG) ? readFileSync(ERROR_LOG, 'utf8') : '';

@@ -132,7 +132,7 @@ function main() {
   write(
     'api/messages.json',
     JSON.stringify(
-      Object.fromEntries(LANGS.map((l) => [l, { validation: bundles[l].contact.validation, status: bundles[l].contact.status }])),
+      Object.fromEntries(LANGS.map((l) => [l, { validation: bundles[l].contact.validation, status: bundles[l].contact.status, page: { title: bundles[l].contact.h1 } }])),
       null,
       2,
     ),
