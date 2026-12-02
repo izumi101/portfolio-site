@@ -14,5 +14,5 @@ module.exports = {
       args: ['--no-sandbox'],
     },
   },
-  urls: [`${base}/`, ...urls],
+  urls: [`${base}/`, `${base}/404.html`, ...urls],
 };

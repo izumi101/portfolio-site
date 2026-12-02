@@ -155,7 +155,9 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 
 /* Root language page */
 .root-page { padding-top: 4rem; }
+.root-title { font-size: 1.75rem; margin: 0 0 1.5rem; }
 .root-heading { font-size: 1.5rem; margin-bottom: .25rem; }
+.skip-link span + span::before { content: " / "; }
 .root-list li { margin-bottom: 1.5rem; }
 
 /* Subtle motion only if the visitor allows it (FR-12) */

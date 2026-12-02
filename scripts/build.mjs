@@ -178,6 +178,7 @@ function main() {
       code,
       name: site.languages[code],
       href: `/${code}/`,
+      skip: bundles[code].ui.skip_link,
       heading: kind === '404' ? bundles[code]['404'].h1 : bundles[code].home.h1,
       text: kind === '404' ? bundles[code]['404'].text : bundles[code].home.role,
     }));

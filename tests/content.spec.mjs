@@ -110,6 +110,26 @@ test.describe('Content and internationalization', () => {
     });
   }
 
+  for (const rootPage of ['/', '/404.html']) {
+    test(`TC-11b [AC-14, NFR-03] root page ${rootPage}: one h1 (site name), three h2 with lang, skip link first (A11Y-01)`, async ({ browser }) => {
+      // JavaScript off: the root index otherwise redirects by locale before we can inspect it.
+      const ctx = await browser.newContext({ javaScriptEnabled: false });
+      const page = await ctx.newPage();
+      await page.goto(rootPage);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('h2')).toHaveCount(3);
+      const langs = await page.locator('h2').evaluateAll((hs) => hs.map((h) => h.getAttribute('lang')));
+      expect(langs).toEqual(LANGS);
+      const skip = page.locator('a.skip-link');
+      await expect(skip).toHaveAttribute('href', '#main');
+      await expect(page.locator('main#main')).toHaveCount(1);
+      await page.keyboard.press('Tab');
+      await expect(skip).toBeFocused();
+      await ctx.close();
+    });
+  }
+
   test('TC-12 [NFR-09, AC-04] Kazakh letters render as real glyphs, not missing-glyph boxes', async ({ page }) => {
     await page.goto('/kk/');
     const broken = await page.evaluate((letters) => {
