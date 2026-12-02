@@ -219,7 +219,10 @@
     },
     "status": {
       "success": "Thank you! Your message was sent.",
-      "error": "The message could not be sent. Please try again later."
+      "error": "The message could not be sent. Please try again later.",
+      "invalid": "Please check the highlighted fields and try again.",
+      "rate_limited": "Too many messages in a short time. Please try again in an hour.",
+      "fallback": "If the problem continues, please try again later or reach me through the GitHub link below."
     },
     "github": {
       "title": "Professional links",

@@ -92,11 +92,24 @@ if (form) {
     submit.textContent = form.dataset.labelSending;
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      show(msg('msgSuccess'));
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.ok) {
+        form.reset();
+        show(msg('msgSuccess'));
+      } else if (res.status === 400 && data && data.errors) {
+        // Server-side validation failed: show its localized messages next to the fields.
+        Object.keys(fields).forEach((k) => setError(fields[k], data.errors[k]));
+        const first = Object.keys(fields).find((k) => data.errors[k]);
+        if (first) fields[first].el.focus();
+        else show(msg('msgInvalid'));
+      } else if (res.status === 429) {
+        show(msg('msgRateLimited'));
+      } else {
+        // Server or network failure: no mailto address is exposed; point to the GitHub link on the page.
+        show(`${msg('msgError')} ${msg('msgFallback')}`);
+      }
     } catch {
-      show(msg('msgError'));
+      show(`${msg('msgError')} ${msg('msgFallback')}`);
     } finally {
       submit.disabled = false;
       submit.textContent = label;
