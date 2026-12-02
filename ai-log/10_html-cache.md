@@ -395,3 +395,5 @@ There are 6 commits, ending with `e148ce9`.
 - Changes made by me: Added a FilesMatch block (unset, then set no-cache) for .html; shared checker used by TC-54 and verify-release; serve.mjs honours FilesMatch; P-22 added to the deploy checklist
 - Verification (tests, commands, sources): Seven broken variants of the rule are caught by the checker; syntax check also with mod_headers not loaded; a typo makes the control check fail; live result is pending (P-22)
 - Decision: Reversed my earlier decision not to touch .htaccess after the owner saw old pages from cache; accepted the rule because Header directives already work on the host and the rule sits behind an IfModule guard
+
+> Note (added 2026-12-02 when the submission was assembled): in this record the line "Changes made by me" lists the changes the agent made in this session at my direction. I gave the task, reviewed the report, ran the checks on the live site and decided what was accepted.

@@ -4,7 +4,9 @@ Trilingual static personal website built for Software Engineering TSIS #01 throu
 
 - Vibe-coding tool: Claude Code (model name recorded in each `ai-log/` entry)
 - Hosting: InfinityFree free hosting + free subdomain (HTTPS)
-- Status: requirements and design baseline ready; implementation in progress
+- Status: complete and deployed (release r5, 2026-12-02). Live site: https://alinurkadyr.site.je
+- Tests: 103 Playwright tests (34 against real PHP), pa11y-ci 26/26 URLs, linkinator, i18n check; traceability in `docs/05_traceability.md`, live checks in `docs/07_deploy_checklist.md`
+- Known limitations: `docs/06_defects.md` (open issues) and the report
 
 ## Structure
 ```

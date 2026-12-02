@@ -7,19 +7,19 @@ Rule: nothing is published unless it is a fact Ali confirmed in `content/facts.m
 
 | ID | Item | Page | KK | RU | EN | Source | Owner / licence |
 |----|------|------|----|----|----|--------|-----------------|
-| C-01 | Name and one-sentence introduction | Home | TODO | TODO | TODO | Ali | Ali |
-| C-02 | KBTU, Information Systems, 3rd year | Education | TODO | TODO | TODO | Ali / KBTU programme page | Ali |
-| C-03 | Previous high school | Education | TODO | TODO | TODO | Ali | Ali |
-| C-04 | Completed subjects (selected) with descriptions | Learning | TODO | TODO | TODO | Ali's transcript (not published; only subject names) | Ali |
-| C-05 | Interests (technology, Central Asian and Mongol history, problem solving) | About | TODO | TODO | TODO | Ali | Ali |
-| C-06 | Achievements | About | TODO | TODO | TODO | Ali | Ali |
-| C-07 | Extracurricular activities | About | TODO | TODO | TODO | Ali | Ali |
-| C-08 | Project: EventHub (event ticketing, Angular + Django, team project) | Projects | TODO | TODO | TODO | Ali; team work, teammates not named | Team; public repo link only if the team agrees |
-| C-09 | Project: operator console prototype (generic description, no bank data) | Projects | TODO | TODO | TODO | Ali | Ali; no employer screenshots |
-| C-10 | Project: AI call-quality analysis agent (generic description, no real calls or data) | Projects | TODO | TODO | TODO | Ali | Ali; no employer data |
-| C-11 | Work: Online Bank Department, Freedom Bank Kazakhstan (role at department level) | About / Plans | TODO | TODO | TODO | Ali | Ali; wording must not disclose internal systems |
-| C-12 | Future study and career plans | Plans | TODO | TODO | TODO | Ali | Ali |
-| C-13 | Contact method (public alias e-mail or form), GitHub link | Contact | TODO | TODO | TODO | Ali | Ali |
+| C-01 | Name and one-sentence introduction | Home | REVIEWED | REVIEWED | REVIEWED | Ali | Ali |
+| C-02 | KBTU, Information Systems, 3rd year | Education | REVIEWED | REVIEWED | REVIEWED | Ali / KBTU programme page | Ali |
+| C-03 | Previous high school | Education | REVIEWED | REVIEWED | REVIEWED | Ali | Ali |
+| C-04 | Completed subjects (selected) with descriptions | Learning | REVIEWED | REVIEWED | REVIEWED | Ali's transcript (not published; only subject names) | Ali |
+| C-05 | Interests (technology, Central Asian and Mongol history, problem solving) | About | REVIEWED | REVIEWED | REVIEWED | Ali | Ali |
+| C-06 | Achievements | About | REVIEWED | REVIEWED | REVIEWED | Ali | Ali |
+| C-07 | Extracurricular activities | About | REVIEWED | REVIEWED | REVIEWED | Ali | Ali |
+| C-08 | Project: EventHub (event ticketing, Angular + Django, team project) | Projects | REVIEWED | REVIEWED | REVIEWED | Ali; team work, teammates not named | Team; public repo link only if the team agrees |
+| C-09 | Project: operator console prototype (generic description, no bank data) | Projects | REVIEWED | REVIEWED | REVIEWED | Ali | Ali; no employer screenshots |
+| C-10 | Project: AI call-quality analysis agent (generic description, no real calls or data) | Projects | REVIEWED | REVIEWED | REVIEWED | Ali | Ali; no employer data |
+| C-11 | Work: Online Bank Department, Freedom Bank Kazakhstan (role at department level) | About / Plans | REVIEWED | REVIEWED | REVIEWED | Ali | Ali; wording must not disclose internal systems |
+| C-12 | Future study and career plans | Plans | REVIEWED | REVIEWED | REVIEWED | Ali | Ali |
+| C-13 | Contact method (public alias e-mail or form), GitHub link | Contact | REVIEWED | REVIEWED | REVIEWED | Ali | Ali |
 | C-14 | Privacy statement | Contact | DRAFT | DRAFT | DRAFT | Written for this site | Ali |
 | C-15 | Portrait photo (optional) | Home | n/a | n/a | n/a | Ali's own photo | Ali; alt text in 3 languages |
 | C-16 | Icons | All | n/a | n/a | n/a | Own inline SVG or Lucide (ISC licence, attribution kept) | Listed in README |

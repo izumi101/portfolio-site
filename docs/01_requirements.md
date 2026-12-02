@@ -132,8 +132,8 @@ Format: Given / When / Then.
 ### Iteration log (fill honestly after each checkpoint)
 | Iteration | Dates | Goal | Checkpoint feedback received | What changed |
 |-----------|-------|------|------------------------------|--------------|
-| 1 | Dec 2-3 | Skeleton + Home/Education/About + language switching | TODO: after Checkpoint #1 and #2 | TODO |
-| 2 | Dec 4-5 | Remaining pages, form, tests, review, deploy | TODO: after Checkpoint #3 and #4 | TODO |
+| 1 | Dec 2 | Skeleton, Home/Education/About, language switching, contact form, first deploy | Live test of the form on the host: mail() is blocked (D-07) | Sending moved to external SMTP with PHPMailer (ADR-08, D-07, D-08) |
+| 2 | Dec 2 | Remaining pages, tests, review, polish, final deploy | Independent agentic review (6 findings accepted, 1 corrected, 2 rejected); user test with a groupmate (all tasks done, design called unattractive) | Review fixes (exchange 8); visual polish D-09 (exchange 9); versioned assets and no-cache HTML (exchange 10) |
 
 ## 6. Traceability preview (completed in T6)
 Every AC-xx is mapped to a test case TC-xx and a result in `docs/05_traceability.md`.

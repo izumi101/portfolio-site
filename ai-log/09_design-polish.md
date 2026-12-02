@@ -175,3 +175,5 @@ Should I add a `Cache-Control: no-cache` rule for HTML pages to `.htaccess`, to 
 - Changes made by me: One teal accent, light and dark theme, header and footer, type scale, cards; content hashes on stylesheet and script links; TC-18 at 1440 px; TC-53; version check in verify-release
 - Verification (tests, commands, sources): Layout checked in kk/ru/en at 7 widths in light and dark mode (378 cases, no overflow); TC-53 failed on two mutations and passed after rebuild; full suite and pa11y re-run
 - Decision: Accepted a light polish instead of a redesign; rejected a Cache-Control rule in .htaccess because Apache rules cannot be tested locally; D-09 left as fixed without re-testing how attractive the design is
+
+> Note (added 2026-12-02 when the submission was assembled): in this record the line "Changes made by me" lists the changes the agent made in this session at my direction. I gave the task, reviewed the report, ran the checks on the live site and decided what was accepted.

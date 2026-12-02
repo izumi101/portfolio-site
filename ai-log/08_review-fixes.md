@@ -110,3 +110,5 @@ I didn't touch the stale "(35 files)" heading in `docs/07_deploy_checklist.md`; 
 - Changes made by me: Redaction in ai-log, privacy wording in kk/ru/en, one h1 on root and 404, Origin and Sec-Fetch-Site check, HTML result page for no-JS, stronger tests, traceability synced
 - Verification (tests, commands, sources): Full suite 100 passed, 0 failed, 0 skipped; two mutations of contact.php were caught by TC-40 and TC-52 and reverted; verify-release OK
 - Decision: Kept the Accept-based HTML page instead of the reviewer's redirect; left the known limitations (Apache rules not tested, language list duplicated) recorded
+
+> Note (added 2026-12-02 when the submission was assembled): in this record the line "Changes made by me" lists the changes the agent made in this session at my direction. I gave the task, reviewed the report, ran the checks on the live site and decided what was accepted.
