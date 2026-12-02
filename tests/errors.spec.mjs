@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { createHash } from 'node:crypto';
 import { LANGS, ALL_PAGES, content, url } from './helpers.mjs';
 
 test.describe('404, no-JS and links', () => {
@@ -76,6 +77,31 @@ test.describe('404, no-JS and links', () => {
       ['https://github.com/HiEventsDev/Hi.Events', 'https://github.com/izumi101', 'https://github.com/izumi101/EventHub'].sort(),
     );
     test.info().annotations.push({ type: 'note', description: `${internal.size} internal URLs checked` });
+  });
+
+  test('TC-53 [NFR-10] stylesheet and script URLs carry the first 8 hex characters of the sha256 of the file they load', async ({ request }) => {
+    // Expected links per page: language pages load the stylesheet, js-flag.js and main.js; the root index the
+    // stylesheet and redirect.js; the root 404 page only the stylesheet.
+    const pages = [['/', 2], ['/404.html', 1], ...LANGS.flatMap((l) => ALL_PAGES.map((p) => [p === '404' ? `/${l}/404.html` : url(l, p), 3]))];
+    const versions = new Map(); // file -> versions used in the HTML
+    for (const [path, count] of pages) {
+      const html = await (await request.get(path)).text();
+      const refs = [...html.matchAll(/<link rel="stylesheet" href="([^"]*)"|<script\b[^>]*\bsrc="([^"]*)"/g)].map((m) => m[1] ?? m[2]);
+      expect(refs, `${path}: stylesheet and script links`).toHaveLength(count);
+      for (const ref of refs) {
+        const m = ref.match(/^(\/(?:css|js)\/[a-z0-9-]+\.(?:css|js))\?v=([0-9a-f]{8})$/);
+        expect(m, `${path}: ${ref} must look like /css|js/<file>?v=<8 hex>`).not.toBeNull();
+        if (!versions.has(m[1])) versions.set(m[1], new Set());
+        versions.get(m[1]).add(m[2]);
+      }
+    }
+    expect([...versions.keys()].sort()).toEqual(['/css/styles.css', '/js/js-flag.js', '/js/main.js', '/js/redirect.js']);
+    for (const [file, used] of versions) {
+      const res = await request.get(file);
+      expect(res.status(), file).toBe(200);
+      const hash = createHash('sha256').update(await res.body()).digest('hex').slice(0, 8);
+      expect([...used], `${file}: every page uses the version of the file the server returns`).toEqual([hash]);
+    }
   });
 
   test('TC-28 [FR-09] sitemap lists every page in every language with alternates; robots.txt points to it (built with SITE_URL)', async ({ request }) => {
