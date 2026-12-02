@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, rmSync, cpSync, writeFileSync, chmodSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { PHP_PORT, TMP, DOCROOT, API_DIR, RATE_DIR, MAIL_LOG, FAIL_FLAG, ERROR_LOG, SENDMAIL, TEST_CONFIG } from './paths.mjs';
+import { PHP_PORT, TMP, DOCROOT, API_DIR, RATE_DIR, MAIL_DIR, FAIL_FLAG, ERROR_LOG, SENDMAIL, TEST_CONFIG } from './paths.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const php = process.env.PHP_BIN || 'php';
@@ -30,7 +30,7 @@ cpSync(join(ROOT, 'dist', 'api'), API_DIR, { recursive: true }); // contact.php 
 writeFileSync(join(API_DIR, 'config.php'), TEST_CONFIG);
 writeFileSync(
   SENDMAIL,
-  `#!/bin/sh\nif [ -f "${FAIL_FLAG}" ]; then cat >/dev/null; exit 1; fi\ncat >> "${MAIL_LOG}"\nprintf '\\n=====END=====\\n' >> "${MAIL_LOG}"\nexit 0\n`,
+  `#!/bin/sh\nif [ -f "${FAIL_FLAG}" ]; then cat >/dev/null; exit 1; fi\nmkdir -p "${MAIL_DIR}"\ncat > "${MAIL_DIR}/mail.$$"\nexit 0\n`,
 );
 chmodSync(SENDMAIL, 0o755);
 
@@ -42,6 +42,7 @@ const child = spawn(
     '-d', `error_log=${ERROR_LOG}`, '-d', 'log_errors=1',
     '-d', 'display_errors=1', // worst case on purpose: any warning would corrupt the JSON and fail the tests
     '-d', 'error_reporting=E_ALL',
+    '-d', 'opcache.enable=0', // tests rewrite config.php between requests; do not serve a cached copy
   ],
   { stdio: 'inherit', env: { ...process.env, PHP_CLI_SERVER_WORKERS: '4' } },
 );

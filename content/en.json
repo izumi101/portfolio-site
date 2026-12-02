@@ -215,7 +215,9 @@
       "email_required": "Please enter your e-mail.",
       "email_invalid": "Please enter a valid e-mail address.",
       "message_required": "Please enter a message.",
-      "message_short": "The message must be at least 10 characters."
+      "message_short": "The message must be at least 10 characters.",
+      "name_too_long": "The name must be at most 100 characters.",
+      "message_too_long": "The message must be at most 2000 characters."
     },
     "status": {
       "success": "Thank you! Your message was sent.",

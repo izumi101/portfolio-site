@@ -79,10 +79,10 @@ Request flow: browser validates (localized messages from `data-msg-*` attributes
 | Control | Behaviour |
 |---------|-----------|
 | Method | POST only; other methods get 405 with `Allow: POST` |
-| Size | body over 20 000 bytes gets 413; name <= 100, e-mail <= 254, message 10 to 2000 characters |
+| Size | body over 20 000 bytes gets 413; name <= 100, e-mail <= 254, message 10 to 2000 characters, each with its own localized message |
 | Validation | required fields, `FILTER_VALIDATE_EMAIL`, control characters stripped (also blocks header injection); failure returns 400 with per-field localized errors |
-| Honeypot | hidden `website` field; if filled, the server answers "success" and sends nothing |
-| Rate limit | 3 accepted messages per IP hash per hour, then 429 with `Retry-After` |
+| Honeypot | hidden `website` field; if filled (or not a plain string), the server answers "success" and sends nothing |
+| Rate limit | 3 accepted messages per IP hash per hour, then 429 with `Retry-After`; invalid requests and failed sends do not use a slot |
 | Output | JSON only, encoded with `JSON_HEX_*` flags; mail is `text/plain` UTF-8; the visitor's text is never echoed back or placed in headers (except the validated Reply-To) |
 | Secrets | destination address and salt live in server-side `config.php` only; missing or invalid config returns a generic 500 and logs without user data |
 | Failure UX | on 5xx or network error the page shows the localized error plus a hint to use the GitHub link; no e-mail address is ever shown |

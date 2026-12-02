@@ -2,10 +2,10 @@
 // No real e-mail is sent: PHP's sendmail_path points to a mock that appends to a log file.
 // Skipped automatically when PHP is not installed.
 import { test, expect } from '@playwright/test';
-import { readFileSync, existsSync, rmSync, writeFileSync, renameSync, readdirSync, utimesSync } from 'node:fs';
+import { readFileSync, existsSync, rmSync, writeFileSync, renameSync, readdirSync, utimesSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { LANGS, content, url, API } from './helpers.mjs';
-import { ENDPOINT, API_DIR, RATE_DIR, MAIL_LOG, FAIL_FLAG, ERROR_LOG, TEST_CONFIG } from './php/paths.mjs';
+import { ENDPOINT, API_DIR, RATE_DIR, MAIL_DIR, FAIL_FLAG, ERROR_LOG, TEST_CONFIG } from './php/paths.mjs';
 
 test.describe.configure({ mode: 'serial' });
 test.skip(!process.env.PHP_TEST_PORT, 'PHP is not installed: contact.php tests skipped');
@@ -16,10 +16,17 @@ const post = (request, fields) => request.post(ENDPOINT, { form: fields });
 
 function reset() {
   rmSync(RATE_DIR, { recursive: true, force: true });
-  rmSync(MAIL_LOG, { force: true });
+  rmSync(MAIL_DIR, { recursive: true, force: true });
   rmSync(FAIL_FLAG, { force: true });
 }
-const mails = () => (existsSync(MAIL_LOG) ? readFileSync(MAIL_LOG, 'utf8').split('\n=====END=====\n').map((s) => s.trim()).filter(Boolean) : []);
+// one file per mail written by the mock sendmail, oldest first
+const mails = () =>
+  existsSync(MAIL_DIR)
+    ? readdirSync(MAIL_DIR)
+        .map((f) => join(MAIL_DIR, f))
+        .sort((a, b) => statSync(a).mtimeMs - statSync(b).mtimeMs)
+        .map((f) => readFileSync(f, 'utf8').trim())
+    : [];
 const parseMail = (raw) => {
   const [head, ...rest] = raw.split(/\r?\n\r?\n/);
   return { head, body: rest.join('\n\n') };
@@ -255,7 +262,7 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
       expect(m.head, 'injected header').not.toMatch(/^(Bcc|X-Evil|Cc):/im);
       expect(m.head).toMatch(/^Content-Type: text\/plain/m);
     }
-    expect(sent[0].body).toContain('<script>alert(1)</script>'); // plain text mail: raw text, never rendered as HTML
+    expect(sent.some((m) => m.body.includes('<script>alert(1)</script>')), 'plain text mail keeps the raw text; it is never rendered as HTML').toBe(true);
 
     const bad = await request.post(ENDPOINT, { headers: FORM, data: 'name=%FF%FE&email=visitor%40example.com&message=hello+world+again' });
     expect(bad.status()).toBe(400);
@@ -284,7 +291,8 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     await page.goto(url('kk', 'contact'));
 
     // server-only validation (too-long name passes the client checks)
-    await page.locator('#f-name').fill('ә'.repeat(101));
+    // the input has maxlength=100 and fill() respects it, so set the value directly to reach the server-side limit
+    await page.locator('#f-name').evaluate((el) => { el.value = 'ә'.repeat(101); });
     await page.locator('#f-email').fill('visitor@example.com');
     await page.locator('#f-message').fill('Hello, this is a valid test message.');
     await page.locator('form.contact-form button[type="submit"]').click();
@@ -294,6 +302,8 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     for (let i = 0; i < 3; i++) {
       await page.locator('#f-name').fill('Test Visitor');
       await page.locator('form.contact-form button[type="submit"]').click();
+      // the submit handler hides the status first, so wait until the new result is visible (not the previous one)
+      await expect(page.locator('.form-status')).toBeVisible();
       await expect(page.locator('.form-status')).toHaveText(c.status.success);
       await page.locator('#f-email').fill('visitor@example.com');
       await page.locator('#f-message').fill('Hello, this is a valid test message.');
@@ -301,6 +311,7 @@ test.describe('contact.php (real PHP, mocked sendmail)', () => {
     expect(mails()).toHaveLength(3);
     await page.locator('#f-name').fill('Test Visitor');
     await page.locator('form.contact-form button[type="submit"]').click();
+    await expect(page.locator('.form-status')).toBeVisible();
     await expect(page.locator('.form-status')).toHaveText(c.status.rate_limited);
   });
 

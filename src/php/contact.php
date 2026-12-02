@@ -43,7 +43,7 @@ function clean(string $s, bool $multiline = false): string
 }
 
 /** Returns true when the caller is over the limit; otherwise records this attempt. */
-function rate_limited(string $dir, string $salt, string $ip): bool
+function rate_limited(string $dir, string $salt, string $ip, ?int &$slot = null): bool
 {
     if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
         return false; // cannot enforce; do not block legitimate visitors
@@ -67,6 +67,7 @@ function rate_limited(string $dir, string $salt, string $ip): bool
     );
     $limited = count($times) >= RATE_LIMIT_COUNT;
     if (!$limited) {
+        $slot = $now;
         $times[] = $now;
         ftruncate($fh, 0);
         rewind($fh);
@@ -75,6 +76,29 @@ function rate_limited(string $dir, string $salt, string $ip): bool
     flock($fh, LOCK_UN);
     fclose($fh);
     return $limited;
+}
+
+/** Give the slot back when the message could not be sent: a server failure must not lock the visitor out. */
+function rate_release(string $dir, string $salt, string $ip, ?int $slot): void
+{
+    if ($slot === null) {
+        return;
+    }
+    $fh = @fopen($dir . '/rl_' . hash('sha256', $salt . '|' . $ip), 'c+');
+    if ($fh === false) {
+        return;
+    }
+    flock($fh, LOCK_EX);
+    $times = array_map('intval', array_filter(explode("\n", trim((string) stream_get_contents($fh))), 'strlen'));
+    $i = array_search($slot, $times, true);
+    if ($i !== false) {
+        unset($times[$i]);
+        ftruncate($fh, 0);
+        rewind($fh);
+        fwrite($fh, implode("\n", $times));
+    }
+    flock($fh, LOCK_UN);
+    fclose($fh);
 }
 
 // ---- request checks ----
@@ -93,7 +117,8 @@ $t = $all[$lang] ?? [];
 $msg = static fn (string $group, string $key, string $fallback): string => (string) ($t[$group][$key] ?? $fallback);
 
 // Honeypot: bots fill it. Pretend success, send nothing.
-if (isset($_POST['website']) && trim((string) $_POST['website']) !== '') {
+// A non-string value (website[]=x) is never sent by the real form, so it counts as a bot as well.
+if (isset($_POST['website']) && (!is_string($_POST['website']) || trim($_POST['website']) !== '')) {
     respond(200, ['ok' => true, 'message' => $msg('status', 'success', 'OK')]);
 }
 
@@ -104,8 +129,10 @@ $email = clean($raw('email'));
 $message = clean($raw('message'), true);
 $errors = [];
 
-if ($name === '' || mb_strlen($name) > NAME_MAX) {
-    $errors['name'] = $msg('validation', 'name_required', 'Invalid name');
+if ($name === '') {
+    $errors['name'] = $msg('validation', 'name_required', 'Please enter your name.');
+} elseif (mb_strlen($name) > NAME_MAX) {
+    $errors['name'] = $msg('validation', 'name_too_long', 'The name must be at most 100 characters.');
 }
 if ($email === '') {
     $errors['email'] = $msg('validation', 'email_required', 'Invalid e-mail');
@@ -117,7 +144,7 @@ if ($message === '') {
 } elseif (mb_strlen($message) < MESSAGE_MIN) {
     $errors['message'] = $msg('validation', 'message_short', 'Message too short');
 } elseif (mb_strlen($message) > MESSAGE_MAX) {
-    $errors['message'] = $msg('status', 'invalid', 'Message too long');
+    $errors['message'] = $msg('validation', 'message_too_long', 'The message must be at most 2000 characters.');
 }
 if ($errors) {
     respond(400, ['ok' => false, 'code' => 'invalid', 'message' => $msg('status', 'invalid', 'Invalid input'), 'errors' => $errors]);
@@ -136,7 +163,8 @@ if (!is_array($config) || empty($config['to']) || empty($config['from'])
 $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
 $salt = (string) ($config['salt'] ?? __FILE__);
 $rateDir = (string) ($config['rate_dir'] ?? (sys_get_temp_dir() . '/portfolio-contact-rl'));
-if (rate_limited($rateDir, $salt, $ip)) {
+$slot = null;
+if (rate_limited($rateDir, $salt, $ip, $slot)) {
     header('Retry-After: ' . RATE_LIMIT_WINDOW);
     respond(429, ['ok' => false, 'code' => 'rate_limited', 'message' => $msg('status', 'rate_limited', 'Too many requests')]);
 }
@@ -155,6 +183,7 @@ $headers = [
 $sent = @mail((string) $config['to'], $subject, $body, $headers);
 if (!$sent) {
     error_log('contact.php: mail() failed');
+    rate_release($rateDir, $salt, $ip, $slot);
     respond(502, ['ok' => false, 'code' => 'send_failed', 'message' => $msg('status', 'error', 'Error')]);
 }
 
