@@ -10,3 +10,4 @@ config.php
 # Test output
 test-results/
 playwright-report/
+release.zip
