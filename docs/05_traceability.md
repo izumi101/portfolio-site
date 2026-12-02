@@ -25,6 +25,9 @@ CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npx l
 
 Defects found by these runs are in `docs/06_defects.md`.
 
+## Pending: server-side tests of `contact.php` (written, NOT yet run)
+`tests/api.spec.mjs` (TC-29 to TC-43, 23 test runs) and the harness `tests/php/` run the shipped `dist/api/contact.php` under `php -S` with a dummy test config (in the OS temp dir, outside the repository) and a mock `sendmail_path`, so no e-mail can be sent. On 2026-12-02 PHP was not reachable from the test environment (`php` not found in PATH, a login shell or the usual install folders), so all 23 runs were **skipped**: `docs/evidence/playwright-run5-no-php.txt` shows 64 passed and 23 skipped. Until they have run, **AC-09 (server side), AC-10 and the server half of FR-10 remain unverified**, and any defects those tests would find are unknown. Case coverage written: valid input (kk, ru, en), invalid e-mail, empty fields, length limits, honeypot, rate limit (including expiry, hashing and concurrency), failed send, non-POST methods, missing or invalid config, language fallback, escaping and header injection, shipped-file integrity, browser-to-PHP integration, and PHP error-log cleanliness.
+
 ## Acceptance criteria
 
 | AC | Criterion (short) | Test case(s) | Where | Result | Evidence / caveat |
