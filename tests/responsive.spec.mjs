@@ -47,7 +47,7 @@ test.describe('Responsive layout', () => {
     await ctx.close();
   });
 
-  for (const width of [768, 1280]) {
+  for (const width of [768, 1280, 1440]) {
     test(`TC-18 [NFR-01] layout at ${width} px: no horizontal scroll, full nav, centred readable column`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       for (const lang of LANGS) {
