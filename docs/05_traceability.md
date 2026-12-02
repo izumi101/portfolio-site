@@ -33,6 +33,9 @@ Final result: **23/23 server tests passed; whole suite 87/87 passed.** Cases: va
 
 **Not verified by these tests:** delivery by a real mail server (the mock only proves PHP handed over a well-formed message), behaviour on the InfinityFree PHP version and configuration, `.htaccess` rules, HTTPS, and the real client IP seen behind the host's proxy (the rate limit uses `REMOTE_ADDR`). Only PHP 8.6.0 was tested; the code avoids features newer than PHP 7.4 but older versions were not run.
 
+## Evidence redaction
+On 2026-12-02 every occurrence of the local home path `/Users/ali.nd` in `docs/evidence/*.txt` (13 occurrences in 9 files) was replaced by `~` in the working tree to avoid publishing the local username. Nothing else in the evidence files was changed. Earlier commits in the git history still contain the original paths (history was not rewritten). Temporary-folder paths such as `/private/var/folders/...` were left as they are.
+
 ## Acceptance criteria
 
 | AC | Criterion (short) | Test case(s) | Where | Result | Evidence / caveat |

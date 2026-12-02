@@ -86,7 +86,7 @@ Status "Fixed and re-verified" means the failing check was run again after the f
 | ID | Issue | Why it is open |
 |----|-------|----------------|
 | O-01 | Real mail delivery is not verified: the tests use a mock sendmail. InfinityFree `mail()` may be limited or land in spam | Needs the real host; test a message after deployment (AC-10) |
-| O-05 | Tested only on PHP 8.6.0 and the built-in server; the host's PHP version, `php.ini` and the client IP seen behind its proxy are unknown | Check the host's PHP version in its control panel; if all visitors share one proxy IP the rate limit would count them together |
+| O-05 | Tested only on PHP 8.6.0 and the built-in server. The host runs PHP 8.3 (as stated by the owner): not tested, the code uses nothing newer than PHP 7.4. The host's `php.ini`, mail settings and the client IP seen behind its proxy are unknown | Check the host's PHP version in its control panel; if all visitors share one proxy IP the rate limit would count them together |
 | O-02 | `npm audit` reports 2 moderate advisories in `glob` and `minimatch` (transitive, via pa11y-ci / linkinator) | They are dev-only tools and never reach `dist/`. `npm audit fix` was not run to avoid changing the lock file without review |
 | O-03 | The Kazakh and Russian texts and the one repeated skills line have not been reviewed by a native second reader | Owner task (R-02 in the requirements risks) |
 | O-04 | Only Chrome was used; Firefox, Safari, Edge and real phones were not tested | NFR-08 is not verified |
