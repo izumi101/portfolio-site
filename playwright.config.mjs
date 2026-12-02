@@ -15,7 +15,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: 'node scripts/build.mjs && node scripts/serve.mjs',
+    command: 'SITE_URL=http://127.0.0.1:4173 node scripts/build.mjs && node scripts/serve.mjs',
     url: 'http://127.0.0.1:4173/en/',
     reuseExistingServer: true,
     timeout: 60_000,

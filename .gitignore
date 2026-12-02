@@ -6,3 +6,7 @@ dist/
 # Real server config (never commit)
 config.php
 **/config.php
+
+# Test output
+test-results/
+playwright-report/

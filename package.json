@@ -12,7 +12,7 @@
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
     "test": "playwright test",
-    "a11y": "pa11y-ci",
+    "a11y": "pa11y-ci --config .pa11yci.cjs",
     "links": "linkinator dist --recurse --skip \"^https?://(?!localhost|127\\.0\\.0\\.1)\""
   },
   "devDependencies": {

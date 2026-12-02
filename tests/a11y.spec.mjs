@@ -13,8 +13,10 @@ test.describe('Accessibility', () => {
         const first = await page.evaluate(() => ({ cls: document.activeElement.className, href: document.activeElement.getAttribute('href') }));
         expect(first, `${lang}/${p}`).toEqual({ cls: 'skip-link', href: '#main' });
         await expect(page.locator('.skip-link')).toHaveText(content[lang].ui.skip_link);
-        const box = await page.locator('.skip-link').boundingBox();
-        expect(box.y, 'skip link is on screen when focused').toBeGreaterThanOrEqual(0);
+        // the link slides in over 150 ms, so wait until its position settles
+        await expect
+          .poll(async () => (await page.locator('.skip-link').boundingBox()).y, { message: 'skip link is on screen when focused' })
+          .toBeGreaterThanOrEqual(0);
         await page.keyboard.press('Enter');
         await expect(page).toHaveURL(/#main$/);
         await expect(page.locator('main')).toBeFocused();
@@ -81,6 +83,7 @@ test.describe('Accessibility', () => {
             return [255, 255, 255, 1];
           };
           const out = [];
+          let checked = 0;
           const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
           for (let t = walker.nextNode(); t; t = walker.nextNode()) {
             if (!t.nodeValue.trim()) continue;
@@ -88,15 +91,17 @@ test.describe('Accessibility', () => {
             const s = getComputedStyle(el);
             if (s.display === 'none' || s.visibility === 'hidden' || !el.getClientRects().length) continue;
             if (el.closest('.visually-hidden, .hp, [hidden]')) continue;
+            checked++;
             const fg = parse(s.color);
             const bg = bgOf(el);
             const [l1, l2] = [lum(fg), lum(bg)].sort((a, b) => b - a);
             const ratio = (l1 + 0.05) / (l2 + 0.05);
             if (ratio < 4.5) out.push(`${el.tagName}.${el.className} "${t.nodeValue.trim().slice(0, 30)}" ${ratio.toFixed(2)}`);
           }
-          return out;
+          return { out, checked };
         });
-        expect(failures, `${scheme}/${p}`).toEqual([]);
+        expect(failures.checked, `${scheme}/${p}: text nodes inspected`).toBeGreaterThan(3);
+        expect(failures.out, `${scheme}/${p}`).toEqual([]);
       }
     });
   }

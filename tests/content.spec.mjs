@@ -100,8 +100,10 @@ test.describe('Content and internationalization', () => {
         await expect(page.locator('h1')).toHaveCount(1);
         titles.add(meta.title);
         if (p !== '404') {
-          const hl = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((ls) => ls.map((l) => l.hreflang).sort());
-          expect(hl).toEqual(['en', 'kk', 'ru', 'x-default']);
+          const alts = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((ls) => ls.map((l) => [l.hreflang, l.getAttribute('href')]));
+          expect(alts.map((a) => a[0]).sort()).toEqual(['en', 'kk', 'ru', 'x-default']);
+          for (const [, href] of alts) expect(href, 'hreflang must be absolute').toMatch(/^https?:\/\//);
+          await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `http://127.0.0.1:4173${path}`);
         }
       }
       expect(titles.size, 'page titles are unique').toBe(ALL_PAGES.length);

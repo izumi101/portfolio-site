@@ -30,7 +30,7 @@ test.describe('404, no-JS and links', () => {
     for (const l of LANGS) await expect(page.locator(`main a[href="/${l}/"]`)).toBeVisible();
     await page.locator('main a[href="/kk/"]').click();
     await expect(page).toHaveURL('/kk/');
-    await expect(page.locator('.menu-toggle')).toHaveCount(0);
+    await expect(page.locator('.menu-toggle'), 'menu button must not show without JS').toBeHidden();
     await expect(page.locator('#site-nav ul')).toBeVisible();
     for (const a of await page.locator('#site-nav a').all()) await expect(a).toBeVisible();
     await page.locator('.lang-switch a[data-lang="en"]').click();
@@ -54,7 +54,8 @@ test.describe('404, no-JS and links', () => {
       );
       for (const r of refs) {
         if (r.startsWith('data:')) continue;
-        if (/^https?:/.test(r)) external.add(r);
+        if (r.startsWith('http://127.0.0.1:4173/')) internal.add(r.slice('http://127.0.0.1:4173'.length).split('#')[0]); // own origin (canonical, hreflang)
+        else if (/^https?:/.test(r)) external.add(r);
         else if (r.startsWith('#')) expect(await page.locator(r).count(), `fragment ${r}`).toBe(1);
         else internal.add(r.split('#')[0]);
       }
@@ -75,5 +76,14 @@ test.describe('404, no-JS and links', () => {
       ['https://github.com/HiEventsDev/Hi.Events', 'https://github.com/izumi101', 'https://github.com/izumi101/EventHub'].sort(),
     );
     test.info().annotations.push({ type: 'note', description: `${internal.size} internal URLs checked` });
+  });
+
+  test('TC-28 [FR-09] sitemap lists every page in every language with alternates; robots.txt points to it (built with SITE_URL)', async ({ request }) => {
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect((sitemap.match(/<loc>/g) || []).length).toBe(21);
+    expect((sitemap.match(/hreflang="/g) || []).length).toBe(63);
+    expect(sitemap).not.toContain('404.html');
+    const robots = await (await request.get('/robots.txt')).text();
+    expect(robots).toContain('Sitemap: http://127.0.0.1:4173/sitemap.xml');
   });
 });
