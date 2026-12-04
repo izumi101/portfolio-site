@@ -1,11 +1,21 @@
-<div class="wrap section">
-<h1>{{learning.h1}}</h1>
-<p class="lead">{{learning.intro}}</p>
-<ul class="entries">
-  {{#each learning.items}}<li>
-    <h2>{{title}}</h2>
-    <p>{{text}}</p>
-  </li>
-  {{/each}}
-</ul>
+<div class="page-header">
+  <div class="band-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">{{learning.eyebrow}}</p>
+    <h1>{{learning.h1}}</h1>
+    <p class="lead">{{learning.intro}}</p>
+  </div>
 </div>
+<section class="section section--alt">
+  <div class="section-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <ul class="entries entries--grid">
+      {{#each learning.items}}<li>
+        <span class="index" aria-hidden="true">{{index}}</span>
+        <h2>{{title}}</h2>
+        <p>{{text}}</p>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+</section>

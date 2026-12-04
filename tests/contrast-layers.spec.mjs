@@ -93,6 +93,7 @@ for (const lang of LANGS) {
           await page.waitForTimeout(700);
           const items = await collect(page);
           inspected += items.length;
+          expect(items.length, `${lang}/${p}: text elements found in the decorated areas`).toBeGreaterThan(0);
           // two samples a second apart: the stars drift
           for (let sample = 0; sample < 2; sample++) {
             const png = await page.screenshot({ fullPage: true });

@@ -81,6 +81,7 @@
   },
   "education": {
     "h1": "Education",
+    "eyebrow": "Studies",
     "intro": "I study Information Systems in Almaty.",
     "facts": [
       { "label": "University", "value": "Kazakh-British Technical University (KBTU), Almaty" },
@@ -92,6 +93,7 @@
   },
   "learning": {
     "h1": "Learning",
+    "eyebrow": "Courses",
     "intro": "Selected courses and what they covered. Subject names only, no grades.",
     "items": [
       {
@@ -122,6 +124,7 @@
   },
   "projects": {
     "h1": "Projects",
+    "eyebrow": "My work",
     "intro": "Generic descriptions only: no internal or company data and no names of teammates.",
     "items": [
       {
@@ -151,6 +154,7 @@
   },
   "about": {
     "h1": "About me",
+    "eyebrow": "Who I am",
     "intro": "I am from Almaty, Kazakhstan. This page covers what I am interested in, where I work and what I can do.",
     "interests": {
       "title": "Interests",
@@ -181,6 +185,7 @@
   },
   "plans": {
     "h1": "Plans",
+    "eyebrow": "Roadmap",
     "intro": "Where I want to go next.",
     "items": [
       {
@@ -203,6 +208,7 @@
   },
   "contact": {
     "h1": "Contact",
+    "eyebrow": "Get in touch",
     "intro": "The form below is the best way to reach me. The address it sends to is not shown on this page.",
     "form": {
       "name": "Name",

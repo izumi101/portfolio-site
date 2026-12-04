@@ -155,6 +155,9 @@ function main() {
       const meta = data.meta.pages[name];
       const ctx = {
         ...data,
+        // derived values for decoration only: the number on a learning card is generated from the list, never hard-coded
+        learning: { ...data.learning, items: data.learning.items.map((it, i) => ({ ...it, index: String(i + 1).padStart(2, '0') })) },
+        projects: { ...data.projects, items: data.projects.items.map((it) => ({ ...it, initial: Array.from(it.name)[0].toUpperCase() })) },
         site,
         lang,
         pageName: name,

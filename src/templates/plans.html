@@ -1,11 +1,20 @@
-<div class="wrap section">
-<h1>{{plans.h1}}</h1>
-<p class="lead">{{plans.intro}}</p>
-<ul class="entries">
-  {{#each plans.items}}<li>
-    <h2>{{title}}</h2>
-    <p>{{text}}</p>
-  </li>
-  {{/each}}
-</ul>
+<div class="page-header">
+  <div class="band-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">{{plans.eyebrow}}</p>
+    <h1>{{plans.h1}}</h1>
+    <p class="lead">{{plans.intro}}</p>
+  </div>
 </div>
+<section class="section section--alt">
+  <div class="section-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <ul class="entries entries--timeline">
+      {{#each plans.items}}<li>
+        <h2>{{title}}</h2>
+        <p>{{text}}</p>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+</section>

@@ -1,11 +1,19 @@
-<div class="wrap section">
-<h1>{{education.h1}}</h1>
-<p class="lead">{{education.intro}}</p>
-<dl class="facts">
-  {{#each education.facts}}<div>
-    <dt>{{label}}</dt>
-    <dd>{{value}}</dd>
+<div class="page-header">
+  <div class="band-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">{{education.eyebrow}}</p>
+    <h1>{{education.h1}}</h1>
+    <p class="lead">{{education.intro}}</p>
   </div>
-  {{/each}}
-</dl>
 </div>
+<section class="section">
+  <div class="wrap">
+    <dl class="facts">
+      {{#each education.facts}}<div>
+        <dt>{{label}}</dt>
+        <dd>{{value}}</dd>
+      </div>
+      {{/each}}
+    </dl>
+  </div>
+</section>

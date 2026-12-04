@@ -1,18 +1,30 @@
-<div class="wrap section">
-<h1>{{projects.h1}}</h1>
-<p class="lead">{{projects.intro}}</p>
-<ul class="entries">
-  {{#each projects.items}}<li>
-    <h2>{{name}}</h2>
-    <p>{{summary}}</p>
-    <p class="tech-label">{{ui.technologies}}:</p>
-    <ul class="tags">
-      {{#each tech}}<li>{{this}}</li>
+<div class="page-header">
+  <div class="band-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">{{projects.eyebrow}}</p>
+    <h1>{{projects.h1}}</h1>
+    <p class="lead">{{projects.intro}}</p>
+  </div>
+</div>
+<section class="section">
+  <div class="wrap">
+    <ul class="entries entries--projects">
+      {{#each projects.items}}<li>
+        <div class="cover" aria-hidden="true"><span class="cover-initial">{{initial}}</span></div>
+        <div class="entry-body">
+          <h2>{{name}}</h2>
+          <p>{{summary}}</p>
+          <p class="tech-label">{{ui.technologies}}:</p>
+          <ul class="tags">
+            {{#each tech}}<li>{{this}}</li>
+            {{/each}}
+          </ul>
+          {{#if credit}}<p class="note">{{credit}}{{#if credit_link}} <a class="link-arrow" href="{{credit_link.url}}" rel="noopener noreferrer" target="_blank">{{credit_link.label}}{{{icon.arrow}}}<span class="visually-hidden"> {{ui.new_tab}}</span></a>{{/if}}</p>
+          {{/if}}{{#if repo}}<p><a class="link-arrow" href="{{repo.url}}" rel="noopener noreferrer" target="_blank">{{repo.label}}{{{icon.arrow}}}<span class="visually-hidden"> {{ui.new_tab}}</span></a></p>
+          {{/if}}
+        </div>
+      </li>
       {{/each}}
     </ul>
-    {{#if credit}}<p class="note">{{credit}}{{#if credit_link}} <a href="{{credit_link.url}}" rel="noopener noreferrer" target="_blank">{{credit_link.label}}<span class="visually-hidden"> {{ui.new_tab}}</span></a>{{/if}}</p>
-    {{/if}}{{#if repo}}<p><a href="{{repo.url}}" rel="noopener noreferrer" target="_blank">{{repo.label}}<span class="visually-hidden"> {{ui.new_tab}}</span></a></p>
-    {{/if}}</li>
-  {{/each}}
-</ul>
-</div>
+  </div>
+</section>

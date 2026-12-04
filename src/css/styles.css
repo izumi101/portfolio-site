@@ -21,7 +21,7 @@
   --glow-top: rgb(76 29 149 / .12);
   --glow-end: transparent;
   --star: #f8fafc; /* read by the starfield canvas in main.js */
-  --star-dot: rgb(248 250 252 / .55);
+  --star-dot: rgb(248 250 252 / .14);
   --card-glow: 0 10px 30px rgb(124 92 255 / .12);
   /* static star pattern (no JS, no image file): dots on a 240px tile */
   --stars:
@@ -59,7 +59,7 @@
     --glow-top: #ede9fe;
     --glow-end: #ffffff;
     --star: #7c5cff;
-    --star-dot: rgb(91 63 217 / .4);
+    --star-dot: rgb(91 63 217 / .2);
     --card-glow: 0 10px 30px rgb(91 63 217 / .12);
   }
 }
@@ -180,10 +180,10 @@ ul { list-style: disc; }
 .hero {
   position: relative; isolation: isolate; overflow: hidden; padding-block: 2rem 3.5rem;
 }
-/* glow and static stars are the background of the canvas itself (a real element behind the text, pointer-events: none) */
-.starfield { background-image: var(--stars), radial-gradient(ellipse 80% 70% at 50% 0%, var(--glow-top), var(--glow-end) 72%); background-size: 240px 240px, auto; }
+/* glow and static stars are the background of the canvas (or of .band-bg on inner pages) (a real element behind the text, pointer-events: none) */
+.starfield, .band-bg { background-image: var(--stars), radial-gradient(ellipse 80% 70% at 50% 0%, var(--glow-top), var(--glow-end) 72%); background-size: 240px 240px, auto; }
 .has-starfield .starfield { background-image: radial-gradient(ellipse 80% 70% at 50% 0%, var(--glow-top), var(--glow-end) 72%); background-size: auto; }
-.starfield { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
+.starfield, .band-bg { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
 .hero-inner { max-width: 40rem; }
 .hero h1 { margin-bottom: .75rem; color: var(--accent-text); font-size: clamp(2.75rem, 1.6rem + 5vw, 4.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
 .role { margin-bottom: 1rem; color: var(--fg); font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
@@ -246,7 +246,6 @@ ul { list-style: disc; }
 }
 
 /* Form: one card */
-.contact-form { margin-block: 1.5rem 2.75rem; }
 .contact-form > p { margin-bottom: 0; }
 .field { margin-bottom: 1.25rem; }
 label { display: block; font-weight: 600; font-size: .9375rem; margin-bottom: .375rem; }
@@ -266,6 +265,96 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .form-status p + p { margin-top: .5rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
+/* Inner-page header band: glow and static stars behind a centred eyebrow, heading and subtitle */
+.page-header { position: relative; isolation: isolate; overflow: hidden; padding-block: 3.5rem 2.5rem; text-align: center; }
+.page-header .eyebrow, .page-header .lead { margin-inline: auto; }
+.page-header h1 { margin: 0 auto 1rem; }
+.page-header .lead { max-width: 60ch; margin-bottom: 0; }
+.page-header + .section { padding-top: 2rem; }
+@media (min-width: 48em) {
+  .page-header { padding-block: 6rem 3.5rem; }
+  .page-header + .section { padding-top: 3rem; }
+}
+
+/* Panels (contact side column), tiles and one-line icon rows */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+.panel h2 { margin-bottom: 1rem; font-size: 1.25rem; }
+.panel p:last-child { margin-bottom: 0; }
+.link-tile { display: flex; align-items: center; gap: 1rem; }
+.link-tile .card-icon { margin-bottom: 0; }
+.link-tile p { margin: 0; }
+
+/* Education */
+.facts { max-width: 48rem; margin-inline: auto; }
+
+/* Learning: two columns of numbered cards. The number is decorative and generated from the list */
+.entries--grid, .entries--projects { grid-template-columns: 1fr; gap: 1.5rem; }
+.index { display: block; margin-bottom: .75rem; font-family: var(--mono); font-size: .875rem; color: var(--accent-text); }
+
+/* Projects: CSS-only cover (gradient, stars, large mono initial), then the text */
+.entries--projects > li { padding: 0; overflow: hidden; }
+.entry-body { padding: 1.5rem; }
+.cover {
+  display: grid; place-items: center; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--border);
+  background-image: var(--stars), linear-gradient(135deg, var(--accent-tint), var(--surface));
+  background-size: 240px 240px, auto;
+}
+.entries--projects > li:nth-child(4n + 2) .cover { background-image: var(--stars), linear-gradient(225deg, var(--accent-tint), var(--surface)); }
+.entries--projects > li:nth-child(4n + 3) .cover { background-image: var(--stars), linear-gradient(45deg, var(--accent-tint), var(--surface)); }
+.entries--projects > li:nth-child(4n + 4) .cover { background-image: var(--stars), linear-gradient(315deg, var(--accent-tint), var(--surface)); }
+.cover-initial { font-family: var(--mono); font-size: clamp(3rem, 2rem + 4vw, 4.5rem); font-weight: 700; line-height: 1; color: var(--accent-text); }
+.link-arrow { font-weight: 600; }
+
+/* Plans: vertical timeline, line on the left on small screens, centred and alternating from 64em */
+.entries--timeline { position: relative; gap: 1.5rem; padding-left: 2rem; }
+.entries--timeline::before { content: ""; position: absolute; left: .5rem; top: .5rem; bottom: .5rem; width: 2px; background-image: linear-gradient(to bottom, var(--accent), var(--border)); }
+.entries--timeline > li { position: relative; }
+.entries--timeline > li::before { content: ""; position: absolute; left: calc(-1.9375rem + 1px); top: 1.75rem; width: .875rem; height: .875rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+.entries--timeline > li:hover, .entries--timeline > li:focus-within { transform: none; }
+@media (min-width: 64em) {
+  .entries--timeline { padding-left: 0; gap: 2rem; }
+  .entries--timeline::before { left: 50%; margin-left: -1px; }
+  .entries--timeline > li { width: calc(50% - 2.5rem); }
+  .entries--timeline > li:nth-child(even) { margin-left: auto; }
+  .entries--timeline > li:nth-child(odd)::before { left: auto; right: calc(-2.9375rem + 1px); }
+  .entries--timeline > li:nth-child(even)::before { left: calc(-2.9375rem + 1px); }
+}
+
+/* About: two columns from 64em; work as a one-item timeline; skills as tiles; achievements with an icon */
+.about-grid { display: grid; gap: 3rem; }
+.about-col > section + section { margin-top: 3rem; }
+.about-col h2 { margin-bottom: 1rem; }
+.timeline-one { position: relative; padding-left: 1.75rem; }
+.timeline-one::before { content: ""; position: absolute; left: .3125rem; top: .5rem; bottom: .25rem; width: 2px; background-image: linear-gradient(to bottom, var(--accent), transparent); }
+.timeline-one::after { content: ""; position: absolute; left: 0; top: .5rem; width: .75rem; height: .75rem; border-radius: 50%; background: var(--accent); }
+.timeline-one p { margin-bottom: .5rem; }
+.date { font-family: var(--mono); font-size: .875rem; color: var(--accent-text); }
+.role-line { color: var(--fg); }
+.tiles { display: grid; gap: .75rem; grid-template-columns: 1fr; list-style: none; padding: 0; margin: 0; }
+.tiles li { padding: .875rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--fg); font-size: .9375rem; line-height: 1.5; }
+.achievements { list-style: none; padding: 0; margin: 0; }
+.achievements li { display: flex; align-items: center; gap: 1rem; }
+.achievements .card-icon { flex: none; margin-bottom: 0; }
+@media (min-width: 30em) { .tiles { grid-template-columns: 1fr 1fr; } }
+
+/* Contact: form card left, links and privacy right from 64em */
+.contact-grid { display: grid; gap: 2rem; }
+.contact-side { display: grid; gap: 1.5rem; align-content: start; }
+
+/* 404 */
+.hero--404 .hero-inner { max-width: 36rem; margin-inline: auto; text-align: center; }
+.hero--404 .hero-inner p { margin-inline: auto; }
+.code404 { margin-bottom: .5rem; font-family: var(--mono); font-size: clamp(4rem, 3rem + 8vw, 8rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--accent-text); }
+@media (min-width: 48em) { .hero--404 { min-height: min(70vh, 560px); min-height: min(70svh, 560px); } }
+
+@media (min-width: 48em) {
+  .entries--grid, .entries--projects { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 64em) {
+  .about-grid { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 2.5rem; align-items: start; }
+}
+
 /* Footer: hairline top border; brand and year left, links right */
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem; }
 .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.5rem 2rem; }
@@ -277,11 +366,13 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 
 /* Root language page */
 .root-page { padding-block: var(--section-pad); }
-.root-title { font-size: 1.75rem; margin: 0 0 1.5rem; }
+.root-title { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); margin: 0 0 2rem; }
 .root-heading { font-size: 1.375rem; margin: 0 0 .25rem; }
 .skip-link span + span::before { content: " / "; }
-.root-list { display: grid; gap: .75rem; }
-.root-list li { padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.root-list { display: grid; gap: 1rem; }
+@media (min-width: 48em) { .root-list { grid-template-columns: repeat(3, 1fr); } }
+.root-list li { padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.root-list li:hover, .root-list li:focus-within { border-color: var(--accent); box-shadow: var(--card-glow); }
 .root-list p { margin: 0; color: var(--muted); }
 
 /* Subtle motion only if the visitor allows it (FR-12) */

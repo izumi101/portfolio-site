@@ -1,35 +1,46 @@
-<div class="wrap section">
-<h1>{{about.h1}}</h1>
-<p class="lead">{{about.intro}}</p>
-
-<section aria-labelledby="interests-title">
-  <h2 id="interests-title">{{about.interests.title}}</h2>
-  <ul>
-    {{#each about.interests.items}}<li>{{this}}</li>
-    {{/each}}
-  </ul>
-  <p>{{about.interests.research}}</p>
-</section>
-
-<section aria-labelledby="work-title">
-  <h2 id="work-title">{{about.work.title}}</h2>
-  <p><strong>{{about.work.role}}</strong><br><span class="muted">{{about.work.period}}</span></p>
-  <p>{{about.work.text}}</p>
-</section>
-
-<section aria-labelledby="skills-title">
-  <h2 id="skills-title">{{about.skills.title}}</h2>
-  <ul>
-    {{#each about.skills.items}}<li>{{this}}</li>
-    {{/each}}
-  </ul>
-</section>
-
-<section aria-labelledby="achievements-title">
-  <h2 id="achievements-title">{{about.achievements.title}}</h2>
-  <ul>
-    {{#each about.achievements.items}}<li>{{this}}</li>
-    {{/each}}
-  </ul>
-</section>
+<div class="page-header">
+  <div class="band-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">{{about.eyebrow}}</p>
+    <h1>{{about.h1}}</h1>
+    <p class="lead">{{about.intro}}</p>
+  </div>
 </div>
+<section class="section">
+  <div class="wrap about-grid">
+    <div class="about-col">
+      <section aria-labelledby="interests-title">
+        <h2 id="interests-title">{{about.interests.title}}</h2>
+        <ul>
+          {{#each about.interests.items}}<li>{{this}}</li>
+          {{/each}}
+        </ul>
+        <p>{{about.interests.research}}</p>
+      </section>
+      <section aria-labelledby="work-title">
+        <h2 id="work-title">{{about.work.title}}</h2>
+        <div class="timeline-one">
+          <p class="date">{{about.work.period}}</p>
+          <p class="role-line"><strong>{{about.work.role}}</strong></p>
+          <p>{{about.work.text}}</p>
+        </div>
+      </section>
+    </div>
+    <div class="about-col">
+      <section aria-labelledby="skills-title">
+        <h2 id="skills-title">{{about.skills.title}}</h2>
+        <ul class="tiles">
+          {{#each about.skills.items}}<li>{{this}}</li>
+          {{/each}}
+        </ul>
+      </section>
+      <section aria-labelledby="achievements-title">
+        <h2 id="achievements-title">{{about.achievements.title}}</h2>
+        <ul class="achievements">
+          {{#each about.achievements.items}}<li><span class="card-icon">{{{icon.award}}}</span><span>{{this}}</span></li>
+          {{/each}}
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
