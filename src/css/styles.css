@@ -23,6 +23,15 @@
   --star: #f8fafc; /* read by the starfield canvas in main.js */
   --star-dot: rgb(248 250 252 / .55);
   --card-glow: 0 10px 30px rgb(124 92 255 / .12);
+  /* static star pattern (no JS, no image file): dots on a 240px tile */
+  --stars:
+    radial-gradient(circle at 18px 24px, var(--star-dot) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 96px 70px, var(--star-dot) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 170px 140px, var(--star-dot) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 52px 190px, var(--star-dot) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 210px 40px, var(--star-dot) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 130px 215px, var(--star-dot) 0 .9px, transparent 1.5px),
+    radial-gradient(circle at 228px 190px, var(--star-dot) 0 .8px, transparent 1.4px);
   --radius: 12px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -77,7 +86,9 @@ main:focus { outline: none; }
 
 /* Sections: generous spacing, every second one with a subtle vertical gradient (background-image only) */
 .section { padding-block: var(--section-pad); }
-.section--alt { background-image: linear-gradient(to bottom, var(--bg), var(--surface-2)); }
+.section--alt { position: relative; isolation: isolate; }
+/* the gradient is a real, aria-hidden child (.section-bg): axe-core reports pseudo-elements and gradients on the section itself as unmeasurable */
+.section-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(to bottom, var(--bg), var(--surface-2)); }
 
 /* Type: Latin and digits in the mono stack for the brand, eyebrows, dates and numbers */
 h1, h2, h3 { color: var(--fg); line-height: 1.2; font-weight: 700; margin: 0 0 .75rem; text-wrap: balance; }
@@ -159,6 +170,35 @@ ul { list-style: disc; }
   .js .site-nav a { padding: .625rem .75rem; }
 }
 
+/* Section heading pattern: centred mono eyebrow, large heading, muted subtitle */
+.section-head { text-align: center; margin-bottom: 2.5rem; }
+.section-head p { margin-inline: auto; }
+.section-head h2 { margin-bottom: .75rem; }
+@media (min-width: 48em) { .section-head { margin-bottom: 3.5rem; } }
+
+/* Hero (home) and the 404 band: violet glow at the top, stars behind the content */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden; padding-block: 2rem 3.5rem;
+}
+/* glow and static stars are the background of the canvas itself (a real element behind the text, pointer-events: none) */
+.starfield { background-image: var(--stars), radial-gradient(ellipse 80% 70% at 50% 0%, var(--glow-top), var(--glow-end) 72%); background-size: 240px 240px, auto; }
+.has-starfield .starfield { background-image: radial-gradient(ellipse 80% 70% at 50% 0%, var(--glow-top), var(--glow-end) 72%); background-size: auto; }
+.starfield { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
+.hero-inner { max-width: 40rem; }
+.hero h1 { margin-bottom: .75rem; color: var(--accent-text); font-size: clamp(2.75rem, 1.6rem + 5vw, 4.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.role { margin-bottom: 1rem; color: var(--fg); font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+.hero .lead { color: var(--muted); }
+@media (min-width: 48em) {
+  .hero { display: flex; align-items: center; min-height: min(88vh, 760px); min-height: min(88svh, 760px); padding-block: 5rem; }
+}
+
+/* Card icon tile and arrow links */
+.icon { flex: none; width: 1.25rem; height: 1.25rem; }
+.card-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; border-radius: 10px; background: var(--accent-tint); color: var(--accent-text); }
+.card a, .link-arrow { display: inline-flex; align-items: center; gap: .375rem; text-decoration: none; }
+.card a:hover, .link-arrow:hover { text-decoration: underline; }
+.card a .icon, .link-arrow .icon { width: 1.125rem; height: 1.125rem; }
+
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .button {
@@ -179,7 +219,7 @@ ul { list-style: disc; }
 }
 .cards { display: grid; gap: 1rem; grid-template-columns: 1fr; }
 .card { display: flex; flex-direction: column; color: var(--muted); }
-.card h3 { color: var(--fg); margin-bottom: .375rem; }
+.card h3 { color: var(--fg); margin-bottom: .5rem; }
 .card p:last-child { margin: auto 0 0; padding-top: .5rem; font-weight: 600; }
 @media (min-width: 48em) { .cards { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
 

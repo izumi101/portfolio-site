@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { checkI18n, loadBundles, LANGS } from './check-i18n.mjs';
+import { icons } from './icons.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SRC = join(ROOT, 'src');
@@ -172,6 +173,7 @@ function main() {
         noindex: is404,
         year: site.year,
         assets,
+        icon: icons,
       };
       ctx.content = renderTemplate(`${name}.html`, ctx);
       write(`${lang}/${name}.html`, renderTemplate('layout.html', ctx));

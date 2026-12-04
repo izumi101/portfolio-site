@@ -56,11 +56,13 @@
   },
   "home": {
     "h1": "Ali Nurkadyr",
+    "greeting": "Hi, I'm",
     "role": "Information Systems student · KBTU, Almaty",
     "intro": "Third-year Information Systems student at KBTU in Almaty. I work with requirements and operator tools in an online-banking department and build full-stack projects with Python/Django and Angular.",
     "cta_projects": "See projects",
     "cta_contact": "Contact",
     "highlights_title": "Highlights",
+    "highlights_eyebrow": "Overview",
     "education": {
       "title": "Education",
       "text": "Information Systems, 3rd year, Kazakh-British Technical University.",

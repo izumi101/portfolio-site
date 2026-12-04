@@ -1,31 +1,44 @@
-<div class="wrap section">
 <section class="hero">
-  <h1>{{home.h1}}</h1>
-  <p class="role">{{home.role}}</p>
-  <p class="lead">{{home.intro}}</p>
-  <p class="actions">
-    <a class="button" href="{{links.projects}}">{{home.cta_projects}}</a>
-    <a class="button button-secondary" href="{{links.contact}}">{{home.cta_contact}}</a>
-  </p>
-</section>
-<section aria-labelledby="highlights-title">
-  <h2 id="highlights-title">{{home.highlights_title}}</h2>
-  <div class="cards">
-    <article class="card">
-      <h3>{{home.education.title}}</h3>
-      <p>{{home.education.text}}</p>
-      <p><a href="{{links.education}}">{{home.education.link}}</a></p>
-    </article>
-    <article class="card">
-      <h3>{{home.projects.title}}</h3>
-      <p>{{home.projects.text}}</p>
-      <p><a href="{{links.projects}}">{{home.projects.link}}</a></p>
-    </article>
-    <article class="card">
-      <h3>{{home.plans.title}}</h3>
-      <p>{{home.plans.text}}</p>
-      <p><a href="{{links.plans}}">{{home.plans.link}}</a></p>
-    </article>
+  <canvas class="starfield" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-inner">
+      <p class="eyebrow">{{home.greeting}}</p>
+      <h1>{{home.h1}}</h1>
+      <p class="role">{{home.role}}</p>
+      <p class="lead">{{home.intro}}</p>
+      <p class="actions">
+        <a class="button" href="{{links.projects}}">{{home.cta_projects}}{{{icon.arrow}}}</a>
+        <a class="button button-secondary" href="{{links.contact}}">{{home.cta_contact}}</a>
+      </p>
+    </div>
   </div>
 </section>
-</div>
+<section class="section section--alt" aria-labelledby="highlights-title">
+  <div class="section-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{{home.highlights_eyebrow}}</p>
+      <h2 id="highlights-title">{{home.highlights_title}}</h2>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="card-icon">{{{icon.cap}}}</span>
+        <h3>{{home.education.title}}</h3>
+        <p>{{home.education.text}}</p>
+        <p><a href="{{links.education}}">{{home.education.link}}{{{icon.arrow}}}</a></p>
+      </article>
+      <article class="card">
+        <span class="card-icon">{{{icon.code}}}</span>
+        <h3>{{home.projects.title}}</h3>
+        <p>{{home.projects.text}}</p>
+        <p><a href="{{links.projects}}">{{home.projects.link}}{{{icon.arrow}}}</a></p>
+      </article>
+      <article class="card">
+        <span class="card-icon">{{{icon.route}}}</span>
+        <h3>{{home.plans.title}}</h3>
+        <p>{{home.plans.text}}</p>
+        <p><a href="{{links.plans}}">{{home.plans.link}}{{{icon.arrow}}}</a></p>
+      </article>
+    </div>
+  </div>
+</section>
