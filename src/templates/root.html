@@ -11,7 +11,8 @@
 {{/if}}</head>
 <body>
 <a class="skip-link" href="#main">{{#each entries}}<span lang="{{code}}">{{skip}}</span>{{/each}}</a>
-<main id="main" class="wrap root-page">
+<main id="main" class="root-page">
+<div class="wrap">
   <h1 class="brand root-title">{{site.name}}</h1>
   <ul class="root-list">
     {{#each entries}}<li lang="{{code}}">
@@ -20,6 +21,7 @@
     </li>
     {{/each}}
   </ul>
+</div>
 </main>
 </body>
 </html>

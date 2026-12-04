@@ -7,7 +7,7 @@
 <meta name="description" content="{{page.description}}">
 <meta name="color-scheme" content="light dark">
 {{#if noindex}}<meta name="robots" content="noindex">
-{{/if}}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b7285'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
+{{/if}}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236d4aff'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="{{assets.css}}">
 <script src="{{assets.jsFlag}}"></script>
 {{#if canonical}}<link rel="canonical" href="{{canonical}}">
@@ -17,7 +17,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">{{ui.skip_link}}</a>
-<header class="site-header">
+<header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="brand" href="{{links.index}}">{{site.name}}</a>
     <nav class="lang-switch" aria-label="{{ui.language_label}}">
@@ -35,12 +35,12 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap" tabindex="-1">
+<main id="main" tabindex="-1">
 {{{content}}}
 </main>
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <p>&copy; {{year}} {{site.name}}</p>
+    <p><span class="brand">{{site.name}}</span> <span>&copy; {{year}}</span></p>
     <ul>
       <li><a href="{{site.github_url}}" rel="noopener noreferrer" target="_blank">{{ui.footer_github}}<span class="visually-hidden"> {{ui.new_tab}}</span></a></li>
       <li><a href="{{links.contact}}#privacy">{{ui.footer_privacy}}</a></li>
