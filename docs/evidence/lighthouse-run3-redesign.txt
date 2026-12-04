@@ -1,0 +1,17 @@
+Lighthouse 13.7.0, Chrome 158 headless, localhost (no network, no gzip), median of 3 runs, commit of the fix on top of c5cfb67.
+BEFORE (reported by the owner, mobile /en/): Performance 80, FCP 1.0 s, LCP 1.0 s, CLS 0, TBT 880 ms, main thread 2.1 s.
+BEFORE (measured here at c5cfb67, mobile /en/): 100/100/100, TBT 0, main thread 544 ms; not reproduced (see lighthouse-run3-diagnosis.txt).
+
+AFTER (this commit): score, TBT ms, FCP ms, LCP ms, CLS, main-thread ms
+mobile_en_ /en/ mobile runs 100/100 median {"s":100,"tbt":0,"fcp":904,"lcp":904,"cls":0,"mt":349}
+desktop_en_ /en/ desktop runs 100/100/100 median {"s":100,"tbt":0,"fcp":251,"lcp":251,"cls":0,"mt":156}
+stress-10x-cpu _en_ /en/ mobile runs 100/100/100 median {"s":100,"tbt":0,"fcp":915,"lcp":915,"cls":0,"mt":1038}
+mobile_en_projects_html /en/projects.html mobile runs 100/100/100 median {"s":100,"tbt":0,"fcp":905,"lcp":905,"cls":0,"mt":246}
+desktop_en_projects_html /en/projects.html desktop runs 100/100/100 median {"s":100,"tbt":0,"fcp":245,"lcp":245,"cls":0,"mt":58}
+stress-10x-cpu _en_projects_html /en/projects.html mobile runs 100/100/100 median {"s":100,"tbt":0,"fcp":905,"lcp":905,"cls":0,"mt":723}
+mobile_kk_contact_html /kk/contact.html mobile runs 100/100/100 median {"s":100,"tbt":0,"fcp":980,"lcp":980,"cls":0,"mt":645}
+desktop_kk_contact_html /kk/contact.html desktop runs 100/100/100 median {"s":100,"tbt":0,"fcp":257,"lcp":257,"cls":0,"mt":68}
+stress-10x-cpu _kk_contact_html /kk/contact.html mobile runs 100/100/100 median {"s":100,"tbt":2,"fcp":1071,"lcp":1071,"cls":0,"mt":1394}
+
+Note: first row (mobile /en/) had only 2 parsable runs of 3; its median is of those 2. Stress rows use --throttling.cpuSlowdownMultiplier=10 (default mobile is 4).
+Accessibility, Best Practices and SEO were not run in this round (--only-categories=performance).

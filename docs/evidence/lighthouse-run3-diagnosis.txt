@@ -1,0 +1,27 @@
+Lighthouse 13.7.0, Chrome 158 headless, macOS (8 cores, load average about 6 during the runs), server scripts/serve.mjs,
+build with SITE_URL=http://127.0.0.1:4173. Page: /en/, mobile preset, 3 runs each, median shown. Commit before the fix: c5cfb67.
+
+The reported regression (Performance 80, TBT 880 ms, main thread 2.1 s) did NOT reproduce on this machine:
+baseline mobile /en/ was 100/100/100, TBT 0 ms, main-thread work 544 ms. Even with CPU slowdown 6x and 10x (extra stress
+runs) the score stayed 100 and TBT 0; main-thread work grew to 881 ms and 1138 ms. So the candidates below were compared by
+main-thread work ("mt", ms) at cpuSlowdownMultiplier=10, where the differences are visible. TBT is shown for completeness.
+The machine was loaded, so differences under about 300 ms are noise.
+
+candidate disabled (one at a time)   score  TBT   main thread
+none (baseline, 10x)                  100     0   1343
+starfield canvas (no startStarfield)  100     0    544   <- by far the largest: about 800 ms
+header backdrop-filter blur           100    30   1660   (not a cost: higher, noise)
+hero glow gradient                    100     6   2093   (not a cost: higher, noise)
+scroll-progress animation             100     3   1063   (within noise)
+reveal IntersectionObserver           100     0   1339   (no change)
+
+Long-task audit at 10x: main.js evaluation 572 ms total, 211 ms scripting; one 97 ms long task at 618 ms (before FCP, so outside
+the TBT window here). Trace breakdown: Script Evaluation 242, Style & Layout 209, Rendering 78.
+Conclusion: the starfield is the one measurable cost. It starts right after the first paint and keeps drawing 220 arcs (one fill
+each) at 30 fps on a canvas of the full hero size, so on a slower or busier device its frames fall inside the TBT window.
+That mechanism is inferred from the measurement; the 880 ms TBT itself could not be reproduced.
+
+Fix (src/js/main.js only): start after the load event and an idle moment (requestIdleCallback, 3 s timeout, setTimeout
+fallback), one static frame first and the animation one idle moment later; below 768 px at most 90 stars (1 per 14000 px2) and
+device pixel ratio 1; stars batched into 6 alpha buckets (6 fills per frame). Keep-out boxes and alpha limits unchanged (TC-55).
+After the fix, 10x stress: main thread 1461, TBT 0 (3 runs 97/100/100), i.e. not slower than before; the work is now after load.
