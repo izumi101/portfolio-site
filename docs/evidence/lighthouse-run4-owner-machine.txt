@@ -1,0 +1,3 @@
+mobile /en/ run 1 perf=100 TBT=0ms main-thread=1018ms
+mobile /en/ run 2 perf=100 TBT=12ms main-thread=714ms
+mobile /en/ run 3 perf=100 TBT=0ms main-thread=1250ms
