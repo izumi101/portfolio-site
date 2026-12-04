@@ -1,0 +1,1051 @@
+axe-core 4.13.0, tags wcag2a + wcag2aa, 26 URLs x 2 colour schemes x 2 viewports
+dark  1440 /                      violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+dark  1440 /404.html              violations 0  needs-review 0
+dark  1440 /kk/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+dark  1440 /kk/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark  1440 /kk/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+dark  1440 /kk/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+dark  1440 /kk/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark  1440 /kk/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark  1440 /kk/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+dark  1440 /kk/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+dark  1440 /ru/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+dark  1440 /ru/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark  1440 /ru/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+dark  1440 /ru/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+dark  1440 /ru/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark  1440 /ru/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark  1440 /ru/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+dark  1440 /ru/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+dark  1440 /en/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+dark  1440 /en/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark  1440 /en/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+dark  1440 /en/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+dark  1440 /en/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark  1440 /en/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark  1440 /en/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+dark  1440 /en/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+dark   390 /                      violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+dark   390 /404.html              violations 0  needs-review 0
+dark   390 /kk/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+dark   390 /kk/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark   390 /kk/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+dark   390 /kk/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+dark   390 /kk/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark   390 /kk/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark   390 /kk/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+dark   390 /kk/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+dark   390 /ru/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+dark   390 /ru/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark   390 /ru/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+dark   390 /ru/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+dark   390 /ru/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark   390 /ru/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark   390 /ru/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+dark   390 /ru/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+dark   390 /en/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+dark   390 /en/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark   390 /en/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+dark   390 /en/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+dark   390 /en/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark   390 /en/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+dark   390 /en/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+dark   390 /en/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+light 1440 /                      violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+light 1440 /404.html              violations 0  needs-review 0
+light 1440 /kk/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+light 1440 /kk/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light 1440 /kk/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+light 1440 /kk/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+light 1440 /kk/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light 1440 /kk/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light 1440 /kk/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+light 1440 /kk/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+light 1440 /ru/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+light 1440 /ru/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light 1440 /ru/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+light 1440 /ru/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+light 1440 /ru/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light 1440 /ru/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light 1440 /ru/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+light 1440 /ru/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+light 1440 /en/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+light 1440 /en/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light 1440 /en/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+light 1440 /en/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+light 1440 /en/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light 1440 /en/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light 1440 /en/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+light 1440 /en/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+light  390 /                      violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+light  390 /404.html              violations 0  needs-review 0
+light  390 /kk/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+light  390 /kk/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light  390 /kk/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+light  390 /kk/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+light  390 /kk/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light  390 /kk/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light  390 /kk/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+light  390 /kk/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+light  390 /ru/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+light  390 /ru/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light  390 /ru/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+light  390 /ru/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+light  390 /ru/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light  390 /ru/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light  390 /ru/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+light  390 /ru/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+light  390 /en/                   violations 0  needs-review 17
+    needs review color-contrast:bgOverlap .hero-inner > .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .role
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button[href$="projects.html"]
+    needs review color-contrast:bgOverlap .button-secondary
+    needs review color-contrast:bgOverlap .section-head > .eyebrow
+    needs review color-contrast:bgOverlap #highlights-title
+    needs review color-contrast:bgOverlap article:nth-child(1) > h3
+    needs review color-contrast:bgOverlap article:nth-child(1) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="education.html"]
+    needs review color-contrast:bgOverlap article:nth-child(2) > h3
+    needs review color-contrast:bgOverlap article:nth-child(2) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="projects.html"]
+    needs review color-contrast:bgOverlap article:nth-child(3) > h3
+    needs review color-contrast:bgOverlap article:nth-child(3) > p:nth-child(3)
+    needs review color-contrast:bgOverlap p:nth-child(4) > a[href$="plans.html"]
+light  390 /en/education.html     violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light  390 /en/learning.html      violations 0  needs-review 21
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap li:nth-child(1) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(1) > h2
+    needs review color-contrast:bgOverlap li:nth-child(1) > p
+    needs review color-contrast:bgOverlap li:nth-child(2) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(2) > h2
+    needs review color-contrast:bgOverlap li:nth-child(2) > p
+    needs review color-contrast:bgOverlap li:nth-child(3) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(3) > h2
+    needs review color-contrast:bgOverlap li:nth-child(3) > p
+    needs review color-contrast:bgOverlap li:nth-child(4) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(4) > h2
+    needs review color-contrast:bgOverlap li:nth-child(4) > p
+    needs review color-contrast:bgOverlap li:nth-child(5) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(5) > h2
+    needs review color-contrast:bgOverlap li:nth-child(5) > p
+    needs review color-contrast:bgOverlap li:nth-child(6) > .index[aria-hidden="true"]
+    needs review color-contrast:bgOverlap li:nth-child(6) > h2
+    needs review color-contrast:bgOverlap li:nth-child(6) > p
+light  390 /en/projects.html      violations 0  needs-review 7
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:shortTextContent li:nth-child(1) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(2) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(3) > .cover[aria-hidden="true"] > .cover-initial
+    needs review color-contrast:shortTextContent li:nth-child(4) > .cover[aria-hidden="true"] > .cover-initial
+light  390 /en/about.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light  390 /en/plans.html         violations 0  needs-review 3
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+light  390 /en/contact.html       violations 0  needs-review 15
+    needs review color-contrast:bgOverlap .eyebrow
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap label[for="f-name"]
+    needs review color-contrast:bgOverlap #f-name
+    needs review color-contrast:bgOverlap label[for="f-email"]
+    needs review color-contrast:bgOverlap #f-email
+    needs review color-contrast:bgOverlap label[for="f-message"]
+    needs review color-contrast:bgOverlap #f-message
+    needs review color-contrast:bgOverlap .button
+    needs review color-contrast:bgOverlap #links-title
+    needs review color-contrast:bgOverlap .link-tile > p
+    needs review color-contrast:bgOverlap p > a[href$="izumi101"][rel="noopener noreferrer"][target="_blank"]
+    needs review color-contrast:bgOverlap #privacy-title
+    needs review color-contrast:bgOverlap #privacy > p
+light  390 /en/404.html           violations 0  needs-review 4
+    needs review color-contrast:bgOverlap .code404
+    needs review color-contrast:bgOverlap h1
+    needs review color-contrast:bgOverlap .lead
+    needs review color-contrast:bgOverlap .button
+
+Total: 0 violations, 944 needs-review results (0 of a rule other than color-contrast)
