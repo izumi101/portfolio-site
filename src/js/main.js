@@ -150,7 +150,9 @@ function startStarfield(canvas) {
     return m;
   };
   const seed = () => {
-    const count = Math.min(220, Math.round((w * h) / 7000)); // about one star per 7000 px2
+    // about one star per 7000 px2 (max 220); on small screens one per 14000 px2 (max 90): less drawing on slow phones
+    const small = window.innerWidth < 768;
+    const count = Math.min(small ? 90 : 220, Math.round((w * h) / (small ? 14000 : 7000)));
     stars = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -161,23 +163,30 @@ function startStarfield(canvas) {
       vy: (Math.random() - 0.5) * 3,
     }));
   };
+  // One path and one fill per alpha bucket (6 fills per frame instead of one per star)
+  const BUCKETS = 6;
   const paint = (t) => {
     lastT = t;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = color;
+    const paths = Array.from({ length: BUCKETS }, () => new Path2D());
     for (const s of stars) {
       const x = (((s.x + s.vx * t) % w) + w) % w;
       const y = (((s.y + s.vy * t) % h) + h) % h;
       const a = (0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase))) * visibility(x, y);
       if (a < 0.01) continue;
-      ctx.globalAlpha = a;
-      ctx.beginPath();
-      ctx.arc(x, y, s.r, 0, Math.PI * 2);
-      ctx.fill();
+      const path = paths[Math.min(BUCKETS - 1, Math.floor(a * BUCKETS))];
+      path.moveTo(x + s.r, y);
+      path.arc(x, y, s.r, 0, Math.PI * 2);
     }
+    paths.forEach((path, i) => {
+      ctx.globalAlpha = Math.min(0.9, (i + 1) / BUCKETS); // upper edge of the bucket, never above the maximum alpha 0.9
+      ctx.fill(path);
+    });
     ctx.globalAlpha = 1;
   };
-  const running = () => onScreen && !document.hidden && !reduce.matches;
+  let animate = false; // the first frame is static; animation starts one idle moment later
+  const running = () => animate && onScreen && !document.hidden && !reduce.matches;
   const loop = (now) => {
     frame = 0;
     if (!running()) return;
@@ -197,7 +206,7 @@ function startStarfield(canvas) {
     }
   };
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 2); // phones: no extra pixels for 1 px stars
     w = host.clientWidth;
     h = host.clientHeight;
     if (!w || !h) return;
@@ -222,13 +231,16 @@ function startStarfield(canvas) {
     readColor();
     paint(lastT);
   });
-  resize();
-  update();
+  resize(); // one static frame
+  idle(() => { animate = true; update(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureKeepOut(); update(); });
   window.addEventListener('load', measureKeepOut);
 }
-// Start after the first paint so the starfield never delays the largest contentful paint.
-requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('canvas.starfield').forEach(startStarfield), 0));
+// Start after the load event and an idle moment, so the starfield stays out of the load and blocking-time window.
+const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1500));
+const startAllStarfields = () => document.querySelectorAll('canvas.starfield').forEach(startStarfield);
+if (document.readyState === 'complete') idle(startAllStarfields);
+else window.addEventListener('load', () => idle(startAllStarfields), { once: true });
 
 // --- Reveal on scroll: cards below the fold fade up once (classes only, never style attributes) ---
 if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
