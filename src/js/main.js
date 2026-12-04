@@ -229,3 +229,33 @@ function startStarfield(canvas) {
 }
 // Start after the first paint so the starfield never delays the largest contentful paint.
 requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('canvas.starfield').forEach(startStarfield), 0));
+
+// --- Reveal on scroll: cards below the fold fade up once (classes only, never style attributes) ---
+if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        seen.unobserve(el);
+        el.classList.add('is-visible');
+        // afterwards drop the helper classes so the hover lift works again
+        el.addEventListener('transitionend', (e) => { if (e.propertyName === 'opacity') el.classList.remove('reveal', 'is-visible'); });
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  document.querySelectorAll('.card, .entries > li, .panel').forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: no flash, no animation
+    el.classList.add('reveal');
+    seen.observe(el);
+  });
+}
+
+// --- Back to top: shown after scrolling a little (only visible from 64em up, see the CSS) ---
+const toTop = document.querySelector('.to-top');
+if (toTop) {
+  const toggle = () => toTop.classList.toggle('is-shown', window.scrollY > 600);
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle();
+}

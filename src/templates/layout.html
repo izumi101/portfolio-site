@@ -16,8 +16,9 @@
 {{/if}}<script type="module" src="{{assets.main}}"></script>
 </head>
 <body>
+<div id="top"></div><!-- target of the back-to-top link: the header is sticky, so it cannot be scrolled to -->
 <a class="skip-link" href="#main">{{ui.skip_link}}</a>
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="{{links.index}}">{{site.name}}</a>
     <nav class="lang-switch" aria-label="{{ui.language_label}}">
@@ -47,5 +48,6 @@
     </ul>
   </div>
 </footer>
+<a class="to-top" href="#top">{{{icon.chevronUp}}}<span class="visually-hidden">{{ui.back_to_top}}</span></a>
 </body>
 </html>

@@ -375,12 +375,42 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .root-list li:hover, .root-list li:focus-within { border-color: var(--accent); box-shadow: var(--card-glow); }
 .root-list p { margin: 0; color: var(--muted); }
 
-/* Subtle motion only if the visitor allows it (FR-12) */
-@media (prefers-reduced-motion: no-preference) {
-  a, .button, .menu-toggle, .lang-switch a, .site-nav a { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
-  .card, .entries > li { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
-  .skip-link { transition: top .15s ease; }
+/* Back to top: a fixed violet circle from 64em up only (it must never cover the contact form on phones). With JS it appears after scrolling */
+.to-top { display: none; }
+@media (min-width: 64em) {
+  .to-top {
+    position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 25; display: inline-flex; align-items: center; justify-content: center;
+    width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--button); color: var(--on-button);
+    box-shadow: 0 4px 16px rgb(109 74 255 / .35);
+  }
+  .to-top:hover { background: var(--button-hover); color: var(--on-button); }
+  .to-top .icon { width: 1.375rem; height: 1.375rem; }
+  .js .to-top:not(.is-shown) { display: none; }
 }
+@media (min-width: 64em) and (max-width: 81.5em) { .footer-row ul { margin-right: 3.5rem; } } /* the circle never sits on the footer links */
+
+/* Motion only if the visitor allows it (FR-12): calm and short */
+@media (prefers-reduced-motion: no-preference) {
+  a, .button, .menu-toggle, .lang-switch a, .site-nav a, .to-top { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+  .card, .entries > li, .root-list li { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .skip-link { transition: top .15s ease; }
+  .button .icon, .card a .icon, .link-arrow .icon { transition: transform .2s ease; }
+  .button:hover .icon, .card a:hover .icon, .link-arrow:hover .icon { transform: translateX(3px); }
+  /* reveal on scroll (main.js adds .reveal to cards below the fold, then .is-visible): fade up 12px over 400 ms */
+  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease, border-color .2s ease, box-shadow .2s ease; }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+/* 2px violet reading-progress bar on the header's bottom edge, driven by the page scroll (no JS) */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent);
+      transform: scaleX(0); transform-origin: 0 50%; animation: read-progress linear both; animation-timeline: scroll(root);
+    }
+    @keyframes read-progress { to { transform: scaleX(1); } }
+  }
+}
+@media print { .reveal { opacity: 1 !important; transform: none !important; } .to-top { display: none !important; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
