@@ -102,6 +102,17 @@ Status "Fixed and re-verified" means the failing check was run again after the f
 
 **Follow-up (2026-12-04, prompt #11): visual redesign.** The owner asked for a stronger result than the light polish: a dark theme with one violet accent, a starfield behind the hero, mono eyebrows, cards and timelines (design section 7 in `docs/03_design.md`). Four commits: `2604fcc`, `c94c370`, `5282db4`, `25bc5bd`. Content, facts, `contact.php`, `config.php`, `.htaccess` and the privacy statement did not change; 9 UI strings were added to `content/*.json` (167 keys, was 158). Verified: Playwright run 12 at `25bc5bd`: **115 passed** (103 earlier tests, TC-18 changed on purpose, 12 new TC-55 tests); pa11y run 7: 26/26 URLs, 0 errors; linkinator run 6: 26 links, 0 broken; direct axe-core run: 0 violations. **Deviation:** axe-core cannot measure contrast over a canvas or a gradient ("needs review"), so with the owner's approval pa11y caps needs-review results at warning on the language pages only, and the gap is covered by TC-55 (worst-case pixel behind every text element) and `scripts/axe-needs-review.mjs` (`docs/evidence/axe-needs-review-run7.txt`). **Not verified:** whether visitors find the new look attractive (no second user test); Lighthouse (not installed, so not run, mobile performance of the new CSS and starfield is unmeasured; transferred size is about 44 KB uncompressed for the heaviest page); Kazakh letters in the mono stack on Windows, Android and Linux (only macOS/Menlo was checked); real phones and browsers other than Chrome.
 
+### D-10 Mobile performance regression after the redesign (found by Lighthouse)
+| Field | Value |
+|-------|-------|
+| Found by | Lighthouse mobile run by the owner on `/en/` after the redesign (commit `c5cfb67`): Performance 80, TBT 880 ms, main thread 2.1 s (was 100) |
+| Requirement | NFR-06 (mobile performance 90 or more) |
+| Severity | Medium: the page rendered fast (FCP and LCP 1.0 s, CLS 0) but blocked the main thread |
+| Cause | **Not reproduced on the developer machine** (mobile `/en/` 100, TBT 0; 100 also at 6x and 10x CPU slowdown). Measured instead: at a 10x slowdown the starfield canvas accounts for about 800 of 1343 ms main-thread work; header blur, glow gradient, progress bar and reveal were within noise (`docs/evidence/lighthouse-run3-diagnosis.txt`). The starfield started right after first paint and drew 220 stars at 30 fps on a full-size canvas, which on a slower device falls inside the blocking-time window. This link is inferred, not proven |
+| Fix | Commit `ceca6f0` (`src/js/main.js` only): start after load and an idle moment, static first frame, at most 90 stars and DPR 1 below 768 px, stars batched into 6 alpha buckets. TC-55 unchanged and passing |
+| Verification | Median of 3, mobile and desktop, `/en/`, `/en/projects.html`, `/kk/contact.html`: Performance 100 everywhere, TBT 0 to 2 ms (`lighthouse-run3-redesign.txt`). Playwright run 13: 115 passed; pa11y run 8: 26/26; linkinator run 7: 26 links |
+| Status | **Fixed as far as measurable here.** **Not verified:** the owner's machine (the 80 was not reproduced, so a re-run there is needed to confirm); real phones and a real network |
+
 ## Test and tooling problems (not product defects)
 
 | ID | What happened | Cause | Resolution |
